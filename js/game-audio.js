@@ -31,6 +31,7 @@
 
     window.playGameSound = name => {
         if (document.documentElement.classList.contains("lite-mode")) return;
+        if (["snakeButton", "tttPress", "tttMenu"].includes(name) && !document.documentElement.classList.contains("click-sounds-enabled")) return;
         const sound = sounds[name];
         if (!sound) return;
         try {

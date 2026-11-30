@@ -534,6 +534,10 @@ function initUiSounds() {
         if (control && !control.matches(":disabled,[aria-disabled='true'],.menu-toggle,.game-centre-play") && !control.closest(".ttt-game,.snake-game,.snake-controls-panel")) playUiSound("click");
     }, { capture: true });
 
+    document.addEventListener("site-settings-change", event => {
+        if (event.detail?.lite === true) uiAudioContext?.suspend();
+    });
+
     if (!window.matchMedia("(hover: hover) and (pointer: fine)").matches) return;
 
     let hoverFrame = 0;
@@ -553,7 +557,6 @@ function initUiSounds() {
     document.addEventListener("site-settings-change", event => {
         if (event.detail?.lite === true) {
             clearHoverShadow();
-            uiAudioContext?.suspend();
         } else if (hasPointerPosition) {
             const element = document.elementFromPoint(pointerX, pointerY);
             hoverTarget = element?.closest("button,a,[role='button'],summary,input[type='button'],input[type='submit'],.project-card,.additional-card,.feature-card,.theme-showcase,.hero,.game-showcase,.eeg-app,.future,.error-shell") || null;
@@ -601,7 +604,7 @@ function initUiSounds() {
 }
 
 function playUiSound(name) {
-    if (document.documentElement.classList.contains("lite-mode")) return;
+    if (!document.documentElement.classList.contains("click-sounds-enabled")) return;
     const sound = uiSoundProfile[name];
     if (!sound) return;
     try {

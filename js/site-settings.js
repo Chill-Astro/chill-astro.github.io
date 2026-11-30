@@ -4,17 +4,19 @@
     const isMobile = navigator.userAgentData?.mobile === true ||
         /Android|iPhone|iPad|iPod|Windows Phone|Mobile/i.test(platform) ||
         (/Macintosh|MacIntel/i.test(platform) && (navigator.maxTouchPoints || 0) > 1);
-    const defaults = { blur: !isMobile, saturn: !isMobile, lite: false };
+    const defaults = { blur: !isMobile, saturn: !isMobile, lite: false, clickSounds: true, customFont: true };
     const savedCookie = document.cookie.split(";").map(value => value.trim())
         .find(value => value.startsWith(`${cookieName}=`));
 
     function readSettings() {
         const bits = savedCookie ? decodeURIComponent(savedCookie.slice(cookieName.length + 1)) : "";
-        if (!/^[01]{3,4}$/.test(bits)) return { ...defaults };
+        if (!/^[01]{3,6}$/.test(bits)) return { ...defaults };
         return {
             blur: bits[0] === "1",
             saturn: bits[2] === "1",
-            lite: bits.length === 4 && bits[3] === "1"
+            lite: bits.length >= 4 && bits[3] === "1",
+            clickSounds: bits.length >= 5 ? bits[4] === "1" : defaults.clickSounds,
+            customFont: bits.length >= 6 ? bits[5] === "1" : defaults.customFont
         };
     }
 
@@ -24,7 +26,7 @@
     let previousFocus;
     let closeTimer;
     let saturnScriptLoaded = false;
-    const originalHoverRules = new Map();
+    let originalHoverRules = [];
 
     function splitSelectors(selectorText) {
         const selectors = [];
@@ -58,29 +60,54 @@
     }
 
     function setLiteHoverRules(enabled) {
-        function visitRules(rules) {
-            for (const rule of rules) {
-                if (rule.type === CSSRule.STYLE_RULE && typeof rule.selectorText === "string") {
-                    let original = originalHoverRules.get(rule);
-                    if (!original && rule.selectorText.includes(":hover")) {
-                        original = rule.selectorText;
-                        originalHoverRules.set(rule, original);
+        if (enabled) {
+            for (const savedRule of originalHoverRules) {
+                try {
+                    let rules = savedRule.sheet.cssRules;
+                    let rule;
+                    for (let depth = 0; depth < savedRule.path.length; depth++) {
+                        const index = savedRule.path[depth];
+                        rule = rules[index];
+                        if (depth < savedRule.path.length - 1) rules = rule.cssRules;
                     }
-                    if (original) {
-                        try {
-                            rule.selectorText = enabled
-                                ? original
-                                : splitSelectors(original).map(disableHoverSelector).join(", ");
-                        } catch (_) { /* Some browser-owned stylesheet rules are read-only. */ }
-                    }
-                } else if (rule.cssRules) {
-                    try { visitRules(rule.cssRules); } catch (_) { /* Ignore inaccessible nested sheets. */ }
-                }
+                    if (rule?.type === CSSRule.STYLE_RULE) rule.selectorText = savedRule.selector;
+                } catch (_) { /* Ignore stylesheets that have become unavailable. */ }
             }
+            originalHoverRules = [];
+            return;
         }
 
+        const savedPaths = new WeakMap();
+        function visitRules(rules) {
+            const path = [];
+            function visit(ruleList) {
+                for (let index = 0; index < ruleList.length; index++) {
+                    const rule = ruleList[index];
+                    path.push(index);
+                    if (rule.type === CSSRule.STYLE_RULE && typeof rule.selectorText === "string" && rule.selectorText.includes(":hover")) {
+                        try {
+                            const original = rule.selectorText;
+                            rule.selectorText = splitSelectors(original).map(disableHoverSelector).join(", ");
+                            if (rule.selectorText !== original && !savedPaths.has(rule)) {
+                                originalHoverRules.push({ sheet: currentSheet, path: [...path], selector: original });
+                                savedPaths.set(rule, true);
+                            }
+                        } catch (_) { /* Some browser-owned stylesheet rules are read-only. */ }
+                    } else if (rule.cssRules) {
+                        try { visit(rule.cssRules); } catch (_) { /* Ignore inaccessible nested rules. */ }
+                    }
+                    path.pop();
+                }
+            }
+            visit(rules);
+        }
+
+        let currentSheet;
         for (const sheet of document.styleSheets) {
-            try { visitRules(sheet.cssRules); } catch (_) { /* Ignore cross-origin stylesheets. */ }
+            try {
+                currentSheet = sheet;
+                visitRules(sheet.cssRules);
+            } catch (_) { /* Ignore cross-origin stylesheets. */ }
         }
     }
 
@@ -107,10 +134,14 @@
         root.classList.toggle("lite-mode", settings.lite);
         setLiteHoverRules(!settings.lite);
         root.classList.toggle("effects-blur", settings.blur && !settings.lite);
+        root.classList.toggle("system-fonts", settings.lite || !settings.customFont);
+        root.classList.toggle("click-sounds-enabled", settings.clickSounds && !settings.lite);
         const effectiveSettings = {
             ...settings,
             blur: settings.blur && !settings.lite,
-            saturn: settings.saturn && !settings.lite
+            saturn: settings.saturn && !settings.lite,
+            clickSounds: settings.clickSounds && !settings.lite,
+            customFont: settings.customFont && !settings.lite
         };
         window.siteSettings = effectiveSettings;
         document.dispatchEvent(new CustomEvent("site-settings-change", { detail: effectiveSettings }));
@@ -119,7 +150,7 @@
     };
 
     function saveSettings() {
-        const bits = `${+settings.blur}0${+settings.saturn}${+settings.lite}`;
+        const bits = `${+settings.blur}0${+settings.saturn}${+settings.lite}${+settings.clickSounds}${+settings.customFont}`;
         const secure = location.protocol === "https:" ? "; Secure" : "";
         document.cookie = `${cookieName}=${bits}; Max-Age=31536000; Path=/; SameSite=Lax${secure}`;
         applySettings();
@@ -127,8 +158,8 @@
 
     applySettings();
     const savedBits = savedCookie ? decodeURIComponent(savedCookie.slice(cookieName.length + 1)) : "";
-    if (!/^[01]{4}$/.test(savedBits)) {
-        const initialBits = `${+settings.blur}0${+settings.saturn}${+settings.lite}`;
+    if (!/^[01]{6}$/.test(savedBits)) {
+        const initialBits = `${+settings.blur}0${+settings.saturn}${+settings.lite}${+settings.clickSounds}${+settings.customFont}`;
         const secure = location.protocol === "https:" ? "; Secure" : "";
         document.cookie = `${cookieName}=${initialBits}; Max-Age=31536000; Path=/; SameSite=Lax${secure}`;
     }
@@ -149,6 +180,8 @@
                     <br><br>Lite Mode disables ALL Visual Effects and "Chill-Astro-ness" for Maximum Performance even if it Looks Trash. </p>
                     <label class="site-setting-row"><span>Gaussian Blur</span><input type="checkbox" data-setting="blur"></label>
                     <label class="site-setting-row"><span>Homepage Saturn Animation</span><input type="checkbox" data-setting="saturn"></label>
+                    <label class="site-setting-row"><span>Click Sounds</span><input type="checkbox" data-setting="clickSounds"></label>
+                    <label class="site-setting-row"><span>Custom Font</span><input type="checkbox" data-setting="customFont"></label>
                     <label class="site-setting-row"><span class="site-setting-label">Lite Mode <small class="site-setting-warning">NOT RECOMMENDED</small></span><input type="checkbox" data-setting="lite"></label>
                 </div>
             </section>`;
@@ -212,6 +245,29 @@
         let hoveredCard = null;
         let pointerX = 0;
         let pointerY = 0;
+        let hasPointerPosition = false;
+        function updateCardShadow() {
+            frame = 0;
+            if (settings.lite || !hoveredCard?.isConnected) return;
+            const bounds = hoveredCard.getBoundingClientRect();
+            hoveredCard.style.setProperty("--cursor-shadow-x", `${Math.max(-12, Math.min(12, pointerX - bounds.left - bounds.width / 2))}px`);
+            hoveredCard.style.setProperty("--cursor-shadow-y", `${Math.max(-12, Math.min(12, pointerY - bounds.top - bounds.height / 2))}px`);
+        }
+        function scheduleCardShadow() {
+            if (!frame) frame = requestAnimationFrame(updateCardShadow);
+        }
+        document.addEventListener("site-settings-change", event => {
+            if (event.detail?.lite) {
+                if (frame) cancelAnimationFrame(frame);
+                frame = 0;
+                hoveredCard?.style.removeProperty("--cursor-shadow-x");
+                hoveredCard?.style.removeProperty("--cursor-shadow-y");
+                hoveredCard = null;
+            } else if (hasPointerPosition) {
+                hoveredCard = document.elementFromPoint(pointerX, pointerY)?.closest(".project-card") || null;
+                if (hoveredCard) scheduleCardShadow();
+            }
+        });
         document.addEventListener("pointermove", event => {
             if (settings.lite) return;
             const card = event.target.closest(".project-card");
@@ -219,14 +275,8 @@
             hoveredCard = card;
             pointerX = event.clientX;
             pointerY = event.clientY;
-            if (frame) return;
-            frame = requestAnimationFrame(() => {
-                frame = 0;
-                if (settings.lite || !hoveredCard?.isConnected) return;
-                const bounds = hoveredCard.getBoundingClientRect();
-                hoveredCard.style.setProperty("--cursor-shadow-x", `${Math.max(-12, Math.min(12, pointerX - bounds.left - bounds.width / 2))}px`);
-                hoveredCard.style.setProperty("--cursor-shadow-y", `${Math.max(-12, Math.min(12, pointerY - bounds.top - bounds.height / 2))}px`);
-            });
+            hasPointerPosition = true;
+            scheduleCardShadow();
         }, { passive: true });
     }
 })();

@@ -20,7 +20,7 @@
     });
 
     function play(name) {
-        if (document.documentElement.classList.contains("lite-mode")) return;
+        if (!document.documentElement.classList.contains("click-sounds-enabled")) return;
         const sound = profile[name];
         if (!sound) return;
         try {

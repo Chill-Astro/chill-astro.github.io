@@ -3369,11 +3369,11 @@ html.lite-mode :fullscreen,
 html.lite-mode :-webkit-full-screen {
     background-image: none !important;
 }
-html.lite-mode,
-html.lite-mode body,
-html.lite-mode body *,
-html.lite-mode body *::before,
-html.lite-mode body *::after {
+html.system-fonts,
+html.system-fonts body,
+html.system-fonts body *,
+html.system-fonts body *::before,
+html.system-fonts body *::after {
     font-family: system-ui, sans-serif !important;
 }
 .site-setting-label {
@@ -3381,12 +3381,24 @@ html.lite-mode body *::after {
     align-items: center;
     gap: .5rem;
 }
-.site-setting-warning {
-    color: var(--muted);
-    font-size: .58rem;
+.site-setting-row .site-setting-warning {
+    display: inline-block;
+    padding: .14rem .3rem;
+    border: 1px solid #000;
+    border-radius: .35rem;
+    background: #000;
+    color: #fff;
+    font-size: .52rem;
     font-weight: 700;
     letter-spacing: .06em;
     white-space: nowrap;
+}
+@media (prefers-color-scheme: dark) {
+    .site-setting-row .site-setting-warning {
+        border-color: #fff;
+        background: #fff;
+        color: #000;
+    }
 }
 
 /* The navigation glass has later component rules, so enforce the preference last. */
