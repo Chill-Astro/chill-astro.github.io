@@ -1085,10 +1085,23 @@ body.tic-tac-toe-page .ttt-orientation-prompt {
         display: grid;
         place-items: center;
         padding: 2rem;
-        background: #fff;
-        color: #000;
+        background: var(--bg);
+        color: var(--text);
         text-align: center;
         animation: ttt-orientation-enter .45s cubic-bezier(.2, .75, .25, 1) both;
+    }
+
+    html[data-theme="dark"] body.tic-tac-toe-page .ttt-orientation-prompt {
+        background: #000;
+        color: #fff;
+    }
+
+    @media (prefers-color-scheme: dark) {
+        html:not([data-theme]) body.tic-tac-toe-page .ttt-orientation-prompt,
+        html[data-theme="system"] body.tic-tac-toe-page .ttt-orientation-prompt {
+            background: #000;
+            color: #fff;
+        }
     }
 
     body.tic-tac-toe-page .ttt-orientation-prompt-content {
@@ -1136,18 +1149,6 @@ body.tic-tac-toe-page .ttt-orientation-prompt {
         margin: 0;
         color: inherit;
         font: 700 clamp(1.25rem, 6vw, 2rem)/1.4 "Tomorrow", sans-serif;
-    }
-
-    html[data-theme="dark"] body.tic-tac-toe-page .ttt-orientation-prompt {
-        background: #000;
-        color: #fff;
-    }
-
-    @media (prefers-color-scheme: dark) {
-        html[data-theme="system"] body.tic-tac-toe-page .ttt-orientation-prompt {
-            background: #000;
-            color: #fff;
-        }
     }
 
     @keyframes ttt-orientation-enter {

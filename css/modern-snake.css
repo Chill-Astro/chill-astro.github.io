@@ -363,10 +363,23 @@ body.modern-snake-page .back-to-top {
         display: grid;
         place-items: center;
         padding: 2rem;
-        background: #fff;
-        color: #000;
+        background: var(--bg);
+        color: var(--text);
         text-align: center;
         animation: snake-orientation-enter .45s cubic-bezier(.2, .75, .25, 1) both;
+    }
+
+    html[data-theme="dark"] body.modern-snake-page .snake-orientation-prompt {
+        background: #000;
+        color: #fff;
+    }
+
+    @media (prefers-color-scheme: dark) {
+        html:not([data-theme]) body.modern-snake-page .snake-orientation-prompt,
+        html[data-theme="system"] body.modern-snake-page .snake-orientation-prompt {
+            background: #000;
+            color: #fff;
+        }
     }
 
     .snake-orientation-prompt-content {
@@ -414,18 +427,6 @@ body.modern-snake-page .back-to-top {
         margin: 0;
         color: inherit;
         font: 700 clamp(1.25rem, 6vw, 2rem)/1.4 "Tomorrow", sans-serif;
-    }
-
-    html[data-theme="dark"] body.modern-snake-page .snake-orientation-prompt {
-        background: #000;
-        color: #fff;
-    }
-
-    @media (prefers-color-scheme: dark) {
-        html[data-theme="system"] body.modern-snake-page .snake-orientation-prompt {
-            background: #000;
-            color: #fff;
-        }
     }
 
     @keyframes snake-orientation-enter {
