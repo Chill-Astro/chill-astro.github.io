@@ -1842,7 +1842,7 @@ html body .video-player__fullscreen {
 }
 
 /* Blur is reserved for navigation and download menus outside supported desktop OSes. */
-html:not(.effects-blur) *:not(.header-nav):not(.mobile-nav-backdrop):not(.menu-toggle):not(.download-overlay):not(.download-dialog):not(.game-fullscreen-button) {
+html:not(.effects-blur) *:not(.header-nav):not(.mobile-nav-backdrop):not(.menu-toggle):not(.download-overlay):not(.download-dialog):not(.minima-code-layer):not(.game-fullscreen-button) {
     backdrop-filter: none !important;
     -webkit-backdrop-filter: none !important;
 }
@@ -1859,7 +1859,7 @@ html:not(.effects-blur) *:not(.header-nav):not(.mobile-nav-backdrop):not(.menu-t
         -webkit-backdrop-filter: none !important;
     }
 
-    html:not(.effects-blur) *:not(.header-nav):not(.mobile-nav-backdrop):not(.menu-toggle):not(.download-overlay):not(.download-dialog):not(.game-fullscreen-button) {
+    html:not(.effects-blur) *:not(.header-nav):not(.mobile-nav-backdrop):not(.menu-toggle):not(.download-overlay):not(.download-dialog):not(.minima-code-layer):not(.game-fullscreen-button) {
         backdrop-filter: none !important;
         -webkit-backdrop-filter: none !important;
     }

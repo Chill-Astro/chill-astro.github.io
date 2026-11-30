@@ -24,8 +24,8 @@
     <meta property="og:type" content="website">
 
     <link rel="icon" type="image/webp" href="../assets/images/tabicon.webp">
-    <link rel="stylesheet" href="../css/terminal-preview.css?v=14">
-    <link rel="stylesheet" href="../css/oh-my-posh-themes.css?v=2">
+    <link rel="stylesheet" href="../css/terminal-preview.css?v=18">
+    <link rel="stylesheet" href="../css/oh-my-posh-themes.css?v=12">
     <link rel="stylesheet" href="../css/style.css?interface=128">
 </head>
 
@@ -67,7 +67,71 @@
                     <code>Maximum Portability</code>. Made for ALL <strong>Terminal Color Schemes</strong>!
                 </p>
 
-                <div id="terminal-minima"></div>
+                <div id="terminal-minima" data-terminal-preview></div>
+
+                <template id="terminal-preview-template">
+                    <div class="terminal-preview minima-preview">
+                        <div class="terminal-titlebar">
+                            <div class="terminal-tab">
+                                <span class="terminal-tab-icon" aria-hidden="true">&gt;_</span>
+                                <span>Terminal</span>
+                                <span class="terminal-tab-close" aria-hidden="true"></span>
+                            </div>
+                            <div class="terminal-tab-actions">
+                                <div class="terminal-palette-picker">
+                                    <button class="terminal-palette-trigger" type="button"
+                                        aria-label="Choose color scheme: Tokyo Night Storm"
+                                        aria-haspopup="menu" aria-expanded="false">
+                                        <span class="terminal-palette-label">Theme</span>
+                                        <span class="terminal-palette-chevron" aria-hidden="true"></span>
+                                    </button>
+                                    <div class="terminal-palette-menu" role="menu" aria-label="Terminal color schemes" hidden>
+                                        <button class="terminal-palette-option" type="button" role="menuitemradio" data-palette-option="tokyo" aria-checked="true"><span>Tokyo Night Storm</span><span class="terminal-palette-radio" aria-hidden="true"></span></button>
+                                        <button class="terminal-palette-option" type="button" role="menuitemradio" data-palette-option="catppuccin" aria-checked="false"><span>Catppuccin Mocha</span><span class="terminal-palette-radio" aria-hidden="true"></span></button>
+                                        <button class="terminal-palette-option" type="button" role="menuitemradio" data-palette-option="dracula" aria-checked="false"><span>Dracula</span><span class="terminal-palette-radio" aria-hidden="true"></span></button>
+                                        <button class="terminal-palette-option" type="button" role="menuitemradio" data-palette-option="vscode" aria-checked="false"><span>VS Code Dark+</span><span class="terminal-palette-radio" aria-hidden="true"></span></button>
+                                        <button class="terminal-palette-option" type="button" role="menuitemradio" data-palette-option="solarized" aria-checked="false"><span>Solarized Dark</span><span class="terminal-palette-radio" aria-hidden="true"></span></button>
+                                        <button class="terminal-palette-option" type="button" role="menuitemradio" data-palette-option="nord" aria-checked="false"><span>Nord</span><span class="terminal-palette-radio" aria-hidden="true"></span></button>
+                                        <button class="terminal-palette-option" type="button" role="menuitemradio" data-palette-option="gruvbox" aria-checked="false"><span>Gruvbox Dark</span><span class="terminal-palette-radio" aria-hidden="true"></span></button>
+                                        <button class="terminal-palette-option" type="button" role="menuitemradio" data-palette-option="onedark" aria-checked="false"><span>One Dark</span><span class="terminal-palette-radio" aria-hidden="true"></span></button>
+                                        <button class="terminal-palette-option" type="button" role="menuitemradio" data-palette-option="monokai" aria-checked="false"><span>Monokai</span><span class="terminal-palette-radio" aria-hidden="true"></span></button>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="terminal-controls">
+                                <span class="control minimize" aria-hidden="true"></span>
+                                <span class="control maximize" aria-hidden="true"></span>
+                                <span class="control close" aria-hidden="true"></span>
+                            </div>
+                        </div>
+                        <div class="terminal-body">
+                            <div class="terminal-lines" data-terminal-lines>
+                                <template data-terminal-line-template>
+                                    <div class="terminal-line">
+                                        <div class="terminal-blocks terminal-blocks--left" data-terminal-blocks="left"></div>
+                                        <span class="terminal-command" data-terminal-command></span>
+                                        <span class="cursor"></span>
+                                        <div class="terminal-blocks terminal-blocks--right" data-terminal-blocks="right"></div>
+                                    </div>
+                                </template>
+                            </div>
+                        </div>
+                    </div>
+                </template>
+
+                <div class="theme-actions">
+                    <button type="button"
+                        class="primary-btn project-download site-button site-button--primary"
+                        data-project="minima">
+                        Download
+                    </button>
+                    <button type="button" class="primary-btn site-button site-button--primary" data-open-minima-code>
+                        <svg class="show-code-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                            <path d="m8 6-6 6 6 6M16 6l6 6-6 6m-3-15-2 18" />
+                        </svg>
+                        Show Code
+                    </button>
+                </div>
 
                 <h3>Key Features</h3>
 
@@ -81,14 +145,6 @@
                     <li><strong>Works perfectly in any terminal</strong>, even GARBAGE terminals like <code>conhost.exe</code>! ✓</li>
 
                 </ul>
-
-                <button type="button"
-                    class="primary-btn project-download site-button site-button--primary"
-                    data-project="minima">
-
-                    Download Minima
-
-                </button>
 
             </div>
 
@@ -108,12 +164,40 @@
 
     </main>
 
+    <div class="minima-code-layer" id="minima-code-dialog" hidden>
+        <div class="minima-code-dialog minima-code-modal" role="dialog" aria-modal="true" aria-labelledby="minima-code-title" tabindex="-1">
+            <header class="minima-code-header">
+                <div>
+                    <h2 id="minima-code-title">Minima configuration</h2>
+                    <p>Oh My Posh theme JSON</p>
+                </div>
+                <button class="dialog-close minima-code-close" type="button" aria-label="Close code dialog" data-close-minima-code>&#x2715;</button>
+            </header>
+            <div class="minima-code-editor" tabindex="0" role="region" aria-label="Minima theme code">
+                <div class="minima-code-lines" data-minima-code-lines></div>
+            </div>
+            <footer class="minima-code-footer">
+                <span class="minima-code-status" aria-live="polite" data-minima-code-status></span>
+                <div class="minima-code-footer-actions">
+                    <button class="github-btn" type="button" data-copy-minima-code>
+                        <svg class="minima-code-action-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M16 8V5a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h2"/></svg>
+                        Copy
+                    </button>
+                    <button class="github-btn" type="button" data-download-minima-code>
+                        <svg class="minima-code-action-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 3v12m-5-5 5 5 5-5M4 17v3h16v-3"/></svg>
+                        Download
+                    </button>
+                </div>
+            </footer>
+        </div>
+    </div>
+
     <div id="footer"></div>
 
     <script src="../js/main.js?effects=15"></script>
     <script src="../js/site-settings.js?settings=10"></script>
-    <script src="../js/terminal-preview.js?v=8"></script>
-    <script src="../js/oh-my-posh-themes.js?v=5"></script>
+    <script src="../js/terminal-preview.js?v=15"></script>
+    <script src="../js/oh-my-posh-themes.js?v=9"></script>
 
 </body>
 

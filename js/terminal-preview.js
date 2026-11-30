@@ -10,78 +10,239 @@ const terminalPalettes = [
     { id: "monokai", name: "Monokai" }
 ];
 
-function createTerminalPreview(containerId) {
+const terminalThemeColors = {
+    background: "var(--preview-bg)",
+    bar: "var(--preview-bar)",
+    text: "var(--preview-text)",
+    foreground: "var(--preview-text)",
+    path: "var(--preview-path)",
+    accent: "var(--preview-accent)",
+    accentTwo: "var(--preview-accent-two)",
+    error: "var(--preview-error)",
+    red: "var(--preview-error)",
+    green: "var(--preview-accent-two)",
+    blue: "var(--preview-path)",
+    cyan: "var(--preview-accent-two)",
+    yellow: "var(--preview-accent)",
+    orange: "var(--preview-accent)",
+    purple: "var(--preview-accent)",
+    magenta: "var(--preview-accent)",
+    white: "var(--preview-text)",
+    black: "var(--preview-bg)",
+    gray: "var(--preview-text)",
+    grey: "var(--preview-text)",
+    border: "var(--preview-border)",
+    hover: "var(--preview-hover)"
+};
+
+function resolveTerminalColor(value, palette = {}) {
+    if (typeof value !== "string" || !value.trim()) return "";
+    const paletteName = value.match(/^p:([\w-]+)$/)?.[1];
+    if (paletteName) return resolveTerminalColor(palette[paletteName] || paletteName, palette);
+    const themeColor = value.match(/^theme\.([a-zA-Z]+)$/)?.[1];
+    if (themeColor) return terminalThemeColors[themeColor] || "";
+    const genericColor = terminalThemeColors[value.toLowerCase()];
+    if (genericColor) return genericColor;
+    return CSS.supports("color", value) ? value : "";
+}
+
+// HTML owns the preview structure; callers send only the values and toggles.
+// Steps render in order immediately and accept command/output/prompt/color fields.
+// Blocks/segments mirror useful OMP layout fields; dynamic templates are resolved by the sender hook.
+// Colors accept theme.<token>, p:<palette-name>, or CSS colors; blank is unset.
+// hooks.onStep and hooks.onComplete run after their matching render work.
+function createTerminalPreview(containerId, config = {}) {
     const container = document.getElementById(containerId);
+    const template = document.getElementById("terminal-preview-template");
+    if (!container || !template?.content?.firstElementChild) return null;
 
-    if (!container) {
-        return;
-    }
+    const preview = template.content.firstElementChild.cloneNode(true);
+    container.replaceChildren(preview);
 
-    const paletteOptions = terminalPalettes.map((palette, index) => `
-        <button class="terminal-palette-option" type="button" role="menuitemradio"
-            data-palette-option="${palette.id}" aria-checked="${index === 0}">
-            <span>${palette.name}</span>
-            <span class="terminal-palette-radio" aria-hidden="true"></span>
-        </button>
-    `).join("");
+    const values = {
+        username: "",
+        host: "",
+        path: "",
+        prompt: "",
+        showTime: false,
+        time: "",
+        showGit: false,
+        gitBranch: "",
+        leftSegments: null,
+        rightSegments: [],
+        steps: null,
+        ...config
+    };
+    const colorPalette = config.palette && typeof config.palette === "object" ? config.palette : {};
+    const segmentTones = new Set(["text", "path", "accent", "accent-two", "error"]);
+    const resolveText = (segment, context) => {
+        if (segment.text !== undefined && segment.text !== null) return String(segment.text);
+        if (segment.resolved !== undefined && segment.resolved !== null) return String(segment.resolved);
+        if (typeof segment.template === "string" && typeof config.hooks?.resolveTemplate === "function") {
+            return String(config.hooks.resolveTemplate(segment.template, segment, context) ?? "");
+        }
+        return "";
+    };
+    const renderSegments = (receiver, segments = []) => {
+        receiver.replaceChildren();
+        if (!Array.isArray(segments)) return;
+        for (const segment of segments) {
+            if (!segment) continue;
+            const text = resolveText(segment, { preview, config });
+            if (!text.trim()) continue;
+            const element = document.createElement("span");
+            const tone = segmentTones.has(segment.tone) ? segment.tone : "text";
+            const foreground = resolveTerminalColor(segment.foreground ?? segment.fg, colorPalette);
+            const background = resolveTerminalColor(segment.background ?? segment.bg, colorPalette);
+            const hasBackground = Boolean(background);
+            element.className = `terminal-segment terminal-segment--${tone}${segment.style ? ` terminal-segment--${segment.style}` : ""}${segment.bold ? " is-bold" : ""}${hasBackground ? " is-filled" : ""}`;
+            element.textContent = text;
+            if (foreground) element.style.setProperty("--segment-foreground", foreground);
+            if (hasBackground) element.style.setProperty("--segment-background", background);
+            receiver.append(element);
+        }
+    };
 
-    const previewMarkup = `
-            <div class="terminal-preview minima-preview" data-palette="tokyo">
-                <div class="terminal-titlebar">
-                    <div class="terminal-tab">
-                        <span class="terminal-tab-icon" aria-hidden="true">&gt;_</span>
-                        <span>Terminal</span>
-                        <span class="terminal-tab-close" aria-hidden="true"></span>
-                    </div>
-                    <div class="terminal-tab-actions">
-                        <span class="terminal-new-tab">+</span>
-                        <div class="terminal-palette-picker">
-                            <button class="terminal-palette-trigger" type="button"
-                                aria-label="Choose color scheme: Tokyo Night Storm"
-                                aria-haspopup="menu" aria-expanded="false">
-                                <span class="terminal-palette-chevron" aria-hidden="true"></span>
-                            </button>
-                            <div class="terminal-palette-menu" role="menu" aria-label="Terminal color schemes" hidden>
-                                ${paletteOptions}
-                            </div>
-                        </div>
-                    </div>
-                    <div class="terminal-controls">
-                        <span class="control minimize" aria-hidden="true"></span>
-                        <span class="control maximize" aria-hidden="true"></span>
-                        <span class="control close" aria-hidden="true"></span>
-                    </div>
-                </div>
-                <div class="terminal-body">
-                    <div class="terminal-line">
-                        <span class="user">minima</span>
-                        <span class="plain">@</span>
-                        <span class="host">simplicity</span>
-                        <span class="space"></span>
-                        <span class="path">~</span>
-                        <span class="space"></span>
-                        <span class="arrow1">›</span>
-                        <span class="space"></span>
-                        <span class="time">in 1.008s</span>
-                        <span class="space"></span>
-                        <span class="arrow2">›</span>
-                        <span class="space"></span>
-                        <span class="git">main</span>
-                        <span class="space"></span>
-                        <span class="prompt">$</span>
-                        <span class="cursor"></span>
-                    </div>
-                </div>
-            </div>
-        `;
+    const renderBlocks = (line, blocks, context) => {
+        const left = line.querySelector('[data-terminal-blocks="left"]');
+        const right = line.querySelector('[data-terminal-blocks="right"]');
+        left.replaceChildren();
+        right.replaceChildren();
+        if (!Array.isArray(blocks)) return;
+        for (const block of blocks) {
+            if (!block || !Array.isArray(block.segments)) continue;
+            const side = block.alignment === "right" || block.type === "rprompt" ? right : left;
+            const group = document.createElement("span");
+            group.className = "terminal-segments";
+            let previousBackground = "";
+            for (const segment of block.segments) {
+                if (!segment) continue;
+                const text = resolveText(segment, { ...context, block });
+                if (!text.trim()) continue;
+                const background = resolveTerminalColor(segment.background ?? segment.bg, colorPalette);
+                const foreground = resolveTerminalColor(segment.foreground ?? segment.fg, colorPalette);
+                const style = segment.style || "";
+                if (segment.leading_diamond) {
+                    const edge = document.createElement("span");
+                    edge.className = "terminal-separator terminal-separator--leading";
+                    edge.textContent = segment.leading_diamond;
+                    if (background) edge.style.setProperty("--separator-foreground", background);
+                    group.append(edge);
+                }
+                const item = document.createElement("span");
+                item.className = `terminal-segment${style ? ` terminal-segment--${style}` : ""}${background ? " is-filled" : ""}${segment.bold ? " is-bold" : ""}`;
+                item.textContent = text;
+                if (foreground) item.style.setProperty("--segment-foreground", foreground);
+                if (background) item.style.setProperty("--segment-background", background);
+                group.append(item);
+                if (segment.powerline_symbol) {
+                    const separator = document.createElement("span");
+                    separator.className = "terminal-separator terminal-separator--powerline";
+                    separator.textContent = segment.powerline_symbol;
+                    if (background) separator.style.setProperty("--separator-foreground", background);
+                    if (previousBackground) separator.style.setProperty("--separator-background", previousBackground);
+                    group.append(separator);
+                }
+                if (segment.trailing_diamond) {
+                    const edge = document.createElement("span");
+                    edge.className = "terminal-separator terminal-separator--trailing";
+                    edge.textContent = segment.trailing_diamond;
+                    if (background) edge.style.setProperty("--separator-foreground", background);
+                    group.append(edge);
+                }
+                previousBackground = background;
+            }
+            if (group.childElementCount) side.append(group);
+        }
+    };
 
-    container.innerHTML = previewMarkup;
+    const linesReceiver = preview.querySelector("[data-terminal-lines]");
+    const lineTemplate = linesReceiver.querySelector("[data-terminal-line-template]");
+    const outputLine = (step = {}, cursorVisible = true) => {
+        const line = lineTemplate.content.firstElementChild.cloneNode(true);
+        const lineValues = { ...values, ...step };
+        const blocks = Array.isArray(lineValues.blocks) ? lineValues.blocks : config.blocks;
+        const hasBlocks = Array.isArray(blocks);
+        const leftSegments = Array.isArray(lineValues.leftSegments)
+            ? [...lineValues.leftSegments]
+            : [];
+        if (!Array.isArray(lineValues.leftSegments)) {
+            const identity = [lineValues.username, lineValues.host].filter(value => String(value ?? "").trim()).join("@");
+            if (identity) leftSegments.push({ text: identity, tone: "text" });
+            if (String(lineValues.path ?? "").trim()) leftSegments.push({ text: ` ${lineValues.path}`, tone: "path" });
+            if (lineValues.showTime && String(lineValues.time ?? "").trim()) leftSegments.push({ text: ` \u203a ${lineValues.time}`, tone: "accent" });
+            if (lineValues.showGit && String(lineValues.gitBranch ?? "").trim()) leftSegments.push({ text: ` \u203a ${lineValues.gitBranch}`, tone: "accent-two" });
+        }
+        if (!hasBlocks && String(lineValues.prompt ?? "").trim()) {
+            leftSegments.push({
+                text: ` ${lineValues.prompt}`,
+                tone: (lineValues.promptError ?? lineValues.promptIsError) ? "error" : "text"
+            });
+        }
 
-    const preview = container.querySelector(".terminal-preview");
+        if (hasBlocks) {
+            renderBlocks(line, blocks, { step, lineValues, config });
+        } else {
+            renderSegments(line.querySelector('[data-terminal-blocks="left"]'), leftSegments);
+            renderSegments(line.querySelector('[data-terminal-blocks="right"]'), lineValues.rightSegments);
+        }
+        line.querySelector("[data-terminal-command]").textContent = String(lineValues.command ?? "");
+        line.querySelector(".cursor").classList.toggle("is-hidden", !cursorVisible);
+
+        const lineForeground = resolveTerminalColor(lineValues.foreground ?? lineValues.fg, colorPalette);
+        const lineBackground = resolveTerminalColor(lineValues.background ?? lineValues.bg, colorPalette);
+        if (lineForeground) line.style.setProperty("--line-foreground", lineForeground);
+        if (lineBackground) {
+            line.style.setProperty("--line-background", lineBackground);
+            line.classList.add("has-background");
+        }
+        return line;
+    };
+
+    const appendOutput = (step = {}) => {
+        if (Array.isArray(step.output)) {
+            if (!step.output.some(item => item && resolveText(item, { step, config }).trim())) return null;
+            const output = document.createElement("div");
+            output.className = "terminal-output-line terminal-output-line--segments";
+            renderSegments(output, step.output);
+            if (!output.childElementCount) return null;
+            return output;
+        }
+        if (step.output === undefined || step.output === null || String(step.output).trim() === "") return null;
+        const output = document.createElement("div");
+        output.className = "terminal-output-line";
+        output.textContent = String(step.output);
+        const foreground = resolveTerminalColor(step.outputForeground ?? step.outputFg, colorPalette);
+        const background = resolveTerminalColor(step.outputBackground ?? step.outputBg, colorPalette);
+        if (foreground) output.style.setProperty("--line-foreground", foreground);
+        if (background) {
+            output.style.setProperty("--line-background", background);
+            output.classList.add("has-background");
+        }
+        return output;
+    };
+
+    const steps = Array.isArray(values.steps) ? values.steps : [values];
+    steps.forEach((step, index) => {
+        if (!step || typeof step !== "object") return;
+        const line = outputLine(step, index === steps.length - 1);
+        linesReceiver.append(line);
+        const output = appendOutput(step);
+        if (output) linesReceiver.append(output);
+        if (typeof config.hooks?.onStep === "function") config.hooks.onStep({ step, index, line, output, preview });
+    });
+    if (typeof config.hooks?.onComplete === "function") config.hooks.onComplete(preview);
+
+    const initialPalette = terminalPalettes.some(item => item.id === values.palette) ? values.palette : "tokyo";
+    preview.dataset.palette = initialPalette;
+
     const picker = preview.querySelector(".terminal-palette-picker");
     const trigger = picker.querySelector(".terminal-palette-trigger");
     const menu = picker.querySelector(".terminal-palette-menu");
     const options = [...menu.querySelectorAll("[data-palette-option]")];
+    const activePalette = terminalPalettes.find(item => item.id === initialPalette);
+    options.forEach(option => option.setAttribute("aria-checked", String(option.dataset.paletteOption === initialPalette)));
+    trigger.setAttribute("aria-label", `Choose color scheme: ${activePalette.name}`);
 
     const closeMenu = (returnFocus = false) => {
         menu.hidden = true;
@@ -89,11 +250,12 @@ function createTerminalPreview(containerId) {
         if (returnFocus) trigger.focus();
     };
 
-    trigger.addEventListener("click", () => {
+    const toggleMenu = () => {
         menu.hidden = !menu.hidden;
         trigger.setAttribute("aria-expanded", String(!menu.hidden));
         if (!menu.hidden) options.find(option => option.getAttribute("aria-checked") === "true")?.focus();
-    });
+    };
+    trigger.addEventListener("click", toggleMenu);
 
     menu.addEventListener("click", event => {
         const option = event.target.closest("[data-palette-option]");
@@ -122,4 +284,6 @@ function createTerminalPreview(containerId) {
     document.addEventListener("click", event => {
         if (!picker.contains(event.target)) closeMenu();
     });
+
+    return preview;
 }

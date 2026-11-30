@@ -37,7 +37,7 @@
     <link rel="icon" type="image/webp" href="../assets/images/tabicon.webp">
     <link rel="stylesheet" href="../css/video-player.css?player=22">
     <link rel="stylesheet" href="../css/product-pages.css?v=1">
-    <link rel="stylesheet" href="../css/lamina-calculator.css?v=1">
+    <link rel="stylesheet" href="../css/lamina-calculator.css?v=5">
     <link rel="stylesheet" href="../css/style.css?interface=127">
 
     <title>Lamina ✦ | Chill-Astro Software</title>
@@ -463,34 +463,36 @@
             </li>
         </ul>
 
-        <pre><code>
-{
+        <pre class="lamina-line-numbered"><code class="lamina-code-line-numbered">
+ {
   "Metadata": {
-    "Name": "Epic Lamina Module",
-    "Author": "Habibi.exe",
+    "Name": "GST Calculator",
+    "Author": "Chill-Astro Software",
     "Version": "1.0",
-    "Description": "Finds force using F = dp/dt, assuming constant mass.",
-    "Repo": "about:blank"
+    "Description": "Calculate GST Amount and Total Price",
+    "Repo": "https://github.com/Chill-Astro/Lamina-Modules-Repo"
   },
   "UI": {
-    "Formula": "F = m * a",
+    "Formula": "Total = Price + (Price * GST%)",
     "Inputs": [
-      {
-        "Header": "Enter Mass : ",
-        "Placeholder": "0.0",
-        "Key": "mass"
+      { 
+        "Header": "Net Price", 
+        "Label": "Amount before tax", 
+        "Key": "price", 
+        "Placeholder": "100.0" 
       },
-      {
-        "Header": "Enter Acceleration : ",
-        "Placeholder": "0.0",
-        "Key": "acceleration"
+      { 
+        "Header": "GST Percentage", 
+        "Label": "Tax Rate (%)", 
+        "Key": "tax_rate", 
+        "Placeholder": "18" 
       }
     ]
   },
   "Logic": {
-    "Output": "Force = " + mass * acceleration,
-    "Error": "Please enter valid numerical values for mass and acceleration."
-  }
+    "Output": "'GST Amount: ' + (price * tax_rate / 100) + ' | Total Price: ' + (price + (price * tax_rate / 100))",
+    "Error": "Please enter valid numbers for price and rate."
+   }
 }</code></pre>
 
         <li>
@@ -557,7 +559,7 @@
 <script src="../js/main.js?effects=15"></script>
 <script src="../js/site-settings.js?settings=10"></script>
 <script src="../js/video-player.js?player=12"></script>
-<script src="../js/lamina.js"></script>
+<script src="../js/lamina.js?v=2"></script>
 
 </body>
 </html>

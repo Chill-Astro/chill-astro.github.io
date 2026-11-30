@@ -58,10 +58,36 @@
             });
     }
 
+    function addLineNumbers() {
+        document.querySelectorAll(".lamina-code-line-numbered").forEach((code) => {
+            const source = code.textContent
+                .replace(/^\s*\r?\n/, "")
+                .replace(/\r?\n\s*$/, "");
+            const fragment = document.createDocumentFragment();
+
+            source.split(/\r?\n/).forEach((line, index) => {
+                const row = document.createElement("span");
+                row.className = "lamina-code-line";
+                const number = document.createElement("span");
+                number.className = "lamina-code-number";
+                number.setAttribute("aria-hidden", "true");
+                number.textContent = String(index + 1);
+                const content = document.createElement("span");
+                content.className = "lamina-code-content";
+                content.textContent = line.replace(/^ /, "");
+                row.append(number, content);
+                fragment.append(row);
+            });
+
+            code.replaceChildren(fragment);
+        });
+    }
+
 
     function init() {
         prepareMedia();
         prepareYoutube();
+        addLineNumbers();
     }
 
 

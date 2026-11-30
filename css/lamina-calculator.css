@@ -50,6 +50,51 @@
     margin-bottom: 8px;
 }
 
+.lamina-code-line-numbered{
+    display:block;
+    width:100%;
+    min-width:0;
+}
+
+.lamina-content pre.lamina-line-numbered{
+    padding:0;
+}
+
+.lamina-code-line-numbered .lamina-code-line{
+    display:grid;
+    grid-template-columns:3rem minmax(0,1fr);
+    min-width:100%;
+    min-height:1.65em;
+}
+
+.lamina-code-line-numbered .lamina-code-number{
+    position:sticky;
+    left:0;
+    z-index:1;
+    padding-right:.75rem;
+    border-right:1px solid var(--line, var(--card-border));
+    background:var(--surface);
+    color:var(--muted);
+    text-align:right;
+    user-select:none;
+}
+
+.lamina-code-line-numbered .lamina-code-content{
+    display:block;
+    padding:0 1rem;
+    min-width:0;
+    white-space:pre-wrap;
+    overflow-wrap:anywhere;
+}
+
+.lamina-code-line-numbered .lamina-code-line:first-child > span{
+    padding-top:.65rem;
+}
+
+.lamina-code-line-numbered .lamina-code-line:last-child > span{
+    padding-bottom:.65rem;
+}
+
 
 /* =========================================================
    HERO MEDIA
