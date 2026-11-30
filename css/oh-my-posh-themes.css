@@ -127,7 +127,7 @@
 
 .theme-showcase .terminal-titlebar{
 
-    padding:0 14px;
+    padding:0 0 0 14px;
 
 }
 
@@ -302,7 +302,7 @@
     .theme-showcase .minima-preview .terminal-titlebar{
 
         height:34px;
-        padding:0 12px;
+        padding:0 0 0 12px;
 
     }
 

@@ -3447,3 +3447,61 @@ html:not(.effects-blur) body .mobile-nav-backdrop {
         transform: none !important;
     }
 }
+
+/* Keep these content sections visually stable when the pointer passes over them. */
+@media (hover: hover) and (pointer: fine) {
+    html body:has(.eeg-page) .eeg-app,
+    html body:has(.eeg-page) .eeg-app:hover {
+        background: none !important;
+        background-color: transparent !important;
+        background-image: none !important;
+        border: 0 !important;
+        box-shadow: none !important;
+        filter: none !important;
+        transform: none !important;
+        transition: none !important;
+        backdrop-filter: none !important;
+        -webkit-backdrop-filter: none !important;
+    }
+    html body:has(.hero .saturn-frame) .hero,
+    html body:has(.hero .saturn-frame) .hero:hover,
+    html body:has(.doc-intro-card) .doc-intro-card,
+    html body:has(.doc-intro-card) .doc-intro-card:hover,
+    html body:has(.omp-page) .theme-showcase,
+    html body:has(.omp-page) .theme-showcase:hover {
+        transform: none !important;
+        filter: none !important;
+        box-shadow: var(--shadow) !important;
+        transition: none !important;
+        backdrop-filter: none !important;
+        -webkit-backdrop-filter: none !important;
+    }
+
+    html body:has(.hero .saturn-frame) .saturn-frame .logo-circle:hover,
+    html body:has(.hero .saturn-frame) .hero:hover .saturn-frame .logo-circle {
+        transform: translate(-50%, -50%) !important;
+        box-shadow: 0 10px 38px rgba(0, 0, 0, .42), 0 0 0 1px rgba(255, 255, 255, .2) !important;
+    }
+    html body:has(.hero .saturn-frame) .hero:hover .saturn-frame .logo-circle img {
+        transform: none !important;
+    }
+}
+
+html body:has(.eeg-page) .eeg-app {
+    background: none !important;
+    background-color: transparent !important;
+    background-image: none !important;
+    border: 0 !important;
+    box-shadow: none !important;
+    filter: none !important;
+    transform: none !important;
+    transition: none !important;
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+}
+
+html body:has(.eeg-page) .eeg-app + .eeg-app {
+    border: 0 !important;
+    border-top: 1px solid var(--line) !important;
+    padding-top: 2rem !important;
+}

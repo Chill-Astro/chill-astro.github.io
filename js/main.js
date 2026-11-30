@@ -559,7 +559,7 @@ function initUiSounds() {
             clearHoverShadow();
         } else if (hasPointerPosition) {
             const element = document.elementFromPoint(pointerX, pointerY);
-            hoverTarget = element?.closest("button,a,[role='button'],summary,input[type='button'],input[type='submit'],.project-card,.additional-card,.feature-card,.theme-showcase,.hero,.game-showcase,.eeg-app,.future,.error-shell") || null;
+            hoverTarget = element?.closest("button,a,[role='button'],summary,input[type='button'],input[type='submit'],.project-card,.additional-card,.feature-card,.game-showcase,.future,.error-shell") || null;
             if (hoverTarget) scheduleHoverShadow();
         }
     });
@@ -592,7 +592,7 @@ function initUiSounds() {
 
     document.addEventListener("pointermove", event => {
         if (window.siteSettings?.lite === true) return;
-        const target = event.target.closest("button,a,[role='button'],summary,input[type='button'],input[type='submit'],.project-card,.additional-card,.feature-card,.theme-showcase,.hero,.game-showcase,.eeg-app,.future,.error-shell");
+        const target = event.target.closest("button,a,[role='button'],summary,input[type='button'],input[type='submit'],.project-card,.additional-card,.feature-card,.game-showcase,.future,.error-shell");
         if (!target) return;
 
         hoverTarget = target;

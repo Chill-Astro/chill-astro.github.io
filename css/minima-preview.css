@@ -19,13 +19,22 @@
 
 .minima-preview{
 
+    --preview-bg:#24283B;
+    --preview-bar:#1F2335;
+    --preview-text:#C0CAF5;
+    --preview-path:#7DCFFF;
+    --preview-accent:#7AA2F7;
+    --preview-accent-two:#73DACA;
+    --preview-border:#414868;
+    --preview-hover:#414868;
+
     display:block;
     width:100%;
     max-width:100%;
 
-    background:#24283B;
+    background:var(--preview-bg);
 
-    border:1px solid #414868;
+    border:1px solid var(--preview-border);
     border-radius:10px;
 
     overflow:hidden;
@@ -36,6 +45,55 @@
 
 }
 
+.minima-preview[data-palette="catppuccin"]{
+    --preview-bg:#1e1e2e; --preview-bar:#181825; --preview-text:#cdd6f4;
+    --preview-path:#89b4fa; --preview-accent:#b4befe; --preview-accent-two:#a6e3a1;
+    --preview-border:#313244;
+    --preview-hover:#313244;
+}
+.minima-preview[data-palette="dracula"]{
+    --preview-bg:#282a36; --preview-bar:#21222c; --preview-text:#f8f8f2;
+    --preview-path:#8be9fd; --preview-accent:#bd93f9; --preview-accent-two:#50fa7b;
+    --preview-border:#44475a;
+    --preview-hover:#44475a;
+}
+.minima-preview[data-palette="vscode"]{
+    --preview-bg:#1e1e1e; --preview-bar:#181818; --preview-text:#d4d4d4;
+    --preview-path:#4fc1ff; --preview-accent:#569cd6; --preview-accent-two:#4ec9b0;
+    --preview-border:#333333;
+    --preview-hover:#333333;
+}
+.minima-preview[data-palette="solarized"]{
+    --preview-bg:#002b36; --preview-bar:#073642; --preview-text:#839496;
+    --preview-path:#268bd2; --preview-accent:#b58900; --preview-accent-two:#2aa198;
+    --preview-border:#16434d;
+    --preview-hover:#16434d;
+}
+.minima-preview[data-palette="nord"]{
+    --preview-bg:#2e3440; --preview-bar:#242933; --preview-text:#d8dee9;
+    --preview-path:#88c0d0; --preview-accent:#81a1c1; --preview-accent-two:#a3be8c;
+    --preview-border:#3b4252;
+    --preview-hover:#3b4252;
+}
+.minima-preview[data-palette="gruvbox"]{
+    --preview-bg:#282828; --preview-bar:#1d2021; --preview-text:#ebdbb2;
+    --preview-path:#83a598; --preview-accent:#fabd2f; --preview-accent-two:#b8bb26;
+    --preview-border:#3c3836;
+    --preview-hover:#3c3836;
+}
+.minima-preview[data-palette="onedark"]{
+    --preview-bg:#282c34; --preview-bar:#21252b; --preview-text:#abb2bf;
+    --preview-path:#61afef; --preview-accent:#c678dd; --preview-accent-two:#98c379;
+    --preview-border:#3e4451;
+    --preview-hover:#3e4451;
+}
+.minima-preview[data-palette="monokai"]{
+    --preview-bg:#272822; --preview-bar:#1e1f1c; --preview-text:#f8f8f2;
+    --preview-path:#66d9ef; --preview-accent:#ae81ff; --preview-accent-two:#a6e22e;
+    --preview-border:#3e3d32;
+    --preview-hover:#3e3d32;
+}
+
 /* ======================================
    Title Bar
 ====================================== */
@@ -44,30 +102,225 @@
 
     height:40px;
 
-    background:#1F2335;
+    background:var(--preview-bar);
 
     border-bottom:1px solid rgba(255,255,255,.04);
 
     display:flex;
     align-items:center;
 
-    padding:0 16px;
+    justify-content:flex-start;
+    padding:0 0 0 14px;
 
+}
+
+.minima-preview .terminal-window-title{
+
+    color:#C0CAF5;
+    font:500 12px/1 "Segoe UI",sans-serif;
+
+}
+
+.minima-preview .terminal-tab{
+    display:flex;
+    align-items:center;
+    gap:9px;
+    align-self:flex-end;
+    height:34px;
+    min-width:220px;
+    padding:0 10px;
+    border:1px solid rgba(255,255,255,.08);
+    border-bottom-color:var(--preview-bg);
+    border-radius:7px 7px 0 0;
+    background:var(--preview-bg);
+    color:#f4f4f5;
+    font:500 12px/1 "Segoe UI",sans-serif;
+}
+
+.minima-preview .terminal-tab-icon{
+    display:grid;
+    place-items:center;
+    width:15px;
+    height:15px;
+    border:1px solid #c7d4f4;
+    border-radius:2px;
+    color:#d9e4ff;
+    font:700 8px/1 Consolas,monospace;
+}
+
+.minima-preview .terminal-tab-close{
+    position:relative;
+    display:grid;
+    place-items:center;
+    flex:0 0 24px;
+    width:24px;
+    height:24px;
+    margin-left:auto;
+    border-radius:4px;
+    color:var(--preview-text);
+}
+
+.minima-preview .terminal-tab-close::before,
+.minima-preview .terminal-tab-close::after{
+    content:"";
+    position:absolute;
+    width:10px;
+    height:1px;
+    background:currentColor;
+}
+
+.minima-preview .terminal-tab-close::before{ transform:rotate(45deg); }
+.minima-preview .terminal-tab-close::after{ transform:rotate(-45deg); }
+
+@media (hover:hover) and (pointer:fine){
+    .minima-preview .terminal-tab-close:hover{ background:var(--preview-hover); }
+}
+
+.minima-preview .terminal-tab-actions{
+    display:flex;
+    align-items:center;
+    height:28px;
+    margin-left:6px;
+    color:#f4f4f5;
+    font:16px/1 "Segoe UI",sans-serif;
+    border-radius:4px;
+}
+
+.minima-preview .terminal-new-tab{
+    position:relative;
+    display:grid;
+    place-items:center;
+    width:32px;
+    height:28px;
+    border-radius:4px;
+}
+.minima-preview .terminal-tab-actions .terminal-new-tab{ border-radius:0; }
+.minima-preview .terminal-new-tab::after{
+    content:"";
+    position:absolute;
+    top:6px;
+    right:0;
+    height:16px;
+    border-right:1px solid color-mix(in srgb,var(--text) 22%,transparent);
+}
+
+.minima-preview .terminal-palette-picker{ position:relative; }
+.minima-preview .terminal-palette-trigger{
+    appearance:none;
+    display:grid;
+    place-items:center;
+    width:32px;
+    height:28px;
+    padding:0;
+    border:0;
+    border-radius:4px;
+    background:transparent;
+    color:var(--text);
+    cursor:pointer;
+}
+.minima-preview .terminal-palette-chevron{
+    width:6px;
+    height:6px;
+    margin-top:-3px;
+    border-right:1px solid var(--text);
+    border-bottom:1px solid var(--text);
+    transform:rotate(45deg);
+}
+.minima-preview .terminal-palette-trigger:focus-visible,
+.minima-preview .terminal-palette-option:focus-visible{
+    outline:2px solid var(--text);
+    outline-offset:2px;
+}
+.minima-preview .terminal-palette-menu{
+    position:absolute;
+    z-index:30;
+    top:calc(100% + 6px);
+    left:0;
+    width:224px;
+    max-height:min(60vh, 300px);
+    padding:5px;
+    overflow-y:auto;
+    overscroll-behavior:contain;
+    border:1px solid var(--line);
+    border-radius:6px;
+    background:var(--bg);
+    color:var(--text);
+    box-shadow:0 10px 26px rgba(0,0,0,.32);
+    font:13px/1.3 "Segoe UI",sans-serif;
+}
+.minima-preview .terminal-palette-menu[hidden]{ display:none; }
+.minima-preview .terminal-palette-option{
+    appearance:none;
+    display:flex;
+    align-items:center;
+    gap:9px;
+    width:100%;
+    min-height:34px;
+    padding:5px 8px;
+    border:0;
+    border-radius:4px;
+    background:transparent;
+    color:var(--text);
+    text-align:left;
+    font:inherit;
+    cursor:pointer;
+}
+.minima-preview .terminal-palette-option:hover,
+.minima-preview .terminal-palette-option[aria-checked="true"]{
+    background:var(--preview-hover);
+    color:var(--preview-text);
+}
+.minima-preview .terminal-palette-radio{
+    display:grid;
+    place-items:center;
+    flex:0 0 14px;
+    width:14px;
+    height:14px;
+    border:1px solid currentColor;
+    border-radius:50%;
+    margin-left:auto;
+}
+.minima-preview .terminal-palette-option[aria-checked="true"] .terminal-palette-radio::after{
+    content:"";
+    width:6px;
+    height:6px;
+    border-radius:50%;
+    background:currentColor;
+}
+
+.minima-preview:has(.terminal-palette-menu:not([hidden])){
+    position:relative;
+    z-index:2147483000;
+    overflow:visible;
+}
+
+@media (hover:hover) and (pointer:fine){
+    .minima-preview .terminal-tab-actions:hover,
+    .minima-preview .terminal-new-tab:hover,
+    .minima-preview .terminal-palette-trigger:hover{
+        background:var(--preview-hover);
+        color:var(--preview-text);
+    }
 }
 
 .minima-preview .terminal-controls{
 
     display:flex;
-    gap:8px;
+    align-items:stretch;
+    height:100%;
+    margin-left:auto;
 
 }
 
 .minima-preview .control{
 
-    width:12px;
-    height:12px;
+    position:relative;
+    display:grid;
+    place-items:center;
+    width:48px;
+    height:100%;
 
-    border-radius:50%;
+    border-radius:0;
 
 }
 
@@ -119,55 +372,55 @@
 
 .minima-preview .user{
 
-    color:#C0CAF5;
+    color:var(--preview-text);
 
 }
 
 .minima-preview .plain{
 
-    color:#C0CAF5;
+    color:var(--preview-text);
 
 }
 
 .minima-preview .host{
 
-    color:#C0CAF5;
+    color:var(--preview-text);
 
 }
 
 .minima-preview .path{
 
-    color:#7DCFFF;
+    color:var(--preview-path);
 
 }
 
 .minima-preview .arrow1{
 
-    color:#7AA2F7;
+    color:var(--preview-accent);
 
 }
 
 .minima-preview .time{
 
-    color:#7AA2F7;
+    color:var(--preview-accent);
 
 }
 
 .minima-preview .arrow2{
 
-    color:#73DACA;
+    color:var(--preview-accent-two);
 
 }
 
 .minima-preview .git{
 
-    color:#73DACA;
+    color:var(--preview-accent-two);
 
 }
 
 .minima-preview .prompt{
 
-    color:#C0CAF5;
+    color:var(--preview-text);
 
 }
 
@@ -195,7 +448,7 @@
 
     margin-left:6px;
 
-    background:#C0CAF5;
+    background:var(--preview-text);
 
     animation:minimaCursor 1s steps(1) infinite;
 
@@ -229,4 +482,48 @@
 
     }
 
+}
+
+/* Windows 11-style title bar controls. */
+.minima-preview .minimize,
+.minima-preview .maximize { background: transparent; }
+.minima-preview .close {
+    background:transparent;
+    border-radius:0 9px 0 0;
+}
+.minima-preview .minimize::before {
+    content: "";
+    width: 10px;
+    height: 1px;
+    background: var(--preview-text);
+}
+.minima-preview .maximize::before {
+    content: "";
+    width: 9px;
+    height: 9px;
+    border: 1px solid var(--preview-text);
+}
+.minima-preview .close::before,
+.minima-preview .close::after {
+    content: "";
+    position: absolute;
+    width: 12px;
+    height: 1px;
+    background: var(--preview-text);
+}
+.minima-preview .close::before { transform: rotate(45deg); }
+.minima-preview .close::after { transform: rotate(-45deg); }
+@media (hover: hover) and (pointer: fine) {
+    .minima-preview .minimize:hover,
+    .minima-preview .maximize:hover {
+        background:var(--preview-hover);
+        color:var(--preview-text);
+    }
+    .minima-preview .close:hover { background:#C42B1C; }
+}
+
+@media(max-width:500px){
+    .minima-preview .terminal-titlebar{ padding-left:6px; }
+    .minima-preview .terminal-tab{ min-width:150px; }
+    .minima-preview .control{ width:34px; }
 }
