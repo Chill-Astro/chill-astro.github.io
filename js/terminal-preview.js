@@ -246,14 +246,31 @@ function createTerminalPreview(containerId, config = {}) {
 
     const closeMenu = (returnFocus = false) => {
         menu.hidden = true;
+        menu.classList.remove("opens-up");
         trigger.setAttribute("aria-expanded", "false");
         if (returnFocus) trigger.focus();
+    };
+
+    const positionMenu = () => {
+        const pickerRect = picker.getBoundingClientRect();
+        const menuWidth = menu.getBoundingClientRect().width;
+        const edge = 8;
+        const left = Math.max(edge - pickerRect.left, Math.min(0, window.innerWidth - edge - pickerRect.left - menuWidth));
+        menu.style.left = `${left}px`;
+        menu.style.right = "auto";
+
+        const menuHeight = menu.getBoundingClientRect().height;
+        const spaceBelow = window.innerHeight - pickerRect.bottom - edge;
+        menu.classList.toggle("opens-up", spaceBelow < menuHeight + 6 && pickerRect.top > menuHeight + 6);
     };
 
     const toggleMenu = () => {
         menu.hidden = !menu.hidden;
         trigger.setAttribute("aria-expanded", String(!menu.hidden));
-        if (!menu.hidden) options.find(option => option.getAttribute("aria-checked") === "true")?.focus();
+        if (!menu.hidden) {
+            positionMenu();
+            options.find(option => option.getAttribute("aria-checked") === "true")?.focus();
+        }
     };
     trigger.addEventListener("click", toggleMenu);
 
