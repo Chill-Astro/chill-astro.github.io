@@ -66,6 +66,34 @@ const minimaThemeConfig = {
 
 const minimaThemeJson = JSON.stringify(minimaThemeConfig, null, 2);
 
+const bubbyThemeConfig = {
+    "$schema": "https://raw.githubusercontent.com/JanDeDobbeleer/oh-my-posh/main/themes/schema.json",
+    "palette": {
+        "cyan": "cyan",
+        "green": "green",
+        "yellow": "yellow",
+        "red": "red",
+        "text": "black",
+        "white": "white"
+    },
+    "blocks": [{
+        "alignment": "left",
+        "segments": [
+            { "background": "p:yellow", "foreground": "p:text", "leading_diamond": "\uE0B6", "trailing_diamond": "\uE0B4", "style": "diamond", "template": "\uF0E7", "type": "root" },
+            { "foreground": "p:white", "style": "plain", "template": "{{ if .Root }} \u276f {{ end }}", "type": "text" },
+            { "background": "p:cyan", "foreground": "p:text", "leading_diamond": "\uE0B6", "trailing_diamond": "\uE0B4", "style": "diamond", "options": { "home_icon": "~", "style": "full" }, "template": "{{ .Path }}", "type": "path" },
+            { "foreground": "p:white", "style": "plain", "template": `{{ if and .Segments.Git.HEAD (ne .Segments.Git.HEAD "master") }} \u276f {{ end }}`, "type": "text" },
+            { "background": "p:green", "foreground": "p:text", "leading_diamond": "\uE0B6", "trailing_diamond": "\uE0B4", "style": "diamond", "options": { "branch_icon": "\uE725 ", "cherry_pick_icon": "\uE29B ", "commit_icon": "\uF417 ", "merge_icon": "\uE727 ", "no_commits_icon": "\uF0C3 ", "rebase_icon": "\uE728 ", "revert_icon": "\uF0E2 ", "tag_icon": "\uF412 " }, "template": `{{ if and .HEAD (ne .HEAD "master") }}{{ .HEAD }}{{ end }}`, "type": "git" },
+            { "foreground": "p:white", "foreground_templates": ["{{ if gt .Code 0 }}p:red{{ end }}"], "style": "plain", "template": " \u276f", "type": "text" }
+        ],
+        "type": "prompt"
+    }],
+    "final_space": true,
+    "version": 4
+};
+
+const bubbyThemeJson = JSON.stringify(bubbyThemeConfig, null, 2);
+
 function highlightJsonLine(line, element) {
     const tokenPattern = /("(?:\\.|[^"\\])*"(?=\s*:)|"(?:\\.|[^"\\])*"|-?\b\d+(?:\.\d+)?\b|\b(?:true|false|null)\b|[{}\[\],:])/g;
     let cursor = 0;
@@ -171,6 +199,63 @@ function initMinimaCodeDialog() {
     };
 
     dialog.querySelector("[data-download-minima-code]")?.addEventListener("click", downloadMinimaTheme);
+
+    const bubbyDialog = document.getElementById("bubby-code-dialog");
+    if (!bubbyDialog) return;
+    const bubbyLines = bubbyDialog.querySelector("[data-bubby-code-lines]");
+    const bubbyStatus = bubbyDialog.querySelector("[data-bubby-code-status]");
+    bubbyThemeJson.split("\n").forEach((line, index) => {
+        const row = document.createElement("div");
+        row.className = "minima-code-line";
+        const number = document.createElement("span");
+        number.className = "minima-code-number";
+        number.textContent = String(index + 1);
+        const content = document.createElement("code");
+        content.className = "minima-code-content";
+        highlightJsonLine(line, content);
+        row.append(number, content);
+        bubbyLines.append(row);
+    });
+    const bubbyOpener = document.querySelector("[data-open-bubby-code]");
+    const closeBubby = () => {
+        bubbyDialog.classList.remove("is-open");
+        bubbyDialog.hidden = true;
+        bubbyOpener?.focus();
+    };
+    bubbyOpener?.addEventListener("click", () => {
+        bubbyStatus.textContent = "";
+        bubbyDialog.hidden = false;
+        requestAnimationFrame(() => {
+            bubbyDialog.classList.add("is-open");
+            bubbyDialog.querySelector(".minima-code-editor")?.focus();
+        });
+    });
+    bubbyDialog.querySelector("[data-close-bubby-code]")?.addEventListener("click", closeBubby);
+    bubbyDialog.addEventListener("click", event => {
+        if (event.target === bubbyDialog) closeBubby();
+    });
+    bubbyDialog.addEventListener("keydown", event => {
+        if (event.key === "Escape") {
+            event.preventDefault();
+            closeBubby();
+        }
+    });
+    bubbyDialog.querySelector("[data-copy-bubby-code]")?.addEventListener("click", async () => {
+        try {
+            await navigator.clipboard.writeText(bubbyThemeJson);
+            bubbyStatus.textContent = "Copied to clipboard";
+        } catch {
+            bubbyStatus.textContent = "Copy failed. Select the code and copy it manually.";
+        }
+    });
+    bubbyDialog.querySelector("[data-download-bubby-code]")?.addEventListener("click", () => {
+        const url = URL.createObjectURL(new Blob([bubbyThemeJson], { type: "application/json" }));
+        const link = document.createElement("a");
+        link.href = url;
+        link.download = "Bubby.omp.json";
+        link.click();
+        setTimeout(() => URL.revokeObjectURL(url), 1000);
+    });
 }
 
 function loadTerminalPreviews() {
@@ -221,6 +306,35 @@ function loadTerminalPreviews() {
                 showGit: true,
                 background: ""
             }
+        ]
+    });
+
+    const bubbyPromptBlocks = ({ isRoot = false, isError = false } = {}) => [{
+        alignment: "left",
+        segments: [
+            ...(isRoot ? [{ text: "\uF0E7", background: "p:yellow", foreground: "p:text", style: "pill" }] : []),
+            ...(isRoot ? [{ text: " \u276f ", foreground: "p:white" }] : []),
+            { text: "~\\Chill-Astro\\chill-astro.github.io", background: "p:cyan", foreground: "p:text", style: "pill" },
+            { text: " \u276f ", foreground: "p:white" },
+            { text: "\uE725 main", background: "p:green", foreground: "p:text", style: "pill" },
+            { text: " \u276f", foreground: isError ? "p:red" : "p:white" }
+        ]
+    }];
+
+    createTerminalPreview("terminal-bubby", {
+        palette: {
+            cyan: "cyan",
+            green: "green",
+            yellow: "yellow",
+            red: "red",
+            text: "black",
+            white: "white"
+        },
+        blocks: bubbyPromptBlocks(),
+        steps: [
+            { blocks: bubbyPromptBlocks(), command: "touch grass", output: "touch grass : Command not found", outputForeground: "theme.error" },
+            { blocks: bubbyPromptBlocks({ isError: true }), command: "su", output: "Password: ****************" },
+            { blocks: bubbyPromptBlocks({ isRoot: true }), command: "" }
         ]
     });
 

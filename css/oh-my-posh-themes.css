@@ -165,7 +165,7 @@
 
 }
 
-.theme-description #terminal-minima {
+.theme-description [data-terminal-preview] {
 
     align-self:stretch;
     width:100%;
@@ -188,6 +188,11 @@
 
     margin-bottom:2rem;
 
+}
+
+.theme-description .minima-description{
+    width:100%;
+    text-align:center;
 }
 
 .theme-description h3{
@@ -238,6 +243,11 @@
 }
 
 .theme-actions .primary-btn{ margin:0; }
+.theme-actions--left{
+    justify-content:flex-start;
+    margin-top:.75rem;
+    margin-left:0;
+}
 .show-code-icon{
     width:1.15em;
     height:1.15em;
@@ -353,7 +363,7 @@ html.effects-blur .minima-code-footer{ background:color-mix(in srgb,var(--surfac
     height:100%;
     overflow:auto;
     background:var(--bg);
-    font:13px/1.65 Consolas,"Cascadia Code","Fira Code",monospace;
+    font:13px/1.65 "FiraCodeNerdFont-Regular","Fira Code Nerd Font","Fira Code",Consolas,"Cascadia Code",monospace;
     tab-size:2;
 }
 html.effects-blur .minima-code-editor{ background:color-mix(in srgb,var(--bg) 50%,transparent); }
@@ -521,6 +531,17 @@ html body:has(.omp-page) .omp-page .theme-showcase:hover{
 
         min-width:0;
 
+    }
+
+    .theme-description .theme-actions--left .primary-btn{
+        width:auto;
+        min-width:0;
+    }
+
+    .theme-actions--left{
+        flex-direction:row;
+        align-items:center;
+        justify-content:flex-start;
     }
 
 }

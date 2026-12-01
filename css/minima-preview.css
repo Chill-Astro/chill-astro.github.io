@@ -2,6 +2,14 @@
    Minima Preview
 ====================================== */
 
+@font-face{
+    font-family:"FiraCodeNerdFont-Regular";
+    src:url("../fonts/FiraCodeNerdFont-Regular.ttf") format("truetype");
+    font-weight:400;
+    font-style:normal;
+    font-display:swap;
+}
+
 .minima-logo{
 
     display:block;
@@ -25,6 +33,8 @@
     --preview-path:#7DCFFF;
     --preview-accent:#7AA2F7;
     --preview-accent-two:#73DACA;
+    --preview-black:#1D202F; --preview-red:#F7768E; --preview-green:#9ECE6A; --preview-yellow:#E0AF68;
+    --preview-blue:#7AA2F7; --preview-magenta:#BB9AF7; --preview-cyan:#7DCFFF; --preview-white:#A9B1D6;
     --preview-border:#414868;
     --preview-hover:#414868;
     --preview-error:#F7768E;
@@ -40,7 +50,7 @@
 
     overflow:hidden;
 
-    font-family:"Fira Code",monospace;
+    font-family:"FiraCodeNerdFont-Regular","Fira Code Nerd Font","Fira Code",monospace;
 
     box-shadow:0 18px 50px rgba(0,0,0,.28);
 
@@ -49,6 +59,8 @@
 .minima-preview[data-palette="catppuccin"]{
     --preview-bg:#1e1e2e; --preview-bar:#181825; --preview-text:#cdd6f4;
     --preview-path:#89b4fa; --preview-accent:#b4befe; --preview-accent-two:#a6e3a1;
+    --preview-black:#45475A; --preview-red:#F38BA8; --preview-green:#A6E3A1; --preview-yellow:#F9E2AF;
+    --preview-blue:#89B4FA; --preview-magenta:#CBA6F7; --preview-cyan:#94E2D5; --preview-white:#BAC2DE;
     --preview-border:#313244;
     --preview-hover:#313244;
     --preview-error:#f38ba8;
@@ -56,6 +68,8 @@
 .minima-preview[data-palette="dracula"]{
     --preview-bg:#282a36; --preview-bar:#21222c; --preview-text:#f8f8f2;
     --preview-path:#8be9fd; --preview-accent:#bd93f9; --preview-accent-two:#50fa7b;
+    --preview-black:#21222C; --preview-red:#FF5555; --preview-green:#50FA7B; --preview-yellow:#F1FA8C;
+    --preview-blue:#BD93F9; --preview-magenta:#FF79C6; --preview-cyan:#8BE9FD; --preview-white:#F8F8F2;
     --preview-border:#44475a;
     --preview-hover:#44475a;
     --preview-error:#ff5555;
@@ -63,6 +77,8 @@
 .minima-preview[data-palette="vscode"]{
     --preview-bg:#1e1e1e; --preview-bar:#181818; --preview-text:#d4d4d4;
     --preview-path:#4fc1ff; --preview-accent:#569cd6; --preview-accent-two:#4ec9b0;
+    --preview-black:#000000; --preview-red:#CD3131; --preview-green:#0DBC79; --preview-yellow:#E5E510;
+    --preview-blue:#2472C8; --preview-magenta:#BC3FBC; --preview-cyan:#11A8CD; --preview-white:#E5E5E5;
     --preview-border:#333333;
     --preview-hover:#333333;
     --preview-error:#f44747;
@@ -70,6 +86,8 @@
 .minima-preview[data-palette="solarized"]{
     --preview-bg:#002b36; --preview-bar:#073642; --preview-text:#839496;
     --preview-path:#268bd2; --preview-accent:#b58900; --preview-accent-two:#2aa198;
+    --preview-black:#073642; --preview-red:#DC322F; --preview-green:#859900; --preview-yellow:#B58900;
+    --preview-blue:#268BD2; --preview-magenta:#D33682; --preview-cyan:#2AA198; --preview-white:#EEE8D5;
     --preview-border:#16434d;
     --preview-hover:#16434d;
     --preview-error:#dc322f;
@@ -77,6 +95,8 @@
 .minima-preview[data-palette="nord"]{
     --preview-bg:#2e3440; --preview-bar:#242933; --preview-text:#d8dee9;
     --preview-path:#88c0d0; --preview-accent:#81a1c1; --preview-accent-two:#a3be8c;
+    --preview-black:#3B4252; --preview-red:#BF616A; --preview-green:#A3BE8C; --preview-yellow:#EBCB8B;
+    --preview-blue:#81A1C1; --preview-magenta:#B48EAD; --preview-cyan:#88C0D0; --preview-white:#E5E9F0;
     --preview-border:#3b4252;
     --preview-hover:#3b4252;
     --preview-error:#bf616a;
@@ -84,6 +104,8 @@
 .minima-preview[data-palette="gruvbox"]{
     --preview-bg:#282828; --preview-bar:#1d2021; --preview-text:#ebdbb2;
     --preview-path:#83a598; --preview-accent:#fabd2f; --preview-accent-two:#b8bb26;
+    --preview-black:#282828; --preview-red:#CC241D; --preview-green:#98971A; --preview-yellow:#D79921;
+    --preview-blue:#458588; --preview-magenta:#B16286; --preview-cyan:#689D6A; --preview-white:#EBDBB2;
     --preview-border:#3c3836;
     --preview-hover:#3c3836;
     --preview-error:#fb4934;
@@ -91,6 +113,8 @@
 .minima-preview[data-palette="onedark"]{
     --preview-bg:#282c34; --preview-bar:#21252b; --preview-text:#abb2bf;
     --preview-path:#61afef; --preview-accent:#c678dd; --preview-accent-two:#98c379;
+    --preview-black:#282C34; --preview-red:#E06C75; --preview-green:#98C379; --preview-yellow:#E5C07B;
+    --preview-blue:#61AFEF; --preview-magenta:#C678DD; --preview-cyan:#56B6C2; --preview-white:#ABB2BF;
     --preview-border:#3e4451;
     --preview-hover:#3e4451;
     --preview-error:#e06c75;
@@ -98,6 +122,8 @@
 .minima-preview[data-palette="monokai"]{
     --preview-bg:#272822; --preview-bar:#1e1f1c; --preview-text:#f8f8f2;
     --preview-path:#66d9ef; --preview-accent:#ae81ff; --preview-accent-two:#a6e22e;
+    --preview-black:#272822; --preview-red:#F92672; --preview-green:#A6E22E; --preview-yellow:#F4BF75;
+    --preview-blue:#66D9EF; --preview-magenta:#AE81FF; --preview-cyan:#A1EFE4; --preview-white:#F8F8F2;
     --preview-border:#3e3d32;
     --preview-hover:#3e3d32;
     --preview-error:#f92672;
@@ -462,7 +488,11 @@
 .minima-preview .terminal-segment--error{ --segment-foreground:var(--preview-error); }
 .minima-preview .terminal-segment.is-bold{ font-weight:700; }
 .minima-preview .terminal-segment--powerline{ border-radius:0; }
-.minima-preview .terminal-segment--diamond{ border-radius:999px; }
+.minima-preview .terminal-segment.is-filled.terminal-segment--diamond{ border-radius:0; }
+.minima-preview .terminal-segment.is-filled.terminal-segment--pill{
+    border-radius:999px;
+    padding:.08em .8em;
+}
 .minima-preview .terminal-separator{
     display:inline-flex;
     align-items:center;
@@ -472,7 +502,11 @@
     white-space:pre;
 }
 .minima-preview .terminal-separator--leading,
-.minima-preview .terminal-separator--trailing{ padding-inline:.1em; }
+.minima-preview .terminal-separator--trailing{
+    padding-inline:0;
+    font-size:1.65em;
+    line-height:1;
+}
 .minima-preview .terminal-separator--powerline{
     margin-inline:-.08em;
     font-size:1.45em;

@@ -9,23 +9,23 @@
     <title>Oh My Posh Themes | Chill-Astro Software</title>
 
     <meta name="description"
-        content="Download Minima, a lightweight Oh My Posh theme by Chill-Astro Software. No Nerd Fonts required, Linux-inspired, cross-platform and designed for Windows PowerShell, Linux and macOS.">
+        content="Explore Minima and Bubby, universal Oh My Posh themes by Chill-Astro Software. Minima needs no Nerd Fonts; Bubby is designed for Nerd Fonts and terminal color schemes.">
 
     <meta name="keywords"
-        content="Oh My Posh, Oh My Posh Themes, Minima, Minima theme, minimal Oh My Posh theme, PowerShell Theme, Windows Terminal, Linux Prompt, Git status prompt, Terminal Theme, Cross Platform Terminal, Chill-Astro">
+        content="Oh My Posh, Oh My Posh Themes, Minima, Bubby, terminal themes, PowerShell Theme, Windows Terminal, Linux Prompt, Git status prompt, Cross Platform Terminal, Chill-Astro">
 
     <meta name="author" content="Chill-Astro Software">
     <link rel="canonical" href="https://chill-astro.github.io/oh-my-posh-themes/">
 
     <meta property="og:title" content="Oh My Posh Themes | Chill-Astro Software">
     <meta property="og:description"
-        content="A minimal Oh My Posh theme with useful Git status, execution time, and command error highlighting. No Nerd Fonts required.">
+        content="Minima and Bubby are universal Oh My Posh themes with useful Git status and command error highlighting.">
     <meta property="og:image" content="../assets/images/omp-hero.png">
     <meta property="og:type" content="website">
 
     <link rel="icon" type="image/webp" href="../assets/images/tabicon.webp">
-    <link rel="stylesheet" href="../css/terminal-preview.css?v=25">
-    <link rel="stylesheet" href="../css/oh-my-posh-themes.css?v=15">
+    <link rel="stylesheet" href="../css/terminal-preview.css?v=27">
+    <link rel="stylesheet" href="../css/oh-my-posh-themes.css?v=19">
     <link rel="stylesheet" href="../css/style.css?interface=128">
 </head>
 
@@ -58,7 +58,7 @@
 
             <div class="theme-description">
 
-                <img class="minima-logo" src="../assets/images/minima.webp" alt="Minima" width="512" height="192" decoding="async" loading="eager" fetchpriority="high">
+                <div id="terminal-minima" data-terminal-preview></div>
 
                 <p class="minima-description">
                     <strong>Minima</strong> is a <em>Simple but Universal Theme</em> for
@@ -66,8 +66,6 @@
                     built for <code>Speed</code>, <code>Adaptability</code>, <code>Features</code> and
                     <code>Maximum Portability</code>. Made for ALL <strong>Terminal Color Schemes</strong>!
                 </p>
-
-                <div id="terminal-minima" data-terminal-preview></div>
 
                 <template id="terminal-preview-template">
                     <div class="terminal-preview minima-preview">
@@ -119,17 +117,6 @@
                     </div>
                 </template>
 
-                <div class="theme-actions">
-                    <button type="button"
-                        class="primary-btn site-button site-button--primary"
-                        data-open-minima-code>
-                        <svg class="show-code-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
-                            <path d="m8 6-6 6 6 6M16 6l6 6-6 6m-3-15-2 18" />
-                        </svg>
-                        Download
-                    </button>
-                </div>
-
                 <h3>Key Features</h3>
 
                 <ul class="theme-feature-list">
@@ -143,8 +130,51 @@
 
                 </ul>
 
+                <div class="theme-actions theme-actions--left">
+                    <button type="button"
+                        class="primary-btn site-button site-button--primary"
+                        data-open-minima-code>
+                        <svg class="show-code-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                            <path d="m8 6-6 6 6 6M16 6l6 6-6 6m-3-15-2 18" />
+                        </svg>
+                        Download
+                    </button>
+                </div>
+
             </div>
 
+        </section>
+
+        <!-- ============================
+             Bubby
+        ============================= -->
+
+        <section class="theme-showcase">
+            <div class="theme-description">
+                <div id="terminal-bubby" data-terminal-preview></div>
+
+                <p class="minima-description">
+                    <strong>Bubby</strong> is a <em>Modern, Minimal &amp; Universal Theme</em> for
+                    <a href="https://github.com/jandedobbeleer/oh-my-posh" target="_blank" rel="noopener noreferrer">Oh My Posh!</a>,
+                    built for <code>Nerd Fonts</code>.
+                </p>
+
+                <h3>Key Features</h3>
+                <ul class="theme-feature-list">
+                    <li><strong>Made for color schemes!</strong> ✓</li>
+                    <li>Handles <strong>root and administrator</strong> sessions with a lightning bolt. ✓</li>
+                    <li><strong>No feature creep!</strong> Includes Git checks and error highlighting on the chevron. ✓</li>
+                </ul>
+
+                <div class="theme-actions theme-actions--left">
+                    <button type="button" class="primary-btn site-button site-button--primary" data-open-bubby-code>
+                        <svg class="show-code-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                            <path d="m8 6-6 6 6 6M16 6l6 6-6 6m-3-15-2 18" />
+                        </svg>
+                        Download
+                    </button>
+                </div>
+            </div>
         </section>
 
         <section class="theme-showcase credits-section">
@@ -189,12 +219,34 @@
         </div>
     </div>
 
+    <div class="minima-code-layer" id="bubby-code-dialog" hidden>
+        <div class="minima-code-dialog minima-code-modal" role="dialog" aria-modal="true" aria-labelledby="bubby-code-title" tabindex="-1">
+            <header class="minima-code-header">
+                <div>
+                    <h2 id="bubby-code-title">Bubby configuration</h2>
+                    <p>Oh My Posh theme JSON</p>
+                </div>
+                <button class="dialog-close minima-code-close" type="button" aria-label="Close code dialog" data-close-bubby-code>&#x2715;</button>
+            </header>
+            <div class="minima-code-editor" tabindex="0" role="region" aria-label="Bubby theme code">
+                <div class="minima-code-lines" data-bubby-code-lines></div>
+            </div>
+            <footer class="minima-code-footer">
+                <span class="minima-code-status" aria-live="polite" data-bubby-code-status></span>
+                <div class="minima-code-footer-actions">
+                    <button class="github-btn" type="button" data-copy-bubby-code>Copy</button>
+                    <button class="github-btn" type="button" data-download-bubby-code>Download</button>
+                </div>
+            </footer>
+        </div>
+    </div>
+
     <div id="footer"></div>
 
     <script src="../js/main.js?effects=15"></script>
     <script src="../js/site-settings.js?settings=10"></script>
-    <script src="../js/terminal-preview.js?v=17"></script>
-    <script src="../js/oh-my-posh-themes.js?v=9"></script>
+    <script src="../js/terminal-preview.js?v=20"></script>
+    <script src="../js/oh-my-posh-themes.js?v=12"></script>
 
 </body>
 
