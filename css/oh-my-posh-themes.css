@@ -18,6 +18,14 @@
 
 }
 
+.omp-page-title,
+.theme-description .theme-name{
+    width:100%;
+    text-align:center;
+}
+
+.omp-page-title{ margin:0 0 2rem; }
+
 /* ======================================
    Shared Features
 ====================================== */

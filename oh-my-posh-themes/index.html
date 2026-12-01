@@ -6,26 +6,32 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <title>Oh My Posh Themes | Chill-Astro Software</title>
+    <title>Oh My Posh Themes: Minima &amp; Bubbly | Chill-Astro</title>
 
     <meta name="description"
-        content="Explore Minima and Bubby, universal Oh My Posh themes by Chill-Astro Software. Minima needs no Nerd Fonts; Bubby is designed for Nerd Fonts and terminal color schemes.">
+        content="Explore Minima and Bubbly, free Oh My Posh themes by Chill-Astro. Compare terminal previews and features, then download JSON themes for PowerShell, Linux, and macOS.">
 
     <meta name="keywords"
-        content="Oh My Posh, Oh My Posh Themes, Minima, Bubby, terminal themes, PowerShell Theme, Windows Terminal, Linux Prompt, Git status prompt, Cross Platform Terminal, Chill-Astro">
+        content="Oh My Posh themes, Minima theme, Bubbly theme, PowerShell prompt theme, Nerd Font theme, terminal themes, Git prompt, Windows Terminal, Linux, macOS, Chill-Astro">
 
     <meta name="author" content="Chill-Astro Software">
     <link rel="canonical" href="https://chill-astro.github.io/oh-my-posh-themes/">
 
-    <meta property="og:title" content="Oh My Posh Themes | Chill-Astro Software">
+    <meta property="og:title" content="Oh My Posh Themes: Minima &amp; Bubbly | Chill-Astro">
     <meta property="og:description"
-        content="Minima and Bubby are universal Oh My Posh themes with useful Git status and command error highlighting.">
-    <meta property="og:image" content="../assets/images/omp-hero.png">
+        content="Explore Minima and Bubbly, free Oh My Posh themes. Preview their prompts, compare features, and download the JSON configurations.">
+    <meta property="og:image" content="https://chill-astro.github.io/assets/images/omp-hero.png">
     <meta property="og:type" content="website">
+    <meta property="og:url" content="https://chill-astro.github.io/oh-my-posh-themes/">
+    <meta property="og:site_name" content="Chill-Astro Software">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Oh My Posh Themes: Minima &amp; Bubbly | Chill-Astro">
+    <meta name="twitter:description" content="Preview and download Minima and Bubbly Oh My Posh themes from Chill-Astro.">
+    <meta name="twitter:image" content="https://chill-astro.github.io/assets/images/omp-hero.png">
 
     <link rel="icon" type="image/webp" href="../assets/images/tabicon.webp">
     <link rel="stylesheet" href="../css/terminal-preview.css?v=27">
-    <link rel="stylesheet" href="../css/oh-my-posh-themes.css?v=19">
+    <link rel="stylesheet" href="../css/oh-my-posh-themes.css?v=20">
     <link rel="stylesheet" href="../css/style.css?interface=128">
 </head>
 
@@ -44,24 +50,44 @@
 
 </script>
 
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebPage",
+  "name": "Oh My Posh Themes: Minima and Bubbly",
+  "url": "https://chill-astro.github.io/oh-my-posh-themes/",
+  "description": "Explore and download Minima and Bubbly Oh My Posh themes from Chill-Astro Software.",
+  "mainEntity": {
+    "@type": "ItemList",
+    "itemListElement": [
+      { "@type": "ListItem", "position": 1, "item": { "@type": "CreativeWork", "name": "Minima Oh My Posh Theme", "url": "https://chill-astro.github.io/oh-my-posh-themes/#minima" } },
+      { "@type": "ListItem", "position": 2, "item": { "@type": "CreativeWork", "name": "Bubbly Oh My Posh Theme", "url": "https://chill-astro.github.io/oh-my-posh-themes/#bubbly" } }
+    ]
+  }
+}
+</script>
+
 <body>
 
     <div id="header"></div>
 
     <main class="omp-page">
 
+        <h1 class="omp-page-title">Oh My Posh Themes</h1>
+
         <!-- ============================
              Minima
         ============================= -->
 
-        <section class="theme-showcase">
+        <section class="theme-showcase" id="minima">
 
             <div class="theme-description">
 
                 <div id="terminal-minima" data-terminal-preview></div>
 
+                <h2 class="theme-name">Minima</h2>
                 <p class="minima-description">
-                    <strong>Minima</strong> is a <em>Simple but Universal Theme</em> for
+                    A <em>simple but universal theme</em> for
                     <a href="https://github.com/jandedobbeleer/oh-my-posh" target="_blank" rel="noopener noreferrer">Oh My Posh!</a>,
                     built for <code>Speed</code>, <code>Adaptability</code>, <code>Features</code> and
                     <code>Maximum Portability</code>. Made for ALL <strong>Terminal Color Schemes</strong>!
@@ -146,15 +172,16 @@
         </section>
 
         <!-- ============================
-             Bubby
+             Bubbly
         ============================= -->
 
-        <section class="theme-showcase">
+        <section class="theme-showcase" id="bubbly">
             <div class="theme-description">
-                <div id="terminal-bubby" data-terminal-preview></div>
+                <div id="terminal-bubbly" data-terminal-preview></div>
 
+                <h2 class="theme-name">Bubbly</h2>
                 <p class="minima-description">
-                    <strong>Bubby</strong> is a <em>Modern, Minimal &amp; Universal Theme</em> for
+                    A <em>modern, minimal, and universal theme</em> for
                     <a href="https://github.com/jandedobbeleer/oh-my-posh" target="_blank" rel="noopener noreferrer">Oh My Posh!</a>,
                     built for <code>Nerd Fonts</code>.
                 </p>
@@ -167,7 +194,7 @@
                 </ul>
 
                 <div class="theme-actions theme-actions--left">
-                    <button type="button" class="primary-btn site-button site-button--primary" data-open-bubby-code>
+                    <button type="button" class="primary-btn site-button site-button--primary" data-open-bubbly-code>
                         <svg class="show-code-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
                             <path d="m8 6-6 6 6 6M16 6l6 6-6 6m-3-15-2 18" />
                         </svg>
@@ -219,23 +246,23 @@
         </div>
     </div>
 
-    <div class="minima-code-layer" id="bubby-code-dialog" hidden>
-        <div class="minima-code-dialog minima-code-modal" role="dialog" aria-modal="true" aria-labelledby="bubby-code-title" tabindex="-1">
+    <div class="minima-code-layer" id="bubbly-code-dialog" hidden>
+        <div class="minima-code-dialog minima-code-modal" role="dialog" aria-modal="true" aria-labelledby="bubbly-code-title" tabindex="-1">
             <header class="minima-code-header">
                 <div>
-                    <h2 id="bubby-code-title">Bubby configuration</h2>
+                    <h2 id="bubbly-code-title">Bubbly configuration</h2>
                     <p>Oh My Posh theme JSON</p>
                 </div>
-                <button class="dialog-close minima-code-close" type="button" aria-label="Close code dialog" data-close-bubby-code>&#x2715;</button>
+                <button class="dialog-close minima-code-close" type="button" aria-label="Close code dialog" data-close-bubbly-code>&#x2715;</button>
             </header>
-            <div class="minima-code-editor" tabindex="0" role="region" aria-label="Bubby theme code">
-                <div class="minima-code-lines" data-bubby-code-lines></div>
+            <div class="minima-code-editor" tabindex="0" role="region" aria-label="Bubbly theme code">
+                <div class="minima-code-lines" data-bubbly-code-lines></div>
             </div>
             <footer class="minima-code-footer">
-                <span class="minima-code-status" aria-live="polite" data-bubby-code-status></span>
+                <span class="minima-code-status" aria-live="polite" data-bubbly-code-status></span>
                 <div class="minima-code-footer-actions">
-                    <button class="github-btn" type="button" data-copy-bubby-code>Copy</button>
-                    <button class="github-btn" type="button" data-download-bubby-code>Download</button>
+                    <button class="github-btn" type="button" data-copy-bubbly-code>Copy</button>
+                    <button class="github-btn" type="button" data-download-bubbly-code>Download</button>
                 </div>
             </footer>
         </div>

@@ -66,7 +66,7 @@ const minimaThemeConfig = {
 
 const minimaThemeJson = JSON.stringify(minimaThemeConfig, null, 2);
 
-const bubbyThemeConfig = {
+const bubblyThemeConfig = {
     "$schema": "https://raw.githubusercontent.com/JanDeDobbeleer/oh-my-posh/main/themes/schema.json",
     "palette": {
         "cyan": "cyan",
@@ -92,7 +92,7 @@ const bubbyThemeConfig = {
     "version": 4
 };
 
-const bubbyThemeJson = JSON.stringify(bubbyThemeConfig, null, 2);
+const bubblyThemeJson = JSON.stringify(bubblyThemeConfig, null, 2);
 
 function highlightJsonLine(line, element) {
     const tokenPattern = /("(?:\\.|[^"\\])*"(?=\s*:)|"(?:\\.|[^"\\])*"|-?\b\d+(?:\.\d+)?\b|\b(?:true|false|null)\b|[{}\[\],:])/g;
@@ -200,11 +200,11 @@ function initMinimaCodeDialog() {
 
     dialog.querySelector("[data-download-minima-code]")?.addEventListener("click", downloadMinimaTheme);
 
-    const bubbyDialog = document.getElementById("bubby-code-dialog");
-    if (!bubbyDialog) return;
-    const bubbyLines = bubbyDialog.querySelector("[data-bubby-code-lines]");
-    const bubbyStatus = bubbyDialog.querySelector("[data-bubby-code-status]");
-    bubbyThemeJson.split("\n").forEach((line, index) => {
+    const bubblyDialog = document.getElementById("bubbly-code-dialog");
+    if (!bubblyDialog) return;
+    const bubblyLines = bubblyDialog.querySelector("[data-bubbly-code-lines]");
+    const bubblyStatus = bubblyDialog.querySelector("[data-bubbly-code-status]");
+    bubblyThemeJson.split("\n").forEach((line, index) => {
         const row = document.createElement("div");
         row.className = "minima-code-line";
         const number = document.createElement("span");
@@ -214,45 +214,45 @@ function initMinimaCodeDialog() {
         content.className = "minima-code-content";
         highlightJsonLine(line, content);
         row.append(number, content);
-        bubbyLines.append(row);
+        bubblyLines.append(row);
     });
-    const bubbyOpener = document.querySelector("[data-open-bubby-code]");
-    const closeBubby = () => {
-        bubbyDialog.classList.remove("is-open");
-        bubbyDialog.hidden = true;
-        bubbyOpener?.focus();
+    const bubblyOpener = document.querySelector("[data-open-bubbly-code]");
+    const closeBubbly = () => {
+        bubblyDialog.classList.remove("is-open");
+        bubblyDialog.hidden = true;
+        bubblyOpener?.focus();
     };
-    bubbyOpener?.addEventListener("click", () => {
-        bubbyStatus.textContent = "";
-        bubbyDialog.hidden = false;
+    bubblyOpener?.addEventListener("click", () => {
+        bubblyStatus.textContent = "";
+        bubblyDialog.hidden = false;
         requestAnimationFrame(() => {
-            bubbyDialog.classList.add("is-open");
-            bubbyDialog.querySelector(".minima-code-editor")?.focus();
+            bubblyDialog.classList.add("is-open");
+            bubblyDialog.querySelector(".minima-code-editor")?.focus();
         });
     });
-    bubbyDialog.querySelector("[data-close-bubby-code]")?.addEventListener("click", closeBubby);
-    bubbyDialog.addEventListener("click", event => {
-        if (event.target === bubbyDialog) closeBubby();
+    bubblyDialog.querySelector("[data-close-bubbly-code]")?.addEventListener("click", closeBubbly);
+    bubblyDialog.addEventListener("click", event => {
+        if (event.target === bubblyDialog) closeBubbly();
     });
-    bubbyDialog.addEventListener("keydown", event => {
+    bubblyDialog.addEventListener("keydown", event => {
         if (event.key === "Escape") {
             event.preventDefault();
-            closeBubby();
+            closeBubbly();
         }
     });
-    bubbyDialog.querySelector("[data-copy-bubby-code]")?.addEventListener("click", async () => {
+    bubblyDialog.querySelector("[data-copy-bubbly-code]")?.addEventListener("click", async () => {
         try {
-            await navigator.clipboard.writeText(bubbyThemeJson);
-            bubbyStatus.textContent = "Copied to clipboard";
+            await navigator.clipboard.writeText(bubblyThemeJson);
+            bubblyStatus.textContent = "Copied to clipboard";
         } catch {
-            bubbyStatus.textContent = "Copy failed. Select the code and copy it manually.";
+            bubblyStatus.textContent = "Copy failed. Select the code and copy it manually.";
         }
     });
-    bubbyDialog.querySelector("[data-download-bubby-code]")?.addEventListener("click", () => {
-        const url = URL.createObjectURL(new Blob([bubbyThemeJson], { type: "application/json" }));
+    bubblyDialog.querySelector("[data-download-bubbly-code]")?.addEventListener("click", () => {
+        const url = URL.createObjectURL(new Blob([bubblyThemeJson], { type: "application/json" }));
         const link = document.createElement("a");
         link.href = url;
-        link.download = "Bubby.omp.json";
+        link.download = "Bubbly.omp.json";
         link.click();
         setTimeout(() => URL.revokeObjectURL(url), 1000);
     });
@@ -309,7 +309,7 @@ function loadTerminalPreviews() {
         ]
     });
 
-    const bubbyPromptBlocks = ({ isRoot = false, isError = false } = {}) => [{
+    const bubblyPromptBlocks = ({ isRoot = false, isError = false } = {}) => [{
         alignment: "left",
         segments: [
             ...(isRoot ? [{ text: "\uF0E7", background: "p:yellow", foreground: "p:text", style: "pill" }] : []),
@@ -321,7 +321,7 @@ function loadTerminalPreviews() {
         ]
     }];
 
-    createTerminalPreview("terminal-bubby", {
+    createTerminalPreview("terminal-bubbly", {
         palette: {
             cyan: "cyan",
             green: "green",
@@ -330,11 +330,11 @@ function loadTerminalPreviews() {
             text: "black",
             white: "white"
         },
-        blocks: bubbyPromptBlocks(),
+        blocks: bubblyPromptBlocks(),
         steps: [
-            { blocks: bubbyPromptBlocks(), command: "touch grass", output: "touch grass : Command not found", outputForeground: "theme.error" },
-            { blocks: bubbyPromptBlocks({ isError: true }), command: "su", output: "Password: ****************" },
-            { blocks: bubbyPromptBlocks({ isRoot: true }), command: "" }
+            { blocks: bubblyPromptBlocks(), command: "touch grass", output: "touch grass : Command not found", outputForeground: "theme.error" },
+            { blocks: bubblyPromptBlocks({ isError: true }), command: "su", output: "Password: ****************" },
+            { blocks: bubblyPromptBlocks({ isRoot: true }), command: "" }
         ]
     });
 
