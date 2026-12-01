@@ -8,8 +8,12 @@
             const repositories = await response.json();
 
             versionLabels.forEach(label => {
-                const version = repositories[label.dataset.repoVersion]?.tag;
-                label.textContent = version || "Unavailable";
+                const rawVersion = repositories[label.dataset.repoVersion]?.tag;
+                const version = typeof rawVersion === "string" && rawVersion.trim().toLowerCase() !== "none"
+                    ? rawVersion.trim()
+                    : "";
+                label.textContent = version;
+                label.hidden = !version;
             });
         } catch (_) {
             versionLabels.forEach(label => { label.textContent = "Unavailable"; });

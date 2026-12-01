@@ -41,13 +41,6 @@
       "setup": "85010746a40df35ceee82c01c29be3c93f436f7046e881556bb69f058c4d05bb"
     }
   },
-
-  "minima": {
-    "tag": "v1.1",
-    "downloads": {
-      "json": "https://github.com/Chill-Astro/Minima-OMP-Theme/releases/download/v1.1/Minima.omp.json"
-    }    
-  },
   "fossVolumeBooster": {
     "tag": "v1.1",
     "downloads": {

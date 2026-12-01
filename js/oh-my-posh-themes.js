@@ -160,9 +160,17 @@ function initMinimaCodeDialog() {
         }
     });
 
-    dialog.querySelector("[data-download-minima-code]")?.addEventListener("click", () => {
-        if (typeof openDownload === "function") openDownload("minima");
-    });
+    const downloadMinimaTheme = () => {
+        const file = new Blob([minimaThemeJson], { type: "application/json" });
+        const url = URL.createObjectURL(file);
+        const link = document.createElement("a");
+        link.href = url;
+        link.download = "Minima.omp.json";
+        link.click();
+        setTimeout(() => URL.revokeObjectURL(url), 1000);
+    };
+
+    dialog.querySelector("[data-download-minima-code]")?.addEventListener("click", downloadMinimaTheme);
 }
 
 function loadTerminalPreviews() {

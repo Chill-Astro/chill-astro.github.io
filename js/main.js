@@ -11,6 +11,13 @@ const componentsBaseURL = new URL("../components/", document.currentScript?.src 
 
 let repoData = {};
 
+function getVersionTag(project) {
+    const tag = repoData[project]?.tag;
+    return typeof tag === "string" && tag.trim() && tag.trim().toLowerCase() !== "none"
+        ? tag.trim()
+        : "";
+}
+
 const modalInfo = {
 
     lamina: {
@@ -71,24 +78,6 @@ const modalInfo = {
             python: "Python Script",
             executable: "Executable (.exe)",
             setup: "Setup.exe"
-
-        }
-
-    },
-
-    minima: {
-
-        title: "Minima",
-
-        info:
-            "Paste the Minima theme file into an accessible folder, then update your PowerShell or Bash profile with the command below. Reload PowerShell or run source ~/.bashrc to apply it.",
-
-        command:
-            "oh-my-posh --init --shell pwsh --config <path>/Minima.omp.json | Invoke-Expression # For Windows PowerShell\n\neval \"$(oh-my-posh init bash --config <path>/Minima.omp.json)\" # For Bash",
-
-        names: {
-
-            json: "Theme File (.omp.json)",
 
         }
 
@@ -236,7 +225,8 @@ async function openDownload(project) {
         ui.title;
 
     const versionElement = document.getElementById("downloadVersion");
-    const versionText = projectData?.tag ? `Version ${projectData.tag}` : (ui.version || "");
+    const versionTag = getVersionTag(project);
+    const versionText = versionTag ? `Version ${versionTag}` : (ui.version || "");
     versionElement.textContent = versionText;
     versionElement.style.display = versionText ? "block" : "none";
 
@@ -310,9 +300,9 @@ function updateVersions() {
 
     const versions = {
 
-        "lamina-version": repoData.lamina?.tag,
-        "root-version": repoData.rootChecker?.tag,
-        "tmm-version": repoData.trustMyMsix?.tag
+        "lamina-version": getVersionTag("lamina"),
+        "root-version": getVersionTag("rootChecker"),
+        "tmm-version": getVersionTag("trustMyMsix")
 
     };
 
@@ -320,18 +310,18 @@ function updateVersions() {
 
         const element = document.getElementById(id);
 
-        if (element && tag) {
-
-            element.textContent = `Latest: ${tag}`;
-
+        if (element) {
+            element.textContent = tag ? `Latest: ${tag}` : "";
+            element.hidden = !tag;
         }
 
     });
 
     document.querySelectorAll("[data-repo-version]").forEach((element) => {
-        const tag = repoData[element.dataset.repoVersion]?.tag;
+        const tag = getVersionTag(element.dataset.repoVersion);
         const version = tag && element.dataset.versionPair === "o" ? `${tag} & ${tag}o` : tag;
-        element.textContent = version || "Unavailable";
+        element.textContent = version;
+        element.hidden = !version;
     });
 
 }
