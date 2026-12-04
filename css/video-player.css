@@ -133,7 +133,7 @@ html body .video-player.is-portrait:not(:fullscreen):not(.is-fullscreen) .video-
     backdrop-filter: blur(40px) saturate(200%);
     -webkit-backdrop-filter: blur(40px) saturate(200%);
     transform: none;
-}@media (hover: hover) and (pointer: fine) {
+}@media (hover: hover) {
 
 
 .video-player__play:hover {
@@ -143,7 +143,7 @@ html body .video-player.is-portrait:not(:fullscreen):not(.is-fullscreen) .video-
         0 12px 36px rgba(0, 0, 0, 0.35),
         inset 0 0 0 1px rgba(255, 255, 255, 0.3);
 }
-}@media (hover: hover) and (pointer: fine) {
+}@media (hover: hover) {
 
 
 .video-player__skip:hover {
@@ -153,7 +153,7 @@ html body .video-player.is-portrait:not(:fullscreen):not(.is-fullscreen) .video-
         0 12px 36px rgba(0, 0, 0, 0.35),
         inset 0 0 0 1px rgba(255, 255, 255, 0.3);
 }
-}@media (hover: hover) and (pointer: fine) {
+}@media (hover: hover) {
 
 
 .video-player__fullscreen:hover {
@@ -435,7 +435,7 @@ html body .video-fullscreen-ui :is(.video-player__play, .video-player__skip, .vi
     border-color: color-mix(in srgb, var(--text) 38%, transparent) !important;
 }
 
-@media (hover: hover) and (pointer: fine) {
+@media (hover: hover) {
     html body .video-player :is(.video-player__play, .video-player__skip, .video-player__fullscreen):hover,
     html body .video-fullscreen-ui :is(.video-player__play, .video-player__skip, .video-player__fullscreen):hover {
         border-color: color-mix(in srgb, var(--text) 38%, transparent) !important;
@@ -511,7 +511,7 @@ html body .video-fullscreen-ui .video-player__progress input::-webkit-slider-thu
 .video-fullscreen-ui__orientation { display: none; }
 .video-fullscreen-ui.is-portrait-video .video-fullscreen-ui__orientation { display: none !important; }
 
-@media (orientation: portrait) and (max-width: 767px) and (hover: none) and (pointer: coarse) {
+@media (orientation: portrait) and (max-width: 767px) {
     .video-fullscreen-ui__orientation {
         position: absolute;
         z-index: 20;

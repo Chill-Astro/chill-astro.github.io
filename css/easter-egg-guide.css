@@ -237,7 +237,7 @@
 
 .eeg-source-link:focus-visible {
     text-decoration: underline;
-}@media (hover: hover) and (pointer: fine) {
+}@media (hover: hover) {
 
 
 .eeg-source-link:hover {

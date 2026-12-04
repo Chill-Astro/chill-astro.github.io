@@ -519,7 +519,7 @@ function initUiSounds() {
         if (event.detail?.lite === true) uiAudioContext?.suspend();
     });
 
-    if (!window.matchMedia("(hover: hover) and (pointer: fine)").matches) return;
+    if (!window.matchMedia("(hover: hover)").matches) return;
 
     let hoverFrame = 0;
     let hoverTarget = null;

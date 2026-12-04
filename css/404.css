@@ -39,7 +39,7 @@ body.error-404-page::before {
     background: radial-gradient(circle at 50% -20%,color-mix(in srgb,var(--text) 8%,transparent),transparent 42%);
 }
 
-@media (hover: hover) and (pointer: fine) {
+@media (hover: hover) {
     a:hover, button:hover {
         filter: drop-shadow(var(--cursor-shadow-x, 0px) var(--cursor-shadow-y, 0px) 7px color-mix(in srgb, var(--text) 15%, transparent));
     }
@@ -154,13 +154,13 @@ body.error-404-page .error-actions .primary-btn::before {
     transform: translateY(105%);
     background: var(--text);
     transition: transform .23s cubic-bezier(.2, .8, .2, 1);
-}@media (hover: hover) and (pointer: fine) {
+}@media (hover: hover) {
 
 
 body.error-404-page .error-actions .primary-btn:hover::before {
     transform: translateY(0);
 }
-}@media (hover: hover) and (pointer: fine) {
+}@media (hover: hover) {
 
 
 body.error-404-page .error-actions .primary-btn:hover {

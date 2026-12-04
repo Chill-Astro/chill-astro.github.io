@@ -52,7 +52,7 @@
         const control = event.target.closest("button,a,[role='button'],summary,input[type='button'],input[type='submit']");
         if (control && !control.matches(":disabled,[aria-disabled='true']")) play("click");
     }, { capture: true });
-    if (window.matchMedia("(hover: hover) and (pointer: fine)").matches) {
+    if (window.matchMedia("(hover: hover)").matches) {
         let frame = 0;
         let target = null;
         let pointerX = 0;

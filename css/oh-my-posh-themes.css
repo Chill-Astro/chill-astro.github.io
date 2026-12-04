@@ -69,7 +69,7 @@
         border-color .25s,
         box-shadow .25s;
 
-}@media (hover: hover) and (pointer: fine) {
+}@media (hover: hover) {
 
 
 .feature-card:hover{

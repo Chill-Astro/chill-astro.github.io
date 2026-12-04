@@ -37,7 +37,7 @@ h2{font-size:clamp(1.8rem,3vw,2.6rem);font-weight:700;white-space:nowrap}
 .primary-btn{display:inline-flex;padding:10px 24px;border-radius:999px;
 background:var(--button-bg);color:var(--button-text);margin-top:1.25rem;
 font-weight:600;font-size:0.9rem;transition:.25s;
-border:2px solid var(--button-bg)}@media (hover: hover) and (pointer: fine) {
+border:2px solid var(--button-bg)}@media (hover: hover) {
 
 a.primary-btn:hover{transform:translateY(-2px) scale(1.02);box-shadow:var(--shadow)}
 }
@@ -61,7 +61,7 @@ a.primary-btn:hover{transform:translateY(-2px) scale(1.02);box-shadow:var(--shad
     border:1px solid var(--card-border);
     box-shadow:var(--shadow);
     transition:transform .3s ease, box-shadow .3s ease;
-}@media (hover: hover) and (pointer: fine) {
+}@media (hover: hover) {
 
 
 .hero:hover{
@@ -87,7 +87,7 @@ a.primary-btn:hover{transform:translateY(-2px) scale(1.02);box-shadow:var(--shad
     box-shadow:0 4px 16px rgba(0,0,0,.06);
     border:2px solid var(--button-bg);
     transition:transform .3s ease;
-}@media (hover: hover) and (pointer: fine) {
+}@media (hover: hover) {
 
 
 .logo-circle:hover{
@@ -196,12 +196,12 @@ a.primary-btn:hover{transform:translateY(-2px) scale(1.02);box-shadow:var(--shad
     font-size:clamp(2rem,3.5vw,2.8rem);
 }
 .project-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:32px}
-.project-card{transition:.3s}@media (hover: hover) and (pointer: fine) {
+.project-card{transition:.3s}@media (hover: hover) {
 
 .project-card:hover{transform:translateY(-8px)}
 }
 .project-image{aspect-ratio:1;border-radius:22px;overflow:hidden;background:transparent;}
-.project-image img{width:100%;height:100%;object-fit:cover;transition:.35s}@media (hover: hover) and (pointer: fine) {
+.project-image img{width:100%;height:100%;object-fit:cover;transition:.35s}@media (hover: hover) {
 
 .project-card:hover img{transform:scale(1.02);text-align: center;}
 }
@@ -211,7 +211,7 @@ a.primary-btn:hover{transform:translateY(-2px) scale(1.02);box-shadow:var(--shad
 .cta h2{font-size:2rem;margin-bottom:30px;}
 .site-header, .site-footer{background:var(--bg);color:var(--text)}
 footer{width:100%;margin:2rem 0 0;padding:2rem 1.25rem 2.5rem;display:flex;justify-content:space-between;align-items:center;border-top:1px solid var(--card-border);gap:1rem;flex-wrap:wrap}
-footer svg{transition:.25s}@media (hover: hover) and (pointer: fine) {
+footer svg{transition:.25s}@media (hover: hover) {
 footer a:hover svg{transform:scale(1.12)}
 }
 
@@ -233,7 +233,7 @@ footer {
 .socials a {
     color: var(--text-color);
     transition: transform .25s ease, opacity .25s ease;
-}@media (hover: hover) and (pointer: fine) {
+}@media (hover: hover) {
 
 
 .socials a:hover {
@@ -315,7 +315,7 @@ footer{padding:1.5rem 1.25rem 2rem}
     font-weight:600;
     font-size:0.9rem;
     transition:.25s;
-}@media (hover: hover) and (pointer: fine) {
+}@media (hover: hover) {
 
 
 a.details-btn:hover{
@@ -337,7 +337,7 @@ a.details-btn:hover{
     font-weight:600;
     font-size:0.9rem;
     transition:transform .25s, background .25s;
-}@media (hover: hover) and (pointer: fine) {
+}@media (hover: hover) {
 
 
 .github-btn:hover{
@@ -462,13 +462,13 @@ body {
     padding:0 10px;
     border-radius:12px;
     transition:text-shadow .2s ease,background .2s ease,color .2s ease;
-}@media (hover: hover) and (pointer: fine) {
+}@media (hover: hover) {
 
 
 .menu-toggle:hover {
     text-shadow:0 0 12px color-mix(in srgb,var(--text) 40%,transparent),0 0 24px color-mix(in srgb,var(--text) 20%,transparent);
 }
-}@media (hover: hover) and (pointer: fine) {
+}@media (hover: hover) {
 
 
 .menu-toggle:hover span {
@@ -585,7 +585,7 @@ body {
     font-size:1.2rem;
     cursor:pointer;
     transition:text-shadow .2s ease,font-weight .2s ease,color .2s ease;
-}@media (hover: hover) and (pointer: fine) {
+}@media (hover: hover) {
 
 
 .nav-close:hover {
@@ -600,7 +600,7 @@ body {
     padding:0.6rem 0.8rem;
     border-radius:12px;
     transition:background .2s ease;
-}@media (hover: hover) and (pointer: fine) {
+}@media (hover: hover) {
 
 
 .header-nav a:hover {
@@ -641,14 +641,14 @@ body {
     opacity:0;
     margin-right:0;
     transition:width .2s ease, opacity .2s ease, margin-right .2s ease;
-}@media (hover: hover) and (pointer: fine) {
+}@media (hover: hover) {
 
 
 .header-nav a:hover{
     padding-left:1.2rem;
     color:var(--text);
 }
-}@media (hover: hover) and (pointer: fine) {
+}@media (hover: hover) {
 
 
 .header-nav a:hover::before{
@@ -687,7 +687,7 @@ body {
     border:2px solid var(--button-bg);
     border-radius:999px;
 
-}@media (hover: hover) and (pointer: fine) {
+}@media (hover: hover) {
 
 
 .secondary-btn:hover{
@@ -709,7 +709,7 @@ body {
     font-weight:700;
     transition:transform .2s cubic-bezier(.2,.8,.2,1),box-shadow .2s ease,background .2s ease,color .2s ease;
 
-}@media (hover: hover) and (pointer: fine) {
+}@media (hover: hover) {
 
 
 .site-title:hover{
@@ -741,11 +741,11 @@ body {
 }
 .site-header-inner{width:min(1400px,94%);margin:0 auto;height:68px;display:flex;align-items:center;justify-content:space-between;}
 .header-left{display:flex;align-items:center;gap:14px;}
-.menu-btn{width:40px;height:40px;border:none;background:transparent;color:var(--text);font-size:1.6rem;cursor:pointer;border-radius:12px;}@media (hover: hover) and (pointer: fine) {
+.menu-btn{width:40px;height:40px;border:none;background:transparent;color:var(--text);font-size:1.6rem;cursor:pointer;border-radius:12px;}@media (hover: hover) {
 
 .menu-btn:hover{background:var(--surface);}
 }
-.site-title{text-decoration:none;color:var(--text);font-size:1.3rem;font-weight:700;transition:text-shadow .2s ease,color .2s ease}@media (hover: hover) and (pointer: fine) {
+.site-title{text-decoration:none;color:var(--text);font-size:1.3rem;font-weight:700;transition:text-shadow .2s ease,color .2s ease}@media (hover: hover) {
 .site-title:hover{text-shadow:0 0 12px color-mix(in srgb,var(--text) 40%,transparent),0 0 24px color-mix(in srgb,var(--text) 20%,transparent);}
 }
 .header-contact{flex-shrink:0;}
@@ -935,14 +935,14 @@ body {
     opacity:0;
     margin-right:0;
     transition:width .2s ease, opacity .2s ease, margin-right .2s ease;
-}@media (hover: hover) and (pointer: fine) {
+}@media (hover: hover) {
 
 
 .dialog-links a:hover{
     padding-left:1.2rem;
     color:var(--text);
 }
-}@media (hover: hover) and (pointer: fine) {
+}@media (hover: hover) {
 
 
 .dialog-links a:hover::before{
@@ -1008,7 +1008,7 @@ body {
     text-align:center;
     overflow:visible;
     transition:transform .3s ease, box-shadow .3s ease;
-}@media (hover: hover) and (pointer: fine) {
+}@media (hover: hover) {
 
 
 .hero:hover{
@@ -1080,7 +1080,7 @@ body {
     color:var(--button-text);
     font-size:.9rem;
     border:2px solid var(--button-bg);
-}@media (hover: hover) and (pointer: fine) {
+}@media (hover: hover) {
 
 
 .hero-btn .primary-btn:hover{box-shadow:0 10px 24px rgba(255,255,255,.16);}
@@ -1093,7 +1093,7 @@ body {
         padding:6.25rem 1.5rem 2rem;
         border-radius:1.75rem;
         transition:transform .3s ease, box-shadow .3s ease;
-    }@media (hover: hover) and (pointer: fine) {
+    }@media (hover: hover) {
 
 
     .hero:hover{
@@ -1110,7 +1110,7 @@ body {
 }
 
 @media (max-width: 420px){
-    .hero{width:calc(100% - 1rem);margin-top:5.25rem;padding:5.25rem 1.25rem 1.5rem;transition:transform .3s ease, box-shadow .3s ease;}@media (hover: hover) and (pointer: fine) {
+    .hero{width:calc(100% - 1rem);margin-top:5.25rem;padding:5.25rem 1.25rem 1.5rem;transition:transform .3s ease, box-shadow .3s ease;}@media (hover: hover) {
 
     .hero:hover{transform:translateY(-4px);box-shadow:var(--glow-shadow);}
 }
@@ -1133,7 +1133,7 @@ body {
     border-radius:18px;
     box-shadow:0 8px 24px rgba(0,0,0,.05);
     transition:transform .65s cubic-bezier(.22, 1, .36, 1), border-color .65s cubic-bezier(.22, 1, .36, 1), box-shadow .65s cubic-bezier(.22, 1, .36, 1);
-}@media (hover: hover) and (pointer: fine) {
+}@media (hover: hover) {
 
 
 .project-card:hover{
@@ -1143,7 +1143,7 @@ body {
 }
 }
 
-/* Keep app logos steady;@media (hover: hover) and (pointer: fine) {
+/* Keep app logos steady;@media (hover: hover) {
  the card itself provides the hover feedback. */
 .project-card:hover .project-image img{
     transform:none;
@@ -1170,7 +1170,7 @@ body {
     border:1px solid var(--card-border);
     background:transparent;
     color:var(--text);
-}@media (hover: hover) and (pointer: fine) {
+}@media (hover: hover) {
 
 
 .details-btn:hover{
@@ -1197,7 +1197,7 @@ body {
     border:1px solid var(--card-border);
     background:transparent;
     transition:.25s;
-}@media (hover: hover) and (pointer: fine) {
+}@media (hover: hover) {
 
 
 .github-btn:hover{
@@ -1263,7 +1263,7 @@ body {
         justify-self: center;
     }
 
-}@media (hover: hover) and (pointer: fine) {
+}@media (hover: hover) {
 
 
 .additional-card:hover {
@@ -1378,40 +1378,40 @@ body {
 *{scroll-margin-top:7rem}body{background:var(--bg);color:var(--text);letter-spacing:.01em;background-image:linear-gradient(color-mix(in srgb,var(--text) 4%,transparent) 1px,transparent 1px),linear-gradient(90deg,color-mix(in srgb,var(--text) 4%,transparent) 1px,transparent 1px);background-size:40px 40px}body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(circle at 50% -20%,color-mix(in srgb,var(--text) 8%,transparent),transparent 42%)}p{color:var(--muted)}h1,h2,h3,h4{letter-spacing:-.035em;text-wrap:balance}h1{font-weight:800}h2{font-weight:700}a{transition:color .2s ease,background .2s ease,transform .2s ease}:focus-visible{outline:2px solid var(--text);outline-offset:3px}
 
 /* Shared navigation */
-.site-header{height:68px!important;background:color-mix(in srgb,var(--bg) 83%,transparent)!important;border-bottom:1px solid var(--line)!important;backdrop-filter:blur(18px) saturate(0)!important}.site-header::after{content:"SYSTEM / CHILL-ASTRO";position:absolute;right:7.4rem;top:50%;transform:translateY(-50%);font-size:.58rem;letter-spacing:.18em;color:var(--muted);pointer-events:none}.site-header-inner{height:68px!important}.site-title{font-size:1rem!important;letter-spacing:.08em;text-transform:uppercase;transition:text-shadow .2s ease,color .2s ease!important}@media (hover: hover) and (pointer: fine) {
+.site-header{height:68px!important;background:color-mix(in srgb,var(--bg) 83%,transparent)!important;border-bottom:1px solid var(--line)!important;backdrop-filter:blur(18px) saturate(0)!important}.site-header::after{content:"SYSTEM / CHILL-ASTRO";position:absolute;right:7.4rem;top:50%;transform:translateY(-50%);font-size:.58rem;letter-spacing:.18em;color:var(--muted);pointer-events:none}.site-header-inner{height:68px!important}.site-title{font-size:1rem!important;letter-spacing:.08em;text-transform:uppercase;transition:text-shadow .2s ease,color .2s ease!important}@media (hover: hover) {
 .site-title:hover{text-shadow:0 0 12px color-mix(in srgb,var(--text) 40%,transparent),0 0 24px color-mix(in srgb,var(--text) 20%,transparent)!important}
-}.menu-toggle{border:none!important;width:36px!important;height:36px!important;padding:0 8px!important}@media (hover: hover) and (pointer: fine) {
+}.menu-toggle{border:none!important;width:36px!important;height:36px!important;padding:0 8px!important}@media (hover: hover) {
 .menu-toggle:hover{background:transparent!important;color:var(--text)!important;text-shadow:0 0 12px color-mix(in srgb,var(--text) 40%,transparent),0 0 24px color-mix(in srgb,var(--text) 20%,transparent)!important}
-}@media (hover: hover) and (pointer: fine) {
+}@media (hover: hover) {
 
 .menu-toggle:hover span{background:var(--text)!important;box-shadow:0 0 8px color-mix(in srgb,var(--text) 30%,transparent),0 0 16px color-mix(in srgb,var(--text) 15%,transparent)!important;height:3px!important}
-}.secondary-btn{border:2px solid var(--button-bg);padding:.5rem .8rem!important;font-size:.72rem!important;letter-spacing:.1em;text-transform:uppercase;transition:transform .2s cubic-bezier(.2,.8,.2,1),box-shadow .2s ease,background .2s ease,color .2s ease!important;border-radius:999px!important}@media (hover: hover) and (pointer: fine) {
+}.secondary-btn{border:2px solid var(--button-bg);padding:.5rem .8rem!important;font-size:.72rem!important;letter-spacing:.1em;text-transform:uppercase;transition:transform .2s cubic-bezier(.2,.8,.2,1),box-shadow .2s ease,background .2s ease,color .2s ease!important;border-radius:999px!important}@media (hover: hover) {
 .secondary-btn:hover{background:var(--text)!important;color:var(--bg)!important;transform:translateY(-4px) scale(1.06)!important;box-shadow:0 0 0 4px color-mix(in srgb,var(--text) 12%,transparent),0 10px 22px color-mix(in srgb,var(--text) 22%,transparent)!important;text-decoration:none!important}
-}.header-nav{border-radius:0!important;background:color-mix(in srgb,var(--bg) 94%,transparent)!important;border-color:var(--line)!important}.header-nav-top{letter-spacing:.12em;text-transform:uppercase;font-size:.75rem}.header-nav a{border-color:var(--line)!important;text-transform:uppercase;font-size:.76rem;letter-spacing:.08em}@media (hover: hover) and (pointer: fine) {
+}.header-nav{border-radius:0!important;background:color-mix(in srgb,var(--bg) 94%,transparent)!important;border-color:var(--line)!important}.header-nav-top{letter-spacing:.12em;text-transform:uppercase;font-size:.75rem}.header-nav a{border-color:var(--line)!important;text-transform:uppercase;font-size:.76rem;letter-spacing:.08em}@media (hover: hover) {
 .header-nav a:hover{background:var(--text)!important;color:var(--bg)!important}
 }.mobile-nav-backdrop{background:rgba(0,0,0,.62)!important}
 
 /* Shared surfaces, actions, media and document content */
-.primary-btn{border:2px solid var(--button-bg)!important;letter-spacing:.08em;text-transform:uppercase;font-size:.72rem!important;padding:.78rem 1.15rem!important;box-shadow:4px 4px 0 color-mix(in srgb,var(--text) 25%,transparent)}@media (hover: hover) and (pointer: fine) {
+.primary-btn{border:2px solid var(--button-bg)!important;letter-spacing:.08em;text-transform:uppercase;font-size:.72rem!important;padding:.78rem 1.15rem!important;box-shadow:4px 4px 0 color-mix(in srgb,var(--text) 25%,transparent)}@media (hover: hover) {
 .primary-btn:hover{transform:translate(-2px,-2px)!important;box-shadow:6px 6px 0 var(--text)!important}
-}.details-btn{border:1px solid var(--line)!important;letter-spacing:.08em;text-transform:uppercase;font-size:.72rem!important}@media (hover: hover) and (pointer: fine) {
+}.details-btn{border:1px solid var(--line)!important;letter-spacing:.08em;text-transform:uppercase;font-size:.72rem!important}@media (hover: hover) {
 .details-btn:hover{background:var(--text)!important;color:var(--bg)!important}
 }pre,code,.terminal-preview,.tmm-command{font-family:Consolas,"Courier New",monospace!important}.lamina-content pre,.tmm-section pre,.rooting-content pre,.tmm-command{border-radius:0!important;border-color:var(--line)!important;background:var(--surface-2)!important}.lamina-media img,.lamina-media video,.root-checker-media,.root-checker-media img,.root-checker-media video,.tmm-media img,.tmm-media video,.eeg-media,.hero-image{border-radius:0!important;border:none!important;box-shadow:none!important}.lamina-page,.root-checker-page,.tmm-page,.rooting-page,.eeg-page,.omp-page,.about-page{padding-top:clamp(3rem,7vw,6rem)!important;padding-bottom:clamp(4rem,9vw,8rem)!important}.lamina-section,.root-checker-section,.tmm-section{position:relative;padding-top:1.25rem;border-top:1px solid var(--line)}.lamina-section h2::before,.root-checker-section h2::before,.tmm-section h2::before,.rooting-content h2::before{content:"// ";color:var(--muted);font-family:"Tomorrow",sans-serif;font-size:.65em}
 blockquote,.rooting-note,.doc-note,.eeg-caution{box-sizing:border-box;border-radius:0!important;border:1px solid var(--line)!important;border-left:4px solid var(--text)!important;background:var(--surface-2)!important;padding:1.25rem 1.4rem!important}blockquote>:first-child,.rooting-note>:first-child,.doc-note>:first-child,.eeg-caution>:first-child{margin-top:0!important}blockquote>:last-child,.rooting-note>:last-child,.doc-note>:last-child,.eeg-caution>:last-child{margin-bottom:0!important}
 
 /* Home */
-.hero{margin-top:6rem!important;border-radius:0!important;background:var(--surface)!important;border:1px solid var(--line)!important;box-shadow:var(--shadow)!important;transition:transform .3s ease, box-shadow .3s ease!important}@media (hover: hover) and (pointer: fine) {
+.hero{margin-top:6rem!important;border-radius:0!important;background:var(--surface)!important;border:1px solid var(--line)!important;box-shadow:var(--shadow)!important;transition:transform .3s ease, box-shadow .3s ease!important}@media (hover: hover) {
 .hero:hover{transform:translateY(-4px)!important;box-shadow:var(--glow-shadow)!important}
-}.hero::before{content:"CHILL-ASTRO / INDEPENDENT SOFTWARE";position:absolute;top:1rem;left:1.25rem;font:600 .62rem "Tomorrow",sans-serif;letter-spacing:.13em;color:var(--muted)}.hero::after{content:"01";position:absolute;right:1.25rem;bottom:1rem;font:600 .68rem "Tomorrow",sans-serif;color:var(--muted)}.logo-circle{border-radius:50%!important;border:2px solid var(--button-bg)!important;box-shadow:0 4px 16px rgba(0,0,0,.06)!important}.projects h2,.additional-stuff h2{margin-bottom:2rem!important}.projects h2::before,.additional-stuff h2::before{content:"[ ";font:500 .55em "Tomorrow",sans-serif;color:var(--muted)}.projects h2::after,.additional-stuff h2::after{content:" ]";font:500 .55em "Tomorrow",sans-serif;color:var(--muted)}.project-card,.additional-card{border-radius:0!important;background:var(--surface)!important;border-color:var(--line)!important;box-shadow:none!important}.project-card{padding:1.25rem 0 1.6rem!important}@media (hover: hover) and (pointer: fine) {
+}.hero::before{content:"CHILL-ASTRO / INDEPENDENT SOFTWARE";position:absolute;top:1rem;left:1.25rem;font:600 .62rem "Tomorrow",sans-serif;letter-spacing:.13em;color:var(--muted)}.hero::after{content:"01";position:absolute;right:1.25rem;bottom:1rem;font:600 .68rem "Tomorrow",sans-serif;color:var(--muted)}.logo-circle{border-radius:50%!important;border:2px solid var(--button-bg)!important;box-shadow:0 4px 16px rgba(0,0,0,.06)!important}.projects h2,.additional-stuff h2{margin-bottom:2rem!important}.projects h2::before,.additional-stuff h2::before{content:"[ ";font:500 .55em "Tomorrow",sans-serif;color:var(--muted)}.projects h2::after,.additional-stuff h2::after{content:" ]";font:500 .55em "Tomorrow",sans-serif;color:var(--muted)}.project-card,.additional-card{border-radius:0!important;background:var(--surface)!important;border-color:var(--line)!important;box-shadow:none!important}.project-card{padding:1.25rem 0 1.6rem!important}@media (hover: hover) {
 .project-card:hover, .additional-card:hover{transform:translate(-3px,-3px)!important;box-shadow:6px 6px 0 var(--text)!important;border-color:var(--text)!important}
-}.project-image{height:300px!important;overflow:visible!important}.project-image img{width:100%!important;height:100%!important;max-width:100%!important;max-height:100%!important;object-fit:contain!important}.project-version,.github-btn{font-family:"Tomorrow",sans-serif!important;font-size:.72rem!important;color:var(--muted)!important}.github-btn{border:1px solid var(--card-border)!important;background:transparent!important;color:var(--text)!important;transition:.25s!important}@media (hover: hover) and (pointer: fine) {
+}.project-image{height:300px!important;overflow:visible!important}.project-image img{width:100%!important;height:100%!important;max-width:100%!important;max-height:100%!important;object-fit:contain!important}.project-version,.github-btn{font-family:"Tomorrow",sans-serif!important;font-size:.72rem!important;color:var(--muted)!important}.github-btn{border:1px solid var(--card-border)!important;background:transparent!important;color:var(--text)!important;transition:.25s!important}@media (hover: hover) {
 .github-btn:hover{background:color-mix(in srgb, var(--text) 15%, transparent)!important;box-shadow:none!important;transform:translateY(-2px)!important}
 }.additional-card{min-height:170px}
 
 /* Project pages */
-.root-checker-hero,.tmm-hero,.eeg-hero,.rooting-hero,.about-hero{position:relative}.root-checker-hero::before,.tmm-hero::before,.eeg-hero::before,.rooting-hero::before{content:"PRODUCT BRIEF";display:block;margin-bottom:1rem;font:600 .65rem "Tomorrow",sans-serif;letter-spacing:.16em;color:var(--muted)}.root-checker-intro,.tmm-intro,.doc-intro-card,.feature-card,.theme-showcase{background:var(--surface)!important;border:1px solid var(--line)!important;border-radius:0!important;box-shadow:var(--shadow)}.eeg-app{background:var(--surface)!important;border:1px solid var(--line)!important;border-radius:0!important;box-shadow:var(--shadow);padding:clamp(1.25rem,4vw,2.5rem)!important}.eeg-entry{background:none!important;border:none!important;box-shadow:none!important;padding:0!important;border-radius:0!important}.eeg-difficulty,.hero-badges span{border-radius:0!important;border-color:var(--line)!important;background:transparent!important}.eeg-star{color:var(--text)!important}.feature-card{padding:1.35rem!important}@media (hover: hover) and (pointer: fine) {
+.root-checker-hero,.tmm-hero,.eeg-hero,.rooting-hero,.about-hero{position:relative}.root-checker-hero::before,.tmm-hero::before,.eeg-hero::before,.rooting-hero::before{content:"PRODUCT BRIEF";display:block;margin-bottom:1rem;font:600 .65rem "Tomorrow",sans-serif;letter-spacing:.16em;color:var(--muted)}.root-checker-intro,.tmm-intro,.doc-intro-card,.feature-card,.theme-showcase{background:var(--surface)!important;border:1px solid var(--line)!important;border-radius:0!important;box-shadow:var(--shadow)}.eeg-app{background:var(--surface)!important;border:1px solid var(--line)!important;border-radius:0!important;box-shadow:var(--shadow);padding:clamp(1.25rem,4vw,2.5rem)!important}.eeg-entry{background:none!important;border:none!important;box-shadow:none!important;padding:0!important;border-radius:0!important}.eeg-difficulty,.hero-badges span{border-radius:0!important;border-color:var(--line)!important;background:transparent!important}.eeg-star{color:var(--text)!important}.feature-card{padding:1.35rem!important}@media (hover: hover) {
 .feature-card:hover{transform:translate(-3px,-3px)!important;box-shadow:6px 6px 0 var(--text)!important}
-}.theme-showcase{padding:clamp(1.25rem,4vw,2.5rem)!important}.terminal-preview{border:1px solid var(--line)!important;border-radius:0!important}.terminal-titlebar{border-radius:0!important}.about-page{max-width:1100px!important}.about-hero .hero-image{border-radius:10px!important}.academic-row{gap:clamp(2rem,10vw,7rem)!important}.academic-item{border-top:1px solid var(--line);padding-top:1.25rem;min-width:180px}.score-main,.score-secondary{font-family:"Tomorrow",sans-serif;font-weight:700!important;letter-spacing:-.09em}.future{padding:2rem;border:1px solid var(--line);background:var(--surface)}.error-shell{border-radius:0!important;border:1px solid var(--line)!important;background:var(--surface)!important;box-shadow:10px 10px 0 color-mix(in srgb,var(--text) 22%,transparent)!important}.error-code{font-family:"Tomorrow",sans-serif!important}footer{border-color:var(--line)!important;background:var(--surface);font-size:.72rem;letter-spacing:.08em;text-transform:uppercase}footer .socials a{border:1px solid var(--line);padding:.45rem}@media (hover: hover) and (pointer: fine) {
+}.theme-showcase{padding:clamp(1.25rem,4vw,2.5rem)!important}.terminal-preview{border:1px solid var(--line)!important;border-radius:0!important}.terminal-titlebar{border-radius:0!important}.about-page{max-width:1100px!important}.about-hero .hero-image{border-radius:10px!important}.academic-row{gap:clamp(2rem,10vw,7rem)!important}.academic-item{border-top:1px solid var(--line);padding-top:1.25rem;min-width:180px}.score-main,.score-secondary{font-family:"Tomorrow",sans-serif;font-weight:700!important;letter-spacing:-.09em}.future{padding:2rem;border:1px solid var(--line);background:var(--surface)}.error-shell{border-radius:0!important;border:1px solid var(--line)!important;background:var(--surface)!important;box-shadow:10px 10px 0 color-mix(in srgb,var(--text) 22%,transparent)!important}.error-code{font-family:"Tomorrow",sans-serif!important}footer{border-color:var(--line)!important;background:var(--surface);font-size:.72rem;letter-spacing:.08em;text-transform:uppercase}footer .socials a{border:1px solid var(--line);padding:.45rem}@media (hover: hover) {
 footer .socials a:hover{background:var(--text);color:var(--bg)}
 }
 @media(max-width:700px){.site-header::after{display:none}.hero{margin-top:4.5rem!important}.project-image{height:min(72vw,300px)!important}.primary-btn{width:auto}.root-checker-intro,.tmm-intro{padding:1.25rem!important}.future{padding:1.25rem}blockquote,.rooting-note,.doc-note,.eeg-caution{padding:1rem!important}}
@@ -1426,7 +1426,7 @@ footer .socials a:hover{background:var(--text);color:var(--bg)}
 .omp-page .minima-preview .terminal-titlebar{border-radius:10px 10px 0 0!important}
 
 /* TMM and Root Checker intro section overrides */
-.tmm-intro,.root-checker-intro{background:none!important;border:none!important;box-shadow:none!important;padding:0!important;border-radius:0!important;transform:none!important}@media (hover: hover) and (pointer: fine) {
+.tmm-intro,.root-checker-intro{background:none!important;border:none!important;box-shadow:none!important;padding:0!important;border-radius:0!important;transform:none!important}@media (hover: hover) {
 
 .tmm-intro:hover, .root-checker-intro:hover{transform:none!important;border:none!important;box-shadow:none!important}
 }
@@ -1444,14 +1444,14 @@ img:not(.logo-circle img),video{border:none!important;box-shadow:none!important}
 .hero{margin-top:10rem!important;border-radius:var(--ui-radius)!important;overflow:visible!important}
 
 /* Download picker */
-.download-overlay{background:color-mix(in srgb,#000 62%,transparent)!important;backdrop-filter:blur(12px)!important}.download-dialog{background:var(--surface)!important;border:1px solid var(--line)!important;box-shadow:0 24px 80px rgba(0,0,0,.42)!important}.dialog-header{padding:1rem 1.25rem!important;border-color:var(--line)!important}.dialog-header h2{font-size:1rem!important;letter-spacing:.03em}.dialog-body{padding:1.25rem!important}.dialog-links a{border-color:var(--line)!important;border-radius:var(--ui-radius-small)!important;padding:.85rem .9rem!important}@media (hover: hover) and (pointer: fine) {
+.download-overlay{background:color-mix(in srgb,#000 62%,transparent)!important;backdrop-filter:blur(12px)!important}.download-dialog{background:var(--surface)!important;border:1px solid var(--line)!important;box-shadow:0 24px 80px rgba(0,0,0,.42)!important}.dialog-header{padding:1rem 1.25rem!important;border-color:var(--line)!important}.dialog-header h2{font-size:1rem!important;letter-spacing:.03em}.dialog-body{padding:1.25rem!important}.dialog-links a{border-color:var(--line)!important;border-radius:var(--ui-radius-small)!important;padding:.85rem .9rem!important}@media (hover: hover) {
 .dialog-links a:hover{padding-left:1.1rem!important;background:var(--surface-2)!important}
-}.download-command{border-radius:var(--ui-radius-small)!important;background:var(--surface-2)!important;border-color:var(--line)!important}.dialog-close{width:36px;height:36px;border-radius:50%;border:1px solid var(--line)!important;transition:text-shadow .2s ease,font-weight .2s ease,color .2s ease}@media (hover: hover) and (pointer: fine) {
+}.download-command{border-radius:var(--ui-radius-small)!important;background:var(--surface-2)!important;border-color:var(--line)!important}.dialog-close{width:36px;height:36px;border-radius:50%;border:1px solid var(--line)!important;transition:text-shadow .2s ease,font-weight .2s ease,color .2s ease}@media (hover: hover) {
 .dialog-close:hover{background:var(--text);color:var(--bg);text-shadow:0 0 12px color-mix(in srgb,var(--bg) 40%,transparent),0 0 24px color-mix(in srgb,var(--bg) 20%,transparent);font-weight:800}
 }
 
 /* Video player */
-.video-player{border:none!important;border-radius:var(--ui-radius)!important;background:#000!important}.video-player__play,.video-player__skip,.video-player__fullscreen{border:1px solid rgba(255,255,255,.38)!important;background:rgba(8,8,8,.72)!important;box-shadow:none!important;backdrop-filter:blur(14px)!important}@media (hover: hover) and (pointer: fine) {
+.video-player{border:none!important;border-radius:var(--ui-radius)!important;background:#000!important}.video-player__play,.video-player__skip,.video-player__fullscreen{border:1px solid rgba(255,255,255,.38)!important;background:rgba(8,8,8,.72)!important;box-shadow:none!important;backdrop-filter:blur(14px)!important}@media (hover: hover) {
 .video-player__play:hover, .video-player__skip:hover, .video-player__fullscreen:hover{background:#fff!important;color:#000!important;box-shadow:0 0 0 4px rgba(255,255,255,.16)!important}
 }.video-player__progress{border:1px solid rgba(255,255,255,.3)!important;border-radius:var(--ui-radius-small)!important;background:rgba(8,8,8,.72)!important;box-shadow:none!important;backdrop-filter:blur(14px)!important}
 
@@ -1491,19 +1491,19 @@ img:not(.logo-circle img),video{border:none!important;box-shadow:none!important}
 @media(max-width:700px){.site-header{border-radius:0 0 var(--ui-radius-small) var(--ui-radius-small)!important}.hero,.header-nav,.download-dialog,.project-card,.additional-card,.root-checker-intro,.tmm-intro,.doc-intro-card,.eeg-app,.feature-card,.theme-showcase,.future,.error-shell,.video-player{border-radius:var(--ui-radius-small)!important}}
 
 /* Keep the header deliberately flat and quiet. */
-.site-header{border-radius:0!important}.menu-toggle,.dialog-close{background:transparent!important}@media (hover: hover) and (pointer: fine) {
+.site-header{border-radius:0!important}.menu-toggle,.dialog-close{background:transparent!important}@media (hover: hover) {
 .menu-toggle:hover{background:transparent!important;color:var(--text)!important;text-shadow:0 0 12px color-mix(in srgb,var(--text) 40%,transparent),0 0 24px color-mix(in srgb,var(--text) 20%,transparent)!important}
-}@media (hover: hover) and (pointer: fine) {
+}@media (hover: hover) {
 
 .menu-toggle:hover span{background:var(--text)!important;box-shadow:0 0 8px color-mix(in srgb,var(--text) 30%,transparent),0 0 16px color-mix(in srgb,var(--text) 15%,transparent)!important;height:3px!important}
-}@media (hover: hover) and (pointer: fine) {
+}@media (hover: hover) {
 .dialog-close:hover{background:transparent!important;color:var(--text)!important;text-shadow:0 0 12px color-mix(in srgb,var(--text) 40%,transparent),0 0 24px color-mix(in srgb,var(--text) 20%,transparent)!important;font-weight:800!important;box-shadow:none!important;transform:none!important}
-}@media (hover: hover) and (pointer: fine) {
+}@media (hover: hover) {
 .menu-toggle:hover span{background:var(--text)!important}
-}.secondary-btn{background:transparent!important;border-radius:999px!important}@media (hover: hover) and (pointer: fine) {
+}.secondary-btn{background:transparent!important;border-radius:999px!important}@media (hover: hover) {
 .secondary-btn:hover{background:var(--text)!important;color:var(--bg)!important;transform:translateY(-4px) scale(1.06)!important;box-shadow:0 0 0 4px color-mix(in srgb,var(--text) 12%,transparent),0 10px 22px color-mix(in srgb,var(--text) 22%,transparent)!important;text-decoration:none!important}
 }.dialog-close{border-color:transparent!important}
-.menu-toggle, .menu-toggle:focus-visible{border:none!important;box-shadow:none!important;background:transparent!important}@media (hover: hover) and (pointer: fine) {
+.menu-toggle, .menu-toggle:focus-visible{border:none!important;box-shadow:none!important;background:transparent!important}@media (hover: hover) {
 
 .menu-toggle:hover{border:none!important;box-shadow:none!important;background:transparent!important}
 }
@@ -1613,7 +1613,7 @@ body{transition:background-color 420ms ease,color 280ms ease}
 }
 
 /* Keep project artwork fixed and make stacked project actions uniform. */
-@media (hover: hover) and (pointer: fine) {
+@media (hover: hover) {
     html body .project-card:hover .project-image img,
     html body .additional-card:hover .additional-image img {
         transform: none !important;
@@ -1688,16 +1688,16 @@ body{
     background-repeat:repeat;
 }
 
-@media (hover: hover) and (pointer: fine) {
+@media (hover: hover) {
 
 .logo-circle:hover{transform:none!important;box-shadow:var(--glow-shadow)!important}
-}@media (hover: hover) and (pointer: fine) {
+}@media (hover: hover) {
 
 .logo-circle:hover img{transform:none!important}
-}@media (hover: hover) and (pointer: fine) {
+}@media (hover: hover) {
 
 .hero:hover .logo-circle{box-shadow:var(--glow-shadow)!important}
-}@media (hover: hover) and (pointer: fine) {
+}@media (hover: hover) {
 
 .hero:hover{transform:translateY(-7px)!important}
 }
@@ -1825,7 +1825,7 @@ html:not(.effects-blur) *:not(.header-nav):not(.mobile-nav-backdrop):not(.menu-t
     backdrop-filter: none !important;
     -webkit-backdrop-filter: none !important;
 }
-@media (hover: none), (pointer: coarse) {
+@media (hover: none) {
     html:not(.effects-blur) .mobile-nav-backdrop,
     html:not(.effects-blur) .download-overlay {
         background: color-mix(in srgb, var(--bg) 76%, transparent) !important;
@@ -1896,7 +1896,7 @@ html.effects-blur :is(
     backdrop-filter: blur(1px) saturate(130%) !important;
     -webkit-backdrop-filter: blur(1px) saturate(130%) !important;
 }
-@media (hover: hover) and (pointer: fine) {
+@media (hover: hover) {
     :is(
         [class*="card"], .hero, .theme-showcase, .eeg-app, .future, .error-shell,
         .root-checker-intro, .tmm-intro, .doc-intro-card, .video-player
@@ -1919,7 +1919,7 @@ html:not(.effects-blur) .video-player__skip,
 html:not(.effects-blur) .video-player__fullscreen {
     background: #080808 !important;
 }
-@media (hover: none), (pointer: coarse) {
+@media (hover: none) {
     html:not(.effects-blur) .site-header,
     html:not(.effects-blur) .video-player__play,
     html:not(.effects-blur) .video-player__skip,
@@ -1947,7 +1947,7 @@ html:not(.effects-blur) .video-player__fullscreen {
 }
 
 /* Use the diffused glass surface on desktop only. */
-@media (hover: hover) and (pointer: fine) {
+@media (hover: hover) {
   :is(
     [class*="card"], .hero, .theme-showcase, .eeg-app, .future, .error-shell,
     .root-checker-intro, .tmm-intro, .doc-intro-card, .video-player
@@ -1999,7 +1999,7 @@ html.effects-blur body :is(
     -webkit-backdrop-filter: none !important;
 }
 
-@media (hover: none), (pointer: coarse) {
+@media (hover: none) {
   :is(
     [class*="card"], .hero, .theme-showcase, .eeg-app, .future, .error-shell,
     .root-checker-intro, .tmm-intro, .doc-intro-card, .video-player
@@ -2023,7 +2023,7 @@ body.error-404-page .error-shell.project-card {
     box-shadow: none !important;
 }
 
-@media (hover: hover) and (pointer: fine) {
+@media (hover: hover) {
     body.error-404-page .error-shell.project-card:hover {
         transform: translateY(-7px) !important;
         border-color: var(--text) !important;
@@ -2031,14 +2031,14 @@ body.error-404-page .error-shell.project-card {
     }
 }
 
-@media (min-width: 769px) and (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+@media (min-width: 769px) and (hover: hover) and (prefers-reduced-motion: no-preference) {
     body > main,
     body > section {
         animation: desktop-content-enter 720ms cubic-bezier(.16, 1, .3, 1) backwards;
     }
 }
 
-@media (hover: hover) and (pointer: fine) {
+@media (hover: hover) {
     :where(
         a, button, [role="button"], summary, input[type="button"], input[type="submit"],
         .project-card, .additional-card, .feature-card, .theme-showcase, .hero,
@@ -2129,7 +2129,7 @@ button.game-fullscreen-button:active {
     transform: scale(.96);
 }
 
-@media (hover: hover) and (pointer: fine) {
+@media (hover: hover) {
     button.game-fullscreen-button:hover {
         background: rgba(60, 60, 68, 0.72);
         transform: none;
@@ -2199,7 +2199,7 @@ button.game-fullscreen-button:active {
     overflow: hidden;
 }
 
-@media (hover: hover) and (pointer: fine) {
+@media (hover: hover) {
     :is(a, button).site-button--primary:hover,
     :is(a, button).site-button--secondary:hover {
         color: var(--bg) !important;
@@ -2290,7 +2290,7 @@ html body :is(.video-player__play, .video-player__skip, .video-player__fullscree
     border-color: color-mix(in srgb, var(--text) 38%, transparent) !important;
 }
 
-@media (hover: none), (pointer: coarse) {
+@media (hover: none) {
     html:not(.effects-blur) body .header-nav {
         background: var(--surface) !important;
         backdrop-filter: none !important;
@@ -2325,7 +2325,7 @@ html body :is(
     -webkit-backdrop-filter: none !important;
 }
 
-@media (hover: hover) and (pointer: fine) {
+@media (hover: hover) {
     html body :is(
         .project-card,
         .additional-card,
@@ -2398,7 +2398,7 @@ html.effects-blur body.jai-hind-page .error-shell {
 .device-settings-gear { width: 17px !important; height: 17px !important; }
 
 .device-indicator-phone { display: none !important; }
-@media (max-width: 700px), (hover: none), (pointer: coarse) {
+@media (max-width: 700px), (hover: none) {
     .device-indicator-desktop { display: none !important; }
     .device-indicator-phone { display: block !important; }
 }
@@ -2413,6 +2413,38 @@ html.effects-blur body.jai-hind-page .error-shell {
 }
 .site-setting-row.is-disabled { opacity: .4; cursor: not-allowed; }
 .site-setting-row.is-disabled input { cursor: not-allowed; }
+.site-settings-build {
+    margin-left: .35em;
+    color: var(--muted);
+    font-size: .68em;
+    font-weight: 500;
+    opacity: .72;
+}
+
+html.scroll-animations-enabled .scroll-reveal {
+    opacity: 0;
+    transform: translate3d(0, 22px, 0);
+    transition: opacity .65s ease, transform .65s cubic-bezier(.2, .8, .2, 1);
+}
+html.scroll-animations-enabled .scroll-reveal.is-visible {
+    opacity: 1;
+    transform: none;
+}
+@keyframes button-click-bounce {
+    0% { transform: scale(1); }
+    28% { transform: scale(.92); }
+    62% { transform: scale(1.07); }
+    100% { transform: scale(1); }
+}
+.button-click-feedback { animation: button-click-bounce 300ms cubic-bezier(.2, .8, .2, 1); }
+@media (prefers-reduced-motion: reduce) {
+    html.scroll-animations-enabled .scroll-reveal {
+        opacity: 1 !important;
+        transform: none !important;
+        transition: none !important;
+    }
+    .button-click-feedback { animation: none !important; }
+}
 
 .site-header .header-actions > a.secondary-btn {
     display: inline-flex;
@@ -2466,7 +2498,7 @@ html.effects-blur body.jai-hind-page .error-shell {
     .dropdown-chevron { width: .9rem; height: .9rem; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; transition: transform .22s cubic-bezier(.2,.8,.2,1); }
     .desktop-menu-trigger[data-pinned="true"] .dropdown-chevron { transform: rotate(180deg); }
     .desktop-menu-trigger:focus-visible { color: var(--text); text-shadow: 0 0 12px color-mix(in srgb,var(--text) 40%,transparent), 0 0 24px color-mix(in srgb,var(--text) 20%,transparent); outline: none; }
-    @media (hover: hover) and (pointer: fine) {
+    @media (hover: hover) {
         .desktop-menu-trigger:hover { color: var(--text); text-shadow: 0 0 12px color-mix(in srgb,var(--text) 40%,transparent), 0 0 24px color-mix(in srgb,var(--text) 20%,transparent); }
     }
     .desktop-menu-panel {
@@ -2543,7 +2575,7 @@ html.effects-blur body.jai-hind-page .error-shell {
         outline-color: var(--text);
     }
     .desktop-menu-panel a:focus-visible::after { transform: scaleY(1); }
-    @media (hover: hover) and (pointer: fine) {
+    @media (hover: hover) {
         .desktop-menu-panel a:hover {
             background: var(--surface-2);
             color: var(--text);
@@ -2607,7 +2639,7 @@ body:has(.hero .saturn-frame) .saturn-frame .logo-circle:focus-visible {
     outline-offset: 5px;
 }
 
-@media (hover: hover) and (pointer: fine) {
+@media (hover: hover) {
     body:has(.hero .saturn-frame) .hero:hover {
         transform: none !important;
     }
@@ -2743,7 +2775,7 @@ html body :is(a.project-download, button.project-download)::after {
 }
 
 /* Desktop pointer hover: blur the clickable surface and reveal its destination cue. */
-@media (hover: hover) and (pointer: fine) {
+@media (hover: hover) {
     html body a:is(.site-button, .primary-btn, .details-btn, .github-btn, .module-link):not(.project-download):not(.site-header a):not(.download-dialog a) {
         position: relative;
         isolation: isolate;
@@ -2888,7 +2920,7 @@ html:not(.effects-blur) body .download-overlay.show .download-dialog {
 /* Reuse the desktop dropdown trigger and menu-row hover treatments. */
 
 /* Keep destination and play cues from covering links and cards on hover. */
-@media (hover: hover) and (pointer: fine) {
+@media (hover: hover) {
     html body a:is(.site-button, .primary-btn, .details-btn, .github-btn, .module-link):not(.project-download):not(.site-header a):not(.download-dialog a)::after,
     html body .project-card a.github-btn::after,
     html body .app-showcase a.app-centre-github::after,
@@ -2907,7 +2939,7 @@ html:not(.effects-blur) body .download-overlay.show .download-dialog {
 }
 
 /* Never cover redirect buttons with the hover destination arrow. */
-@media (hover: hover) and (pointer: fine) {
+@media (hover: hover) {
     html body a:is(.site-button, .primary-btn, .details-btn, .github-btn, .module-link):not(.project-download):not(.site-header a):not(.download-dialog a)::after,
     html body .project-card a.github-btn::after,
     html body .app-showcase a.app-centre-github::after {
@@ -2919,7 +2951,7 @@ html:not(.effects-blur) body .download-overlay.show .download-dialog {
     html body .project-card a.github-btn > span { filter: none !important; }
 }
 
-@media (hover: hover) and (pointer: fine) {
+@media (hover: hover) {
     html body .site-header .menu-toggle:hover,
     html body .site-header .menu-toggle:focus-visible {
         transform: none !important;
@@ -2999,7 +3031,7 @@ html body .project-download {
     transition: transform .2s ease, box-shadow .2s ease, background-color .2s ease, color .2s ease !important;
 }
 
-@media (hover: hover) and (pointer: fine) {
+@media (hover: hover) {
     html body .project-download:hover,
     html body .project-download:focus-visible {
         transform: translateY(-2px) scale(1.02) !important;
@@ -3100,7 +3132,7 @@ html body .site-footer {
     }
 }
 
-@media (hover: hover) and (pointer: fine) {
+@media (hover: hover) {
     .site-footer .footer-group a:hover {
         color: var(--text) !important;
         text-shadow: none;
@@ -3298,7 +3330,7 @@ html body :is(.desktop-menu-panel a, .dialog-links a) {
     text-transform: uppercase;
 }
 
-@media (hover: hover) and (pointer: fine) {
+@media (hover: hover) {
     html body :is(
         .site-header .header-actions > a.secondary-btn,
         .site-footer .socials > a.secondary-btn
@@ -3385,7 +3417,7 @@ html:not(.effects-blur) body .mobile-nav-backdrop {
     background: color-mix(in srgb, var(--bg) 38%, transparent) !important;
 }
 
-@media (hover: hover) and (pointer: fine) {
+@media (hover: hover) {
     html body:has(.hero .saturn-frame) .hero:hover {
         transform: none !important;
         translate: none !important;
@@ -3417,7 +3449,7 @@ html:not(.effects-blur) body .mobile-nav-backdrop {
 }
 
 /* Keep these content sections visually stable when the pointer passes over them. */
-@media (hover: hover) and (pointer: fine) {
+@media (hover: hover) {
     html body:has(.eeg-page) .eeg-app,
     html body:has(.eeg-page) .eeg-app:hover {
         background: none !important;
@@ -3453,6 +3485,53 @@ html:not(.effects-blur) body .mobile-nav-backdrop {
     html body:has(.hero .saturn-frame) .hero:hover .saturn-frame .logo-circle img {
         transform: none !important;
     }
+}
+
+@keyframes hero-border-glint {
+    0%, 12% { background-position: 100% 0; opacity: 0; }
+    18% { opacity: .9; }
+    55% { background-position: 0 0; opacity: .9; }
+    64%, 100% { background-position: 0 0; opacity: 0; }
+}
+
+@keyframes hero-content-fly-up {
+    from { opacity: 0; translate: 0 22px; }
+    to { opacity: 1; translate: 0 0; }
+}
+
+html.scroll-animations-enabled body:has(.hero .saturn-frame) .hero::before {
+    display: block !important;
+    content: "";
+    position: absolute;
+    z-index: 1;
+    inset: 0;
+    padding: 1.5px;
+    border-radius: inherit;
+    background: linear-gradient(
+        90deg,
+        transparent 64%,
+        color-mix(in srgb, var(--text) 28%, transparent) 66%,
+        color-mix(in srgb, var(--text) 92%, transparent) 68%,
+        var(--text) 69%,
+        color-mix(in srgb, var(--text) 52%, transparent) 71%,
+        transparent 74%,
+        transparent 100%
+    );
+    background-size: 300% 100%;
+    background-position: 100% 0;
+    -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+    -webkit-mask-composite: xor;
+    mask-composite: exclude;
+    pointer-events: none;
+    animation: hero-border-glint 3.2s ease-in-out 1 both;
+}
+
+html.scroll-animations-enabled body:has(.hero .saturn-frame) .hero .hero-left {
+    animation: hero-content-fly-up 720ms cubic-bezier(.16, 1, .3, 1) both;
+}
+
+html.scroll-animations-enabled body:has(.hero .saturn-frame) .hero .hero-right {
+    animation: hero-content-fly-up 720ms cubic-bezier(.16, 1, .3, 1) 140ms both;
 }
 
 html body:has(.eeg-page) .eeg-app {

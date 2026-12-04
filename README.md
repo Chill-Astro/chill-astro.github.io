@@ -18,6 +18,7 @@
 >    - Website's Default Font
 >    - Hover Effect ( Even on PC )
 >    - Grid Background
+>    - Click Sounds
 >    - The Saturn is Removed Entirely
 >    - Gaussian Blur
 >
@@ -36,12 +37,6 @@
 - Android Rooting Guide ([/android-rooting-guide/](https://chill-astro.github.io/android-rooting-guide/))
 - Easter Egg Guide ([/easter-egg-guide/](https://chill-astro.github.io/easter-egg-guide/))
 - Oh My Posh Themes ([/oh-my-posh-themes/](https://chill-astro.github.io/oh-my-posh-themes/))
----
-
-## SECRET PAGES :
-
-- Patriotic Easter Egg ([/jai-hind/](https://chill-astro.github.io/jai-hind/))
-
 ---
 
 ## Credits :

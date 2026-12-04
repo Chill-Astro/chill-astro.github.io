@@ -180,7 +180,7 @@
             overlayFullscreen.setAttribute("aria-pressed", "true");
             overlay.append(overlayControls);
             fullscreenOverlayAbort = new AbortController();
-            const portraitPhoneQuery = window.matchMedia("(orientation: portrait) and (max-width: 767px) and (hover: none) and (pointer: coarse)");
+            const portraitPhoneQuery = window.matchMedia("(orientation: portrait) and (max-width: 767px)");
             const pauseLandscapeVideoInPortrait = () => {
                 if (landscapeVideo && portraitPhoneQuery.matches && !clone.paused) clone.pause();
             };

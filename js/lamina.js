@@ -108,7 +108,7 @@ document.addEventListener("DOMContentLoaded", () => {
     }
 
     const mobileQuery = window.matchMedia(
-        "(max-width: 768px), (pointer: coarse)"
+        "(max-width: 768px)"
     );
 
     const isMobile = () => mobileQuery.matches;

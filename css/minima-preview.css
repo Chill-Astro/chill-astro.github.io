@@ -210,7 +210,7 @@
 .minima-preview .terminal-tab-actions,
 .minima-preview .terminal-controls{ flex:0 0 auto; }
 
-@media (hover:hover) and (pointer:fine){
+@media (hover:hover){
     .minima-preview .terminal-tab-close:hover{ background:var(--preview-hover); }
 }
 
@@ -335,7 +335,7 @@
     overflow:visible;
 }
 
-@media (hover:hover) and (pointer:fine){
+@media (hover:hover){
     .minima-preview .terminal-palette-trigger:hover{
         background:var(--preview-hover);
         color:var(--preview-text);
@@ -662,7 +662,7 @@
 }
 .minima-preview .close::before { transform: rotate(45deg); }
 .minima-preview .close::after { transform: rotate(-45deg); }
-@media (hover: hover) and (pointer: fine) {
+@media (hover: hover) {
     .minima-preview .minimize:hover,
     .minima-preview .maximize:hover {
         background:var(--preview-hover);

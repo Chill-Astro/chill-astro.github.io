@@ -1,22 +1,24 @@
 (() => {
     const cookieName = "site_settings";
-    const platform = `${navigator.userAgent || ""} ${navigator.userAgentData?.platform || navigator.platform || ""}`;
-    const isMobile = navigator.userAgentData?.mobile === true ||
-        /Android|iPhone|iPad|iPod|Windows Phone|Mobile/i.test(platform) ||
-        (/Macintosh|MacIntel/i.test(platform) && (navigator.maxTouchPoints || 0) > 1);
-    const defaults = { blur: !isMobile, saturn: !isMobile, lite: false, clickSounds: true, customFont: true };
     const savedCookie = document.cookie.split(";").map(value => value.trim())
         .find(value => value.startsWith(`${cookieName}=`));
+    const savedBits = savedCookie ? decodeURIComponent(savedCookie.slice(cookieName.length + 1)) : "";
+    const hasSavedSettings = /^[01]{3,7}$/.test(savedBits);
+    const isMobile = hasSavedSettings
+        ? savedBits[0] === "0" && savedBits[2] === "0"
+        : window.matchMedia("(max-width: 700px)").matches;
+    const defaults = { blur: !isMobile, saturn: !isMobile, lite: false, clickSounds: true, customFont: true, scrollAnimations: !isMobile };
 
     function readSettings() {
-        const bits = savedCookie ? decodeURIComponent(savedCookie.slice(cookieName.length + 1)) : "";
-        if (!/^[01]{3,6}$/.test(bits)) return { ...defaults };
+        const bits = savedBits;
+        if (!/^[01]{3,7}$/.test(bits)) return { ...defaults };
         return {
             blur: bits[0] === "1",
             saturn: bits[2] === "1",
             lite: bits.length >= 4 && bits[3] === "1",
             clickSounds: bits.length >= 5 ? bits[4] === "1" : defaults.clickSounds,
-            customFont: bits.length >= 6 ? bits[5] === "1" : defaults.customFont
+            customFont: bits.length >= 6 ? bits[5] === "1" : defaults.customFont,
+            scrollAnimations: bits.length >= 7 ? bits[6] === "1" : defaults.scrollAnimations
         };
     }
 
@@ -26,7 +28,25 @@
     let previousFocus;
     let closeTimer;
     let saturnScriptLoaded = false;
+    let scrollObserver;
     let originalHoverRules = [];
+    const reducedMotionPreference = window.matchMedia("(prefers-reduced-motion: reduce)");
+    const scrollRevealSelector = [
+        "body.error-404-page > main",
+        "body > section",
+        "main > section",
+        ".project-card",
+        ".additional-card",
+        ".feature-card",
+        ".theme-showcase",
+        ".eeg-app",
+        ".future",
+        ".doc-intro-card",
+        ".root-checker-section",
+        ".tmm-section",
+        ".lamina-section",
+        ".footer-group"
+    ].join(",");
 
     function splitSelectors(selectorText) {
         const selectors = [];
@@ -130,36 +150,70 @@
         }
     }
 
+    function syncScrollAnimations(enabled) {
+        scrollObserver?.disconnect();
+        scrollObserver = null;
+        const targets = document.querySelectorAll(scrollRevealSelector);
+        if (!enabled || !("IntersectionObserver" in window)) {
+            root.classList.remove("scroll-animations-enabled");
+            targets.forEach(target => target.classList.remove("scroll-reveal", "is-visible"));
+            return;
+        }
+
+        root.classList.add("scroll-animations-enabled");
+        const observer = new IntersectionObserver(entries => {
+            for (const entry of entries) {
+                if (!entry.isIntersecting) continue;
+                entry.target.classList.add("is-visible");
+                observer.unobserve(entry.target);
+            }
+        }, { threshold: 0.01 });
+        scrollObserver = observer;
+
+        targets.forEach(target => {
+            target.classList.add("scroll-reveal");
+            if (target.getBoundingClientRect().top < window.innerHeight * 0.92) {
+                target.classList.add("is-visible");
+            } else {
+                scrollObserver.observe(target);
+            }
+        });
+    }
+
     const applySettings = () => {
         root.classList.toggle("lite-mode", settings.lite);
         setLiteHoverRules(!settings.lite);
         root.classList.toggle("effects-blur", settings.blur && !settings.lite);
         root.classList.toggle("system-fonts", settings.lite || !settings.customFont);
         root.classList.toggle("click-sounds-enabled", settings.clickSounds && !settings.lite);
+        const scrollAnimations = settings.scrollAnimations && !settings.lite &&
+            !reducedMotionPreference.matches;
+        syncScrollAnimations(scrollAnimations);
         const effectiveSettings = {
             ...settings,
             blur: settings.blur && !settings.lite,
             saturn: settings.saturn && !settings.lite,
             clickSounds: settings.clickSounds && !settings.lite,
-            customFont: settings.customFont && !settings.lite
+            customFont: settings.customFont && !settings.lite,
+            scrollAnimations
         };
         window.siteSettings = effectiveSettings;
         document.dispatchEvent(new CustomEvent("site-settings-change", { detail: effectiveSettings }));
         syncModalControls();
         if (!settings.lite) loadSaturnScript();
     };
+    reducedMotionPreference.addEventListener?.("change", applySettings);
 
     function saveSettings() {
-        const bits = `${+settings.blur}0${+settings.saturn}${+settings.lite}${+settings.clickSounds}${+settings.customFont}`;
+        const bits = `${+settings.blur}0${+settings.saturn}${+settings.lite}${+settings.clickSounds}${+settings.customFont}${+settings.scrollAnimations}`;
         const secure = location.protocol === "https:" ? "; Secure" : "";
         document.cookie = `${cookieName}=${bits}; Max-Age=31536000; Path=/; SameSite=Lax${secure}`;
         applySettings();
     }
 
     applySettings();
-    const savedBits = savedCookie ? decodeURIComponent(savedCookie.slice(cookieName.length + 1)) : "";
-    if (!/^[01]{6}$/.test(savedBits)) {
-        const initialBits = `${+settings.blur}0${+settings.saturn}${+settings.lite}${+settings.clickSounds}${+settings.customFont}`;
+    if (!/^[01]{7}$/.test(savedBits)) {
+        const initialBits = `${+settings.blur}0${+settings.saturn}${+settings.lite}${+settings.clickSounds}${+settings.customFont}${+settings.scrollAnimations}`;
         const secure = location.protocol === "https:" ? "; Secure" : "";
         document.cookie = `${cookieName}=${initialBits}; Max-Age=31536000; Path=/; SameSite=Lax${secure}`;
     }
@@ -172,7 +226,7 @@
         overlay.innerHTML = `
             <section class="download-dialog site-settings-dialog" role="dialog" aria-modal="true" aria-labelledby="site-settings-title">
                 <div class="dialog-header">
-                    <h2 id="site-settings-title">Settings</h2>
+                    <h2 id="site-settings-title">Settings <span class="site-settings-build">b237</span></h2>
                     <button class="dialog-close" type="button" aria-label="Close settings">✕</button>
                 </div>
                 <div class="dialog-body site-settings-body">
@@ -180,6 +234,7 @@
                     <br><br>Lite Mode disables ALL Visual Effects and "Chill-Astro-ness" for Maximum Performance even if it Looks Trash. </p>
                     <label class="site-setting-row"><span>Gaussian Blur</span><input type="checkbox" data-setting="blur"></label>
                     <label class="site-setting-row"><span>Homepage Saturn Animation</span><input type="checkbox" data-setting="saturn"></label>
+                    <label class="site-setting-row"><span>Scroll &amp; Entrance Animations</span><input type="checkbox" data-setting="scrollAnimations"></label>
                     <label class="site-setting-row"><span>Click Sounds</span><input type="checkbox" data-setting="clickSounds"></label>
                     <label class="site-setting-row"><span>Custom Font</span><input type="checkbox" data-setting="customFont"></label>
                     <label class="site-setting-row"><span class="site-setting-label">Lite Mode <small class="site-setting-warning">NOT RECOMMENDED</small></span><input type="checkbox" data-setting="lite"></label>
@@ -221,6 +276,22 @@
         const button = event.target.closest("#device-settings-button");
         if (button) openModal(button);
     });
+    const buttonFeedbackTimers = new WeakMap();
+    document.addEventListener("click", event => {
+        const button = event.target.closest(
+            "button,summary,[role='button'],input[type='button'],input[type='submit']," +
+            ".primary-btn,.secondary-btn,.site-button,.details-btn,.github-btn,.module-link,.touch-button,.game-action"
+        );
+        if (!button || button.matches(":disabled,[aria-disabled='true']")) return;
+        window.clearTimeout(buttonFeedbackTimers.get(button));
+        button.classList.remove("button-click-feedback");
+        void button.offsetWidth;
+        button.classList.add("button-click-feedback");
+        buttonFeedbackTimers.set(button, window.setTimeout(() => {
+            button.classList.remove("button-click-feedback");
+            buttonFeedbackTimers.delete(button);
+        }, 320));
+    });
     document.addEventListener("keydown", event => {
         if (!overlay || overlay.hidden) return;
         if (event.key === "Escape") {
@@ -240,7 +311,7 @@
         }
     });
 
-    if (!document.getElementById("header") && window.matchMedia("(hover: hover) and (pointer: fine)").matches) {
+    if (!document.getElementById("header") && window.matchMedia("(hover: hover)").matches) {
         let frame = 0;
         let hoveredCard = null;
         let pointerX = 0;
