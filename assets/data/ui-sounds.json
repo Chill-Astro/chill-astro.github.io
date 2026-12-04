@@ -43,22 +43,5 @@
     "wave": "sine",
     "overtone": 0.75,
     "overtoneGain": 0.2
-  },
-  "games": {
-    "snakeStart": { "frequency": 320, "endFrequency": 540, "duration": 0.11, "gain": 0.028, "wave": "sine" },
-    "snakeEat": { "frequency": 620, "endFrequency": 920, "duration": 0.075, "gain": 0.032, "wave": "triangle" },
-    "snakeCrash": { "frequency": 300, "endFrequency": 95, "duration": 0.2, "gain": 0.038, "wave": "sawtooth" },
-    "snakeEnd": { "frequency": 480, "endFrequency": 240, "duration": 0.14, "gain": 0.03, "wave": "triangle" },
-    "snakePause": { "frequency": 520, "endFrequency": 330, "duration": 0.1, "gain": 0.024, "wave": "sine" },
-    "snakeButton": { "frequency": 680, "endFrequency": 540, "duration": 0.035, "gain": 0.016, "wave": "triangle" },
-    "tttMenu": { "frequency": 300, "endFrequency": 510, "duration": 0.1, "gain": 0.025, "wave": "sine" },
-    "tttMoveX": { "frequency": 510, "endFrequency": 420, "duration": 0.06, "gain": 0.025, "wave": "triangle" },
-    "tttMoveO": { "frequency": 420, "endFrequency": 560, "duration": 0.06, "gain": 0.025, "wave": "sine" },
-    "tttPress": { "frequency": 680, "endFrequency": 540, "duration": 0.035, "gain": 0.016, "wave": "triangle" },
-    "tttWin": { "frequency": 420, "endFrequency": 820, "duration": 0.22, "gain": 0.045, "wave": "sine", "overtone": 1.5, "overtoneGain": 0.25 },
-    "tttVictory": { "gain": 0.045, "wave": "square", "notes": [{ "frequency": 523, "duration": 0.09 }, { "frequency": 659, "duration": 0.09 }, { "frequency": 784, "duration": 0.1 }, { "frequency": 1047, "duration": 0.2 }] },
-    "tttDefeat": { "gain": 0.035, "wave": "triangle", "notes": [{ "frequency": 392, "duration": 0.12 }, { "frequency": 330, "duration": 0.14 }, { "frequency": 262, "duration": 0.2 }] },
-    "tttDraw": { "frequency": 480, "endFrequency": 360, "duration": 0.16, "gain": 0.03, "wave": "triangle" },
-    "tttPause": { "frequency": 560, "endFrequency": 400, "duration": 0.09, "gain": 0.025, "wave": "sine" }
   }
 }

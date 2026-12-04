@@ -1227,7 +1227,7 @@ body {
 
 .additional-grid {
     display: grid;
-    grid-template-columns: repeat(4, minmax(0, 1fr));
+    grid-template-columns: repeat(3, minmax(0, 1fr));
     justify-content: center;
     justify-items: center;
     gap: 12px;
@@ -1256,19 +1256,6 @@ body {
         box-shadow .65s cubic-bezier(.22, 1, .36, 1);
 }
 
-.additional-grid .additional-card:nth-child(4n + 1):nth-last-child(2) {
-    grid-column: 2 !important;
-}
-
-.additional-grid .additional-card:nth-child(4n + 2):last-child {
-    grid-column: 3 !important;
-}
-
-.additional-grid .additional-card:nth-child(4n + 1):last-child {
-    grid-column: 2 / span 2 !important;
-    width: 100%;
-}
-
 @media (max-width: 768px) {
     .additional-grid .additional-card:nth-child(odd):last-child {
         grid-column: 1 / -1;
@@ -1276,10 +1263,6 @@ body {
         justify-self: center;
     }
 
-    .additional-grid .additional-card:nth-child(4n + 1):nth-last-child(2),
-    .additional-grid .additional-card:nth-child(4n + 2):last-child {
-        grid-column: auto !important;
-    }
 }@media (hover: hover) and (pointer: fine) {
 
 
@@ -1566,10 +1549,6 @@ body::before {
     visibility: hidden;
     transform: translateY(16px);
     transition: opacity .4s cubic-bezier(.22, 1, .36, 1), transform .4s cubic-bezier(.22, 1, .36, 1), visibility 0s linear .4s, background .18s ease, color .18s ease, box-shadow .18s ease;
-}
-
-body:is(.tic-tac-toe-page, .modern-snake-page) .back-to-top {
-    display: none !important;
 }
 
 .back-to-top-label,
@@ -1932,8 +1911,7 @@ html:not(.effects-blur) .site-header,
 html:not(.effects-blur) .video-player__play,
 html:not(.effects-blur) .video-player__skip,
 html:not(.effects-blur) .video-player__fullscreen,
-html:not(.effects-blur) .court-overlay,
-html:not(.effects-blur) .ttt-paused-overlay {
+html:not(.effects-blur) .court-overlay {
     background: var(--bg) !important;
 }
 html:not(.effects-blur) .video-player__play,
@@ -1946,8 +1924,7 @@ html:not(.effects-blur) .video-player__fullscreen {
     html:not(.effects-blur) .video-player__play,
     html:not(.effects-blur) .video-player__skip,
     html:not(.effects-blur) .video-player__fullscreen,
-    html:not(.effects-blur) .court-overlay,
-    html:not(.effects-blur) .ttt-paused-overlay { background: var(--bg) !important; }
+    html:not(.effects-blur) .court-overlay { background: var(--bg) !important; }
     html:not(.effects-blur) .video-player__play,
     html:not(.effects-blur) .video-player__skip,
     html:not(.effects-blur) .video-player__fullscreen { background: #080808 !important; }
@@ -2546,13 +2523,6 @@ html.effects-blur body.jai-hind-page .error-shell {
         flex: 0 0 1.1rem;
         fill: currentColor;
     }
-    .desktop-menu-panel .external-menu-link:last-child svg {
-        fill: none;
-        stroke: currentColor;
-        stroke-width: 1.8;
-        stroke-linecap: round;
-        stroke-linejoin: round;
-    }
     .desktop-menu-panel a:first-child { border-top: 0 !important; }
     .desktop-menu-panel a::after {
         content: "";
@@ -2935,8 +2905,6 @@ html:not(.effects-blur) body .download-overlay.show .download-dialog {
         filter: none !important;
     }
 }
-
-html body .games-centre-title-link .redirect-arrow { display: inline !important; }
 
 /* Never cover redirect buttons with the hover destination arrow. */
 @media (hover: hover) and (pointer: fine) {

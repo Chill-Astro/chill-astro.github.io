@@ -29,7 +29,6 @@
 
 - Home ([/](https://chill-astro.github.io/))
 - About ([/about/](https://chill-astro.github.io/about/))
-- FOSS Projects ([/foss-projects/](https://chill-astro.github.io/foss-projects/))
 - Lamina Calculator ([/lamina-calculator/](https://chill-astro.github.io/lamina-calculator/))
 - FOSS Root Checker ([/foss-root-checker/](https://chill-astro.github.io/foss-root-checker/))
 - FOSS Volume Booster ([/foss-volume-booster/](https://chill-astro.github.io/foss-volume-booster/))
@@ -37,10 +36,6 @@
 - Android Rooting Guide ([/android-rooting-guide/](https://chill-astro.github.io/android-rooting-guide/))
 - Easter Egg Guide ([/easter-egg-guide/](https://chill-astro.github.io/easter-egg-guide/))
 - Oh My Posh Themes ([/oh-my-posh-themes/](https://chill-astro.github.io/oh-my-posh-themes/))
-- Mini Games ([/mini-games/](https://chill-astro.github.io/mini-games/))
-- Modern Snake ([/modern-snake/](https://chill-astro.github.io/modern-snake/))
-- Tic-Tac-Toe ([/tic-tac-toe/](https://chill-astro.github.io/tic-tac-toe/))
-
 ---
 
 ## SECRET PAGES :
