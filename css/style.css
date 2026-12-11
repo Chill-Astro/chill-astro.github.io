@@ -2223,9 +2223,85 @@ button.game-fullscreen-button:active {
     outline-offset: 3px;
 }
 
+.command-copy-button{
+    display:inline-flex;
+    align-items:center;
+    justify-content:center;
+    align-self:stretch;
+    flex:0 0 2.75rem;
+    width:2.75rem;
+    height:auto;
+    min-height:0;
+    padding:0;
+    border:1px solid var(--line, var(--card-border));
+    border-left:0;
+    border-radius:0 var(--ui-radius-small, 8px) var(--ui-radius-small, 8px) 0;
+    background:var(--surface);
+    color:var(--text);
+    cursor:pointer;
+    transition:background-color .18s ease, color .18s ease, box-shadow .18s ease;
+}
+
+.command-copy-button svg{
+    width:1.15rem;
+    height:1.15rem;
+    fill:none;
+    stroke:currentColor;
+    stroke-width:1.7;
+    stroke-linecap:round;
+    stroke-linejoin:round;
+}
+
+.command-copy-wrapper{
+    display:flex;
+    align-items:stretch;
+    width:100%;
+    min-width:0;
+}
+
+.command-copy-wrapper[hidden]{
+    display:none !important;
+}
+
+.command-copy-wrapper > pre.copyable-command{
+    flex:1 1 auto;
+    width:auto !important;
+    min-width:0;
+    margin:0 !important;
+    padding-right:.85rem !important;
+    border-right:0 !important;
+    border-top-right-radius:0 !important;
+    border-bottom-right-radius:0 !important;
+}
+
+.command-box .command-copy-wrapper{
+    flex:1 1 auto;
+}
+
+.command-box .download-command{
+    flex:1 1 auto;
+}
+
+.command-copy-wrapper--modal > .command-copy-button{
+    flex-basis:2.1rem;
+    width:2.1rem;
+}
+
+.command-copy-button:hover{
+    background:var(--text);
+    color:var(--bg);
+    box-shadow:0 0 12px color-mix(in srgb, var(--text) 25%, transparent);
+}
+
+.command-copy-button:focus-visible{
+    outline:2px solid var(--text);
+    outline-offset:2px;
+}
+
 @media (prefers-reduced-motion: reduce) {
     .site-button,
-    .site-button::before { transition: none !important; }
+    .site-button::before,
+    .command-copy-button { transition: none !important; }
 }
 
 /* Never draw the framed video border while any fullscreen mode is active. */

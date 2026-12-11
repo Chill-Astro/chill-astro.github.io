@@ -300,8 +300,8 @@
     margin-bottom:0;
 }
 
-.usage-guide-github-action{
-    margin-top:1.25rem;
+.theme-guide-step .usage-guide-github-action{
+    margin-top:1.75rem;
 }
 
 .usage-guide-card{
@@ -340,16 +340,23 @@
 .usage-guide-card pre{
     width:100%;
     margin:.65rem 0;
-    padding:.8rem 1rem;
+    padding:18px 20px;
     overflow-x:auto;
     border:1px solid var(--line, var(--card-border));
-    border-radius:8px;
-    background:var(--bg);
+    border-radius:var(--ui-radius-small, 8px);
+    background:var(--surface-2, var(--surface));
 }
 
 .theme-guide-list code,
 .usage-guide-card pre code{
     font-family:"FiraCodeNerdFont-Regular","Fira Code Nerd Font","Fira Code",Consolas,"Cascadia Code",monospace;
+}
+
+.theme-guide-list pre code,
+.usage-guide-card pre code{
+    padding:0;
+    border-radius:0;
+    background:transparent;
 }
 
 .usage-guide-card code:not(pre code){
@@ -605,6 +612,14 @@ html body:has(.omp-page) .omp-page .theme-showcase:hover{
     background:var(--surface) !important;
     filter:none !important;
     transition:none !important;
+}
+
+html body:has(.omp-page) .omp-page .credits-section,
+html body:has(.omp-page) .omp-page .credits-section:hover{
+    background:transparent !important;
+    border:0 !important;
+    box-shadow:none !important;
+    padding:0 !important;
 }
 
 /* ======================================

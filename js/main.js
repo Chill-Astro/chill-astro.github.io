@@ -136,14 +136,18 @@ async function loadRepoData() {
 }
 
 async function ensureDownloadModal() {
-    if (document.getElementById("downloadOverlay")) return;
+    if (document.getElementById("downloadOverlay")) {
+        initCommandCopyButtons(document);
+        return;
+    }
 
     try {
-        const response = await fetch('/components/download.html');
+        const response = await fetch('/components/download.html?copy=1');
         if (!response.ok) throw new Error('Failed to fetch download modal');
         const modalHTML = await response.text();
         document.body.insertAdjacentHTML("beforeend", modalHTML);
         attachDownloadModalEvents();
+        initCommandCopyButtons(document);
     } catch (error) {
         console.error("Failed to load download modal:", error);
     }
@@ -235,16 +239,25 @@ async function openDownload(project) {
 
     const command =
         document.getElementById("downloadCommand");
+    const commandWrapper = command.closest(".command-copy-wrapper");
 
     if (ui.command) {
 
-        command.textContent = ui.command;
+        const commandCode = command.querySelector("code");
+        if (commandCode) {
+            commandCode.textContent = ui.command;
+        } else {
+            command.textContent = ui.command;
+            initCommandCopyButtons(command.parentElement);
+        }
+        commandWrapper.hidden = false;
         command.style.display = "block";
 
     }
 
     else {
 
+        commandWrapper.hidden = true;
         command.style.display = "none";
 
     }
@@ -291,6 +304,75 @@ document.addEventListener("keydown", e => {
         closeDownload();
 
 });
+
+function initCommandCopyButtons(root = document) {
+    const commandBlocks = root.querySelectorAll("pre:not(.lamina-line-numbered), pre.download-command");
+
+    commandBlocks.forEach(pre => {
+        let wrapper = pre.parentElement?.classList.contains("command-copy-wrapper")
+            ? pre.parentElement
+            : null;
+        if (pre.dataset.copyButtonAdded === "true" &&
+            wrapper?.querySelector(":scope > .command-copy-button")) return;
+        pre.dataset.copyButtonAdded = "true";
+        pre.classList.add("copyable-command");
+
+        if (!wrapper) {
+            const margin = getComputedStyle(pre).margin;
+            wrapper = document.createElement("div");
+            wrapper.className = "command-copy-wrapper";
+            if (pre.classList.contains("download-command")) {
+                wrapper.classList.add("command-copy-wrapper--modal");
+            }
+            wrapper.style.margin = margin;
+            pre.parentNode.insertBefore(wrapper, pre);
+            pre.style.margin = "0";
+            wrapper.append(pre);
+        }
+
+        const button = document.createElement("button");
+        button.className = "command-copy-button";
+        button.type = "button";
+        button.setAttribute("aria-label", "Copy command");
+        button.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="8" y="8" width="12" height="13" rx="2"></rect><path d="M16 8V5a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h2"></path></svg>';
+        wrapper.append(button);
+
+        button.addEventListener("click", async () => {
+            const code = pre.querySelector(":scope > code");
+            const content = code ? code.cloneNode(true) : pre.cloneNode(true);
+            content.querySelectorAll(".command-copy-button").forEach(copyButton => copyButton.remove());
+            content.querySelectorAll("br").forEach(lineBreak => lineBreak.replaceWith("\n"));
+            const text = content.textContent.trim();
+
+            try {
+                if (navigator.clipboard?.writeText) {
+                    await navigator.clipboard.writeText(text);
+                } else {
+                    const input = document.createElement("textarea");
+                    input.value = text;
+                    input.style.position = "fixed";
+                    input.style.opacity = "0";
+                    document.body.append(input);
+                    input.select();
+                    const copied = document.execCommand("copy");
+                    input.remove();
+                    if (!copied) throw new Error("Clipboard copy failed");
+                }
+
+                button.setAttribute("aria-label", "Command copied");
+                button.title = "Copied";
+                window.setTimeout(() => {
+                    button.setAttribute("aria-label", "Copy command");
+                    button.title = "";
+                }, 1600);
+            } catch (error) {
+                console.error("Failed to copy command", error);
+                button.setAttribute("aria-label", "Copy command failed");
+                button.title = "Copy failed";
+            }
+        });
+    });
+}
 
 // ======================================
 // Update Project Versions
@@ -478,6 +560,7 @@ function initHeaderMenu() {
 
 document.addEventListener("DOMContentLoaded", () => {
     initUiSounds();
+    initCommandCopyButtons();
 
     if (document.querySelector(".hero, [data-repo-version]")) {
         loadRepoData();

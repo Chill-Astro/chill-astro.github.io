@@ -226,7 +226,7 @@
         overlay.innerHTML = `
             <section class="download-dialog site-settings-dialog" role="dialog" aria-modal="true" aria-labelledby="site-settings-title">
                 <div class="dialog-header">
-                    <h2 id="site-settings-title">Settings <span class="site-settings-build">b238</span></h2>
+                    <h2 id="site-settings-title">Settings <span class="site-settings-build">b239</span></h2>
                     <button class="dialog-close" type="button" aria-label="Close settings">✕</button>
                 </div>
                 <div class="dialog-body site-settings-body">

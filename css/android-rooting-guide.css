@@ -176,10 +176,17 @@
 
 .rooting-content pre {
     margin: 8px 0 16px;
-    padding: 14px 16px;
-    border-radius: 14px;
-    background: var(--rooting-code-bg);
+    padding: 18px 20px;
+    border: 1px solid var(--card-border);
+    border-radius: 18px;
+    background: var(--surface);
     overflow-x: auto;
+}
+
+.rooting-content pre code {
+    padding: 0;
+    border-radius: 0;
+    background: transparent;
 }
 
 .rooting-content code {
@@ -337,8 +344,8 @@
     }
 
     .rooting-content pre {
-        padding: 0.75rem;
-        border-radius: 12px;
+        padding: 14px;
+        border-radius: 14px;
     }
 
     .rooting-content code {
