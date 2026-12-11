@@ -116,6 +116,14 @@
 
 }
 
+.omp-page .theme-showcase:not(.credits-section){
+    padding-bottom:2rem !important;
+}
+
+.omp-page .theme-actions{
+    margin-bottom:0;
+}
+
 .theme-showcase .terminal-preview{
 
     display:block !important;
@@ -225,6 +233,137 @@
 
 }
 
+.theme-dropdown{
+    width:100%;
+    margin:0 0 1rem;
+    border:1px solid var(--line, var(--card-border));
+    border-radius:12px;
+    background:color-mix(in srgb, var(--surface) 92%, var(--bg));
+    overflow:hidden;
+    transition:height 280ms cubic-bezier(.2,.75,.25,1);
+}
+
+.theme-dropdown summary{
+    cursor:pointer;
+    padding:.9rem 1rem;
+    font-weight:700;
+    color:var(--text);
+}
+
+.theme-dropdown summary.button-click-feedback,
+.theme-dropdown summary:active {
+    animation:none !important;
+    transform:none !important;
+}
+
+.theme-dropdown[open] summary{
+    border-bottom:1px solid var(--line, var(--card-border));
+}
+
+.theme-dropdown > :not(summary){
+    margin-left:1rem;
+    margin-right:1rem;
+}
+
+.theme-dropdown > .theme-feature-list{
+    margin-top:1rem;
+    margin-bottom:.75rem;
+}
+
+.theme-key-features{
+    width:100%;
+}
+
+.theme-key-features > .theme-feature-list{
+    padding-right:.75rem;
+}
+
+.usage-guide-card .theme-description{
+    padding:1.5rem;
+    padding-bottom:0;
+}
+
+.usage-guide-card .theme-name{
+    margin-bottom:1.25rem;
+}
+
+.theme-guide-step{
+    width:100%;
+    margin-bottom:1.25rem;
+}
+
+.theme-guide-step:last-of-type{
+    margin-bottom:0;
+}
+
+.theme-guide-step > .theme-platform-guide:last-of-type{
+    margin-bottom:0;
+}
+
+.usage-guide-github-action{
+    margin-top:1.25rem;
+}
+
+.usage-guide-card{
+    margin-top:4.5rem;
+}
+
+.theme-guide-step h3{
+    margin:0 0 .75rem;
+}
+
+.theme-guide-step .theme-feature-list{
+    margin:0;
+    padding-left:1.25rem;
+}
+
+.usage-guide-card > .theme-description > .theme-dropdown:last-child{
+    margin-bottom:0;
+}
+
+.theme-platform-guide{
+    margin:1rem 0;
+    background:var(--bg);
+}
+
+.theme-guide-list{
+    margin:1rem 0 1.25rem;
+    padding-left:1.25rem;
+}
+
+.theme-guide-list li{
+    margin-bottom:1rem;
+    line-height:1.8;
+}
+
+.theme-guide-list pre,
+.usage-guide-card pre{
+    width:100%;
+    margin:.65rem 0;
+    padding:.8rem 1rem;
+    overflow-x:auto;
+    border:1px solid var(--line, var(--card-border));
+    border-radius:8px;
+    background:var(--bg);
+}
+
+.theme-guide-list code,
+.usage-guide-card pre code{
+    font-family:"FiraCodeNerdFont-Regular","Fira Code Nerd Font","Fira Code",Consolas,"Cascadia Code",monospace;
+}
+
+.usage-guide-card code:not(pre code){
+    padding:.12rem .35rem;
+    border-radius:5px;
+    background:var(--bg);
+}
+
+.macos-joke{
+    margin:1.25rem 0 !important;
+    font-size:1.25rem;
+    text-align:center;
+}
+
 .theme-description .primary-btn{
 
     display:inline-flex;
@@ -238,6 +377,25 @@
     margin-top:0;
     font-family:"Tomorrow", sans-serif;
 
+}
+
+html body .omp-page .theme-description .primary-btn.site-button {
+    transform: translateY(0) scale(1);
+    transition: transform 180ms ease, box-shadow 180ms ease, background-color 180ms ease, color 180ms ease;
+}
+
+html body .omp-page .theme-description .primary-btn.site-button:active {
+    transform: translateY(1px) scale(.985) !important;
+    box-shadow: 2px 2px 0 color-mix(in srgb, var(--text) 25%, transparent) !important;
+}
+
+@media (hover:hover) {
+    html body .omp-page .theme-description .primary-btn.site-button:hover {
+        transform: translateY(-1px) scale(1.02) !important;
+        box-shadow:
+            0 0 18px color-mix(in srgb, var(--text) 32%, transparent),
+            0 8px 20px color-mix(in srgb, var(--text) 18%, transparent) !important;
+    }
 }
 
 .theme-actions{
@@ -256,7 +414,8 @@
     margin-top:.75rem;
     margin-left:0;
 }
-.show-code-icon{
+.show-code-icon,
+.guide-link-icon{
     width:1.15em;
     height:1.15em;
     margin-right:.55rem;
@@ -548,6 +707,7 @@ html body:has(.omp-page) .omp-page .theme-showcase:hover{
 
     .theme-actions--left{
         flex-direction:row;
+        flex-wrap:wrap;
         align-items:center;
         justify-content:flex-start;
     }

@@ -340,6 +340,63 @@ function loadTerminalPreviews() {
 
 }
 
+function initThemeDropdownAnimations() {
+
+    const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const dropdowns = document.querySelectorAll(".theme-dropdown");
+
+    dropdowns.forEach(dropdown => {
+        const summary = dropdown.querySelector(":scope > summary");
+        if (!summary) return;
+
+        summary.addEventListener("click", event => {
+            event.preventDefault();
+
+            if (reduceMotion) {
+                dropdown.open = !dropdown.open;
+                dropdown.style.height = "";
+                return;
+            }
+
+            if (dropdown.classList.contains("is-animating")) return;
+            dropdown.classList.add("is-animating");
+
+            if (dropdown.open) {
+                const startHeight = dropdown.scrollHeight;
+                const summaryHeight = summary.offsetHeight;
+                dropdown.style.height = `${startHeight}px`;
+                dropdown.offsetHeight;
+
+                requestAnimationFrame(() => {
+                    dropdown.style.height = `${summaryHeight}px`;
+
+                    window.setTimeout(() => {
+                        dropdown.open = false;
+                        dropdown.style.height = "";
+                        dropdown.classList.remove("is-animating");
+                    }, 280);
+                });
+            } else {
+                dropdown.open = true;
+                dropdown.style.height = `${summary.offsetHeight}px`;
+                dropdown.offsetHeight;
+
+                const endHeight = dropdown.scrollHeight;
+
+                requestAnimationFrame(() => {
+                    dropdown.style.height = `${endHeight}px`;
+
+                    window.setTimeout(() => {
+                        dropdown.style.height = "";
+                        dropdown.classList.remove("is-animating");
+                    }, 280);
+                });
+            }
+        });
+    });
+
+}
+
 // ======================================
 // Page Init
 // ======================================
@@ -350,6 +407,7 @@ function initOhMyPoshPage() {
 
     loadTerminalPreviews();
     initMinimaCodeDialog();
+    initThemeDropdownAnimations();
 
 }
 

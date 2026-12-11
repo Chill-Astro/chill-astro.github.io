@@ -2432,11 +2432,11 @@ html.scroll-animations-enabled .scroll-reveal.is-visible {
 }
 @keyframes button-click-bounce {
     0% { transform: scale(1); }
-    28% { transform: scale(.92); }
-    62% { transform: scale(1.07); }
+    28% { transform: scale(.97); }
+    62% { transform: scale(1.015); }
     100% { transform: scale(1); }
 }
-.button-click-feedback { animation: button-click-bounce 300ms cubic-bezier(.2, .8, .2, 1); }
+.button-click-feedback { animation: button-click-bounce 180ms cubic-bezier(.2, .8, .2, 1); }
 @media (prefers-reduced-motion: reduce) {
     html.scroll-animations-enabled .scroll-reveal {
         opacity: 1 !important;

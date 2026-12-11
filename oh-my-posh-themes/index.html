@@ -142,18 +142,19 @@
                     </div>
                 </template>
 
-                <h3>Key Features</h3>
+                <details class="theme-dropdown theme-key-features">
+                    <summary>Key Features</summary>
+                    <ul class="theme-feature-list">
 
-                <ul class="theme-feature-list">
+                        <li><strong>No need for a Nerd Font!</strong> ✓</li>
+                        <li><strong>Extremely minimal and fast!</strong> ✓</li>
+                        <li><strong>Consistent across all systems and color schemes!</strong> ✓</li>
+                        <li>Handles <strong>root and administrator</strong> sessions using <code>#</code> instead of <code>$</code>. ✓</li>
+                        <li><strong>No feature creep!</strong> Includes Git checks, execution time, and highlights <code>$</code> or <code>#</code> in red when a command fails. ✓</li>
+                        <li><strong>Works perfectly in any terminal</strong>, even GARBAGE terminals like <code>conhost.exe</code>! ✓</li>
 
-                    <li><strong>No need for a Nerd Font!</strong> ✓</li>
-                    <li><strong>Extremely minimal and fast!</strong> ✓</li>
-                    <li><strong>Consistent across all systems and color schemes!</strong> ✓</li>
-                    <li>Handles <strong>root and administrator</strong> sessions using <code>#</code> instead of <code>$</code>. ✓</li>
-                    <li><strong>No feature creep!</strong> Includes Git checks, execution time, and highlights <code>$</code> or <code>#</code> in red when a command fails. ✓</li>
-                    <li><strong>Works perfectly in any terminal</strong>, even GARBAGE terminals like <code>conhost.exe</code>! ✓</li>
-
-                </ul>
+                    </ul>
+                </details>
 
                 <div class="theme-actions theme-actions--left">
                     <button type="button"
@@ -164,6 +165,12 @@
                         </svg>
                         Download
                     </button>
+                    <a class="primary-btn site-button site-button--primary" href="#theme-usage-guide">
+                        <svg class="show-code-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                            <path d="M12 5v14m-7-7 7 7 7-7" />
+                        </svg>
+                        Move to Tutorial
+                    </a>
                 </div>
 
             </div>
@@ -184,12 +191,14 @@
                     built for <code>Nerd Fonts</code>.
                 </p>
 
-                <h3>Key Features</h3>
-                <ul class="theme-feature-list">
-                    <li><strong>Made for color schemes!</strong> ✓</li>
-                    <li>Handles <strong>root and administrator</strong> sessions with a lightning bolt. ✓</li>
-                    <li><strong>No feature creep!</strong> Includes Git checks and error highlighting on the chevron. ✓</li>
-                </ul>
+                <details class="theme-dropdown theme-key-features">
+                    <summary>Key Features</summary>
+                    <ul class="theme-feature-list">
+                        <li><strong>Made for color schemes!</strong> ✓</li>
+                        <li>Handles <strong>root and administrator</strong> sessions with a lightning bolt. ✓</li>
+                        <li><strong>No feature creep!</strong> Includes Git checks and error highlighting on the chevron. ✓</li>
+                    </ul>
+                </details>
 
                 <div class="theme-actions theme-actions--left">
                     <button type="button" class="primary-btn site-button site-button--primary" data-open-bubbly-code>
@@ -198,7 +207,87 @@
                         </svg>
                         Download
                     </button>
+                    <a class="primary-btn site-button site-button--primary" href="#theme-usage-guide">
+                        <svg class="show-code-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                            <path d="M12 5v14m-7-7 7 7 7-7" />
+                        </svg>
+                        Move to Tutorial
+                    </a>
                 </div>
+            </div>
+        </section>
+
+        <!-- ============================
+             Theme Usage Guide
+        ============================= -->
+
+        <section class="theme-showcase usage-guide-card" id="theme-usage-guide">
+            <div class="theme-description">
+                <h2 class="theme-name">Using the Themes</h2>
+
+                <section class="theme-guide-step">
+                    <h3>Step 1: Downloading the Theme</h3>
+                    <ul class="theme-feature-list">
+                        <li>Download the Theme File or Copy the Code.</li>
+                        <li>Paste it anywhere like <code>~/&lt;filepath&gt;/&lt;theme&gt;.omp.json</code> on Windows, Linux or MacOS.</li>
+                    </ul>
+                </section>
+
+                <section class="theme-guide-step">
+                    <h3>Step 2: Using the Theme</h3>
+
+                    <details class="theme-dropdown theme-platform-guide">
+                        <summary>See Windows Guide</summary>
+                        <ol class="theme-guide-list">
+                            <li>
+                                Open Powershell Profile (Replace <code>notepad</code> with <code>code</code>, <code>vim</code> or <code>nvim</code> if Preferred):
+                                <pre><code>notepad $Profile # or $Profile.AllUsersAllHosts</code></pre>
+                            </li>
+                            <li>
+                                Save this Text (Change <code>pwsh</code> to <code>powershell</code> if using <code>Windows Powershell</code>):<br>
+                                Change the Path if Needed!
+                                <pre><code>oh-my-posh --init --shell pwsh --config ~/AppData/Local/Programs/oh-my-posh/themes/&lt;theme&gt;.omp.json | Invoke-Expression</code></pre>
+                            </li>
+                            <li>Save this and Reload <code>Powershell Core</code> or <code>Windows Powershell</code>. Enjoy! :)</li>
+                        </ol>
+                    </details>
+
+                    <details class="theme-dropdown theme-platform-guide">
+                        <summary>See Linux Guide</summary>
+                        <ol class="theme-guide-list">
+                            <li>
+                                Open your <code>.bashrc</code> (Replace <code>nano</code> with <code>code</code>, <code>vim</code> or <code>nvim</code> if Preferred):
+                                <pre><code>nano ~/.bashrc</code></pre>
+                            </li>
+                            <li>
+                                Save this Text at the Bottom of File Contents (Don't Overwrite):<br>
+                                Change the Path if Needed!
+                                <pre><code>eval "$(oh-my-posh init bash --config ~/.local/share/oh-my-posh/themes/&lt;theme&gt;.omp.json)"</code></pre>
+                            </li>
+                            <li>
+                                Save this and Type:
+                                <pre><code>source ~/.bashrc</code></pre>
+                                Enjoy! :)
+                            </li>
+                        </ol>
+                    </details>
+
+                    <details class="theme-dropdown theme-platform-guide">
+                        <summary>View MacOS Guide</summary>
+                        <p class="macos-joke">I don't own a Mac.¯\_(ツ)_/¯</p>
+                    </details>
+
+                    <div class="theme-actions theme-actions--left usage-guide-github-action">
+                        <a class="primary-btn site-button site-button--primary"
+                            href="https://github.com/Chill-Astro/Custom-OMP-Themes"
+                            target="_blank" rel="noopener noreferrer">
+                            <svg class="guide-link-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                                <path d="M14 4h6v6M20 4l-9 9M18 13v6H5V6h6" />
+                            </svg>
+                            View on GitHub
+                        </a>
+                    </div>
+                </section>
             </div>
         </section>
 
