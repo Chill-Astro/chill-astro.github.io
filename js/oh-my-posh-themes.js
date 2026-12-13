@@ -7,6 +7,19 @@
 // Terminal Previews
 // ======================================
 
+function stringifyThemeConfig(config) {
+    return JSON.stringify(config, null, 2).replace(/[^\x00-\x7F]/g, character => {
+        const codePoint = character.codePointAt(0);
+        if (codePoint > 0xFFFF) {
+            const adjusted = codePoint - 0x10000;
+            const high = 0xD800 + (adjusted >> 10);
+            const low = 0xDC00 + (adjusted & 0x3FF);
+            return `\\u${high.toString(16)}\\u${low.toString(16)}`;
+        }
+        return `\\u${codePoint.toString(16).padStart(4, "0")}`;
+    });
+}
+
 const minimaThemeConfig = {
     "$schema": "https://raw.githubusercontent.com/JanDeDobbeleer/oh-my-posh/main/themes/schema.json",
     "blocks": [
@@ -64,7 +77,100 @@ const minimaThemeConfig = {
     "version": 4
 };
 
-const minimaThemeJson = JSON.stringify(minimaThemeConfig, null, 2);
+const minimaThemeJson = stringifyThemeConfig(minimaThemeConfig);
+
+const maximaThemeConfig = {
+    "$schema": "https://raw.githubusercontent.com/JanDeDobbeleer/oh-my-posh/main/themes/schema.json",
+    "blocks": [
+        {
+            "alignment": "left",
+            "segments": [
+                {
+                    "background": "lightWhite",
+                    "foreground": "black",
+                    "leading_powerline_symbol": "\ue0b2",
+                    "powerline_symbol": "\ue0b0",
+                    "style": "powerline",
+                    "template": " {{ .Icon }} ",
+                    "type": "os"
+                },
+                {
+                    "background": "blue",
+                    "foreground": "black",
+                    "powerline_symbol": "\ue0b0",
+                    "style": "powerline",
+                    "template": " {{ .UserName }}@{{ .HostName }} ",
+                    "type": "session"
+                },
+                {
+                    "background": "cyan",
+                    "foreground": "black",
+                    "options": {
+                        "home_icon": "~",
+                        "style": "full"
+                    },
+                    "powerline_symbol": "\ue0b0",
+                    "style": "powerline",
+                    "template": " {{ .Path }} ",
+                    "type": "path"
+                },
+                {
+                    "background": "lightBlue",
+                    "foreground": "black",
+                    "options": {
+                        "style": "round",
+                        "threshold": 500
+                    },
+                    "powerline_symbol": "\ue0b0",
+                    "style": "powerline",
+                    "template": " \uf017 {{ .FormattedMs }} ",
+                    "type": "executiontime"
+                },
+                {
+                    "background": "green",
+                    "foreground": "black",
+                    "options": {
+                        "branch_icon": "\ue725 ",
+                        "cherry_pick_icon": "\ue29b ",
+                        "commit_icon": "\uf417 ",
+                        "merge_icon": "\ue727 ",
+                        "no_commits_icon": "\uf0c3 ",
+                        "rebase_icon": "\ue728 ",
+                        "revert_icon": "\uf0e2 ",
+                        "tag_icon": "\uf412 "
+                    },
+                    "powerline_symbol": "\ue0b0",
+                    "style": "powerline",
+                    "template": " {{ .HEAD }} ",
+                    "type": "git"
+                },
+                {
+                    "background": "lightWhite",
+                    "background_templates": [
+                        "{{ if gt .Code 0 }}red{{ end }}",
+                        "{{ if .Root }}yellow{{ end }}"
+                    ],
+                    "foreground": "black",
+                    "foreground_templates": [
+                        "{{ if gt .Code 0 }}white{{ end }}"
+                    ],
+                    "options": {
+                        "always_enabled": true
+                    },
+                    "powerline_symbol": "\ue0b0",
+                    "style": "powerline",
+                    "template": " {{ if .Root }}#{{ else }}${{ end }} ",
+                    "type": "status"
+                }
+            ],
+            "type": "prompt"
+        }
+    ],
+    "final_space": true,
+    "version": 4
+};
+
+const maximaThemeJson = stringifyThemeConfig(maximaThemeConfig);
 
 const bubblyThemeConfig = {
     "$schema": "https://raw.githubusercontent.com/JanDeDobbeleer/oh-my-posh/main/themes/schema.json",
@@ -92,7 +198,7 @@ const bubblyThemeConfig = {
     "version": 4
 };
 
-const bubblyThemeJson = JSON.stringify(bubblyThemeConfig, null, 2);
+const bubblyThemeJson = stringifyThemeConfig(bubblyThemeConfig);
 
 function highlightJsonLine(line, element) {
     const tokenPattern = /("(?:\\.|[^"\\])*"(?=\s*:)|"(?:\\.|[^"\\])*"|-?\b\d+(?:\.\d+)?\b|\b(?:true|false|null)\b|[{}\[\],:])/g;
@@ -199,6 +305,77 @@ function initMinimaCodeDialog() {
     };
 
     dialog.querySelector("[data-download-minima-code]")?.addEventListener("click", downloadMinimaTheme);
+
+    const maximaDialog = document.getElementById("maxima-code-dialog");
+    const maximaLines = maximaDialog?.querySelector("[data-maxima-code-lines]");
+    const maximaStatus = maximaDialog?.querySelector("[data-maxima-code-status]");
+    if (maximaDialog && maximaLines && maximaStatus) {
+        maximaThemeJson.split("\n").forEach((line, index) => {
+            const row = document.createElement("div");
+            row.className = "minima-code-line";
+            const number = document.createElement("span");
+            number.className = "minima-code-number";
+            number.textContent = String(index + 1);
+            const content = document.createElement("code");
+            content.className = "minima-code-content";
+            highlightJsonLine(line, content);
+            row.append(number, content);
+            maximaLines.append(row);
+        });
+
+        const maximaOpener = document.querySelector("[data-open-maxima-code]");
+        const closeMaxima = () => {
+            maximaDialog.classList.remove("is-open");
+            maximaDialog.hidden = true;
+            maximaOpener?.focus();
+        };
+        maximaOpener?.addEventListener("click", () => {
+            maximaStatus.textContent = "";
+            maximaDialog.hidden = false;
+            requestAnimationFrame(() => {
+                maximaDialog.classList.add("is-open");
+                maximaDialog.querySelector(".minima-code-editor")?.focus();
+            });
+        });
+        maximaDialog.querySelector("[data-close-maxima-code]")?.addEventListener("click", closeMaxima);
+        maximaDialog.addEventListener("click", event => {
+            if (event.target === maximaDialog) closeMaxima();
+        });
+        maximaDialog.addEventListener("keydown", event => {
+            if (event.key === "Escape") {
+                event.preventDefault();
+                closeMaxima();
+            }
+        });
+        maximaDialog.querySelector("[data-copy-maxima-code]")?.addEventListener("click", async () => {
+            try {
+                if (navigator.clipboard?.writeText) {
+                    await navigator.clipboard.writeText(maximaThemeJson);
+                } else {
+                    const temporaryInput = document.createElement("textarea");
+                    temporaryInput.value = maximaThemeJson;
+                    temporaryInput.style.position = "fixed";
+                    temporaryInput.style.opacity = "0";
+                    document.body.append(temporaryInput);
+                    temporaryInput.select();
+                    const copied = document.execCommand("copy");
+                    temporaryInput.remove();
+                    if (!copied) throw new Error("Clipboard copy failed");
+                }
+                maximaStatus.textContent = "Copied to clipboard";
+            } catch {
+                maximaStatus.textContent = "Copy failed. Select the code and copy it manually.";
+            }
+        });
+        maximaDialog.querySelector("[data-download-maxima-code]")?.addEventListener("click", () => {
+            const url = URL.createObjectURL(new Blob([maximaThemeJson], { type: "application/json" }));
+            const link = document.createElement("a");
+            link.href = url;
+            link.download = "Maxima.omp.json";
+            link.click();
+            setTimeout(() => URL.revokeObjectURL(url), 1000);
+        });
+    }
 
     const bubblyDialog = document.getElementById("bubbly-code-dialog");
     if (!bubblyDialog) return;
@@ -309,12 +486,37 @@ function loadTerminalPreviews() {
         ]
     });
 
+    const maximaPromptBlocks = ({ isRoot = false, isError = false, showTime = false } = {}) => [{
+        alignment: "left",
+        segments: [
+            { text: "  ", background: "theme.white", foreground: "theme.black", leading_powerline_symbol: "\uE0B2", powerline_symbol: "\uE0B0", style: "powerline" },
+            { text: " dev@potato-pc ", background: "theme.blue", foreground: "theme.black", powerline_symbol: "\uE0B0", style: "powerline" },
+            { text: " ~/projects/download-more-ram ", background: "theme.cyan", foreground: "theme.black", powerline_symbol: "\uE0B0", style: "powerline" },
+            ...(showTime ? [{ text: " \uF017 1.02s ", background: "theme.lightblue", foreground: "theme.black", powerline_symbol: "\uE0B0", style: "powerline" }] : []),
+            { text: " \uE725 main ", background: "theme.green", foreground: "theme.black", powerline_symbol: "\uE0B0", style: "powerline" },
+            { text: ` ${isRoot ? "#" : "$"} `, background: isRoot ? "theme.yellow" : isError ? "theme.red" : "theme.white", foreground: "theme.black", powerline_symbol: "\uE0B0", style: "powerline" }
+        ]
+    }];
+
+    createTerminalPreview("terminal-maxima", {
+        blocks: maximaPromptBlocks(),
+        hooks: {
+            onComplete: preview => preview.classList.add("maxima-preview")
+        },
+        steps: [
+            { blocks: maximaPromptBlocks(), command: "sleep 1" },
+            { blocks: maximaPromptBlocks({ showTime: true }), command: "touch grass", output: "touch grass : Command not found", outputForeground: "theme.error" },
+            { blocks: maximaPromptBlocks({ isError: true }), command: "su", output: "Password: *****************" },
+            { blocks: maximaPromptBlocks({ isRoot: true }), command: "" }
+        ]
+    });
+
     const bubblyPromptBlocks = ({ isRoot = false, isError = false } = {}) => [{
         alignment: "left",
         segments: [
             ...(isRoot ? [{ text: "\uF0E7", background: "p:yellow", foreground: "p:text", style: "pill" }] : []),
             ...(isRoot ? [{ text: " \u276f ", foreground: "p:white" }] : []),
-            { text: "~\\Chill-Astro\\chill-astro.github.io", background: "p:cyan", foreground: "p:text", style: "pill" },
+            { text: "~/projects/download-more-ram", background: "p:cyan", foreground: "p:text", style: "pill" },
             { text: " \u276f ", foreground: "p:white" },
             { text: "\uE725 main", background: "p:green", foreground: "p:text", style: "pill" },
             { text: " \u276f", foreground: isError ? "p:red" : "p:white" }
@@ -332,8 +534,9 @@ function loadTerminalPreviews() {
         },
         blocks: bubblyPromptBlocks(),
         steps: [
+            { blocks: bubblyPromptBlocks(), command: "sleep 1" },
             { blocks: bubblyPromptBlocks(), command: "touch grass", output: "touch grass : Command not found", outputForeground: "theme.error" },
-            { blocks: bubblyPromptBlocks({ isError: true }), command: "su", output: "Password: ****************" },
+            { blocks: bubblyPromptBlocks({ isError: true }), command: "su", output: "Password: *****************" },
             { blocks: bubblyPromptBlocks({ isRoot: true }), command: "" }
         ]
     });

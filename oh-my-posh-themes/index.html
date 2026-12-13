@@ -9,29 +9,29 @@
     <title>Oh My Posh Themes | Chill-Astro</title>
 
     <meta name="description"
-        content="Explore Minima and Bubbly, free Oh My Posh themes by Chill-Astro. Compare terminal previews and features, then download JSON themes for PowerShell, Linux, and macOS.">
+        content="Explore Minima, Maxima, and Bubbly, free Oh My Posh themes by Chill-Astro. Compare terminal previews and features, then download JSON themes for PowerShell, Linux, and macOS.">
 
     <meta name="keywords"
-        content="Oh My Posh themes, Minima theme, Bubbly theme, PowerShell prompt theme, Nerd Font theme, terminal themes, Git prompt, Windows Terminal, Linux, macOS, Chill-Astro">
+        content="Oh My Posh themes, Minima theme, Maxima theme, Bubbly theme, PowerShell prompt theme, Nerd Font theme, terminal themes, Git prompt, Windows Terminal, Linux, macOS, Chill-Astro">
 
     <meta name="author" content="Chill-Astro Software">
     <link rel="canonical" href="https://chill-astro.github.io/oh-my-posh-themes/">
 
-    <meta property="og:title" content="Oh My Posh Themes: Minima &amp; Bubbly | Chill-Astro">
+    <meta property="og:title" content="Oh My Posh Themes: Minima, Maxima &amp; Bubbly | Chill-Astro">
     <meta property="og:description"
-        content="Explore Minima and Bubbly, free Oh My Posh themes. Preview their prompts, compare features, and download the JSON configurations.">
+        content="Explore Minima, Maxima, and Bubbly, free Oh My Posh themes. Preview their prompts, compare features, and download the JSON configurations.">
     <meta property="og:image" content="https://chill-astro.github.io/assets/images/omp-hero.png">
     <meta property="og:type" content="website">
     <meta property="og:url" content="https://chill-astro.github.io/oh-my-posh-themes/">
     <meta property="og:site_name" content="Chill-Astro Software">
     <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:title" content="Oh My Posh Themes: Minima &amp; Bubbly | Chill-Astro">
-    <meta name="twitter:description" content="Preview and download Minima and Bubbly Oh My Posh themes from Chill-Astro.">
+    <meta name="twitter:title" content="Oh My Posh Themes: Minima, Maxima &amp; Bubbly | Chill-Astro">
+    <meta name="twitter:description" content="Preview and download Minima, Maxima, and Bubbly Oh My Posh themes from Chill-Astro.">
     <meta name="twitter:image" content="https://chill-astro.github.io/assets/images/omp-hero.png">
 
     <link rel="icon" type="image/webp" href="../assets/images/tabicon.webp">
-    <link rel="stylesheet" href="../css/terminal-preview.css?v=28">
-    <link rel="stylesheet" href="../css/oh-my-posh-themes.css?v=23">
+    <link rel="stylesheet" href="../css/terminal-preview.css?v=35">
+    <link rel="stylesheet" href="../css/oh-my-posh-themes.css?v=26">
     <link rel="stylesheet" href="../css/style.css?interface=140">
 </head>
 
@@ -54,14 +54,15 @@
 {
   "@context": "https://schema.org",
   "@type": "WebPage",
-  "name": "Oh My Posh Themes: Minima and Bubbly",
+  "name": "Oh My Posh Themes: Minima, Maxima and Bubbly",
   "url": "https://chill-astro.github.io/oh-my-posh-themes/",
-  "description": "Explore and download Minima and Bubbly Oh My Posh themes from Chill-Astro Software.",
+  "description": "Explore and download Minima, Maxima, and Bubbly Oh My Posh themes from Chill-Astro Software.",
   "mainEntity": {
     "@type": "ItemList",
     "itemListElement": [
       { "@type": "ListItem", "position": 1, "item": { "@type": "CreativeWork", "name": "Minima Oh My Posh Theme", "url": "https://chill-astro.github.io/oh-my-posh-themes/#minima" } },
-      { "@type": "ListItem", "position": 2, "item": { "@type": "CreativeWork", "name": "Bubbly Oh My Posh Theme", "url": "https://chill-astro.github.io/oh-my-posh-themes/#bubbly" } }
+      { "@type": "ListItem", "position": 2, "item": { "@type": "CreativeWork", "name": "Maxima Oh My Posh Theme", "url": "https://chill-astro.github.io/oh-my-posh-themes/#maxima" } },
+      { "@type": "ListItem", "position": 3, "item": { "@type": "CreativeWork", "name": "Bubbly Oh My Posh Theme", "url": "https://chill-astro.github.io/oh-my-posh-themes/#bubbly" } }
     ]
   }
 }
@@ -86,10 +87,8 @@
                 <h2 class="theme-name">Minima</h2>
                 <div id="terminal-minima" data-terminal-preview></div>
                 <p class="minima-description">
-                    A <em>simple but universal theme</em> for
-                    <a href="https://github.com/jandedobbeleer/oh-my-posh" target="_blank" rel="noopener noreferrer">Oh My Posh!</a>,
-                    built for <code>Speed</code>, <code>Adaptability</code>, <code>Features</code> and
-                    <code>Maximum Portability</code>. Made for ALL <strong>Terminal Color Schemes</strong>!
+                    A <em>Simple but Universal Theme</em>, Built for <code>Speed</code>, <code>Adaptability</code>,
+                    <code>Features</code> and <code>Maximum Portability</code>.
                 </p>
 
                 <template id="terminal-preview-template">
@@ -143,15 +142,15 @@
                 </template>
 
                 <details class="theme-dropdown theme-key-features">
-                    <summary>Key Features</summary>
+                    <summary>Key Features :</summary>
                     <ul class="theme-feature-list">
 
-                        <li><strong>No need for a Nerd Font!</strong> ✓</li>
-                        <li><strong>Extremely minimal and fast!</strong> ✓</li>
-                        <li><strong>Consistent across all systems and color schemes!</strong> ✓</li>
-                        <li>Handles <strong>root and administrator</strong> sessions using <code>#</code> instead of <code>$</code>. ✓</li>
-                        <li><strong>No feature creep!</strong> Includes Git checks, execution time, and highlights <code>$</code> or <code>#</code> in red when a command fails. ✓</li>
-                        <li><strong>Works perfectly in any terminal</strong>, even GARBAGE terminals like <code>conhost.exe</code>! ✓</li>
+                        <li><strong>NO NEED for Nerd Font</strong>! ✅</li>
+                        <li><strong>Extremely Minimal and Fast!</strong> ✅</li>
+                        <li><strong>Consistent on ALL SYSTEMS &amp; Color Schemes!</strong> ✅</li>
+                        <li>Handles <strong>Root / Administrator</strong> using <code>#</code> instead of <code>$</code>! ✅</li>
+                        <li><strong>NO FEATURE CREEP!</strong> Includes <code>Git Checks</code>, <code>Execution Time</code>, and <code>Highlighting $ / # to Red for Errors</code>. ✅</li>
+                        <li><strong>WORKS PERFECTLY</strong> on ANY Garbage Terminal! (Like <code>conhost.exe</code>)! ✅</li>
 
                     </ul>
                 </details>
@@ -178,6 +177,44 @@
         </section>
 
         <!-- ============================
+             Maxima
+        ============================= -->
+
+        <section class="theme-showcase" id="maxima">
+            <div class="theme-description">
+                <h2 class="theme-name">Maxima</h2>
+                <div id="terminal-maxima" data-terminal-preview></div>
+                <p class="minima-description">
+                    A <em>Modern, Angular &amp; Universal Theme</em>, Based on <code>Powerlines</code>.
+                </p>
+
+                <details class="theme-dropdown theme-key-features">
+                    <summary>Key Features :</summary>
+                    <ul class="theme-feature-list">
+                        <li><strong>Made for Color Schemes!</strong> ✅</li>
+                        <li>Handles <strong>Root / Administrator</strong> using <code>Yellow Powerline + #</code>! ✅</li>
+                        <li><strong>NO FEATURE CREEP!</strong> Includes <code>Git Checks</code>, <code>Execution Time</code>, <code>OS</code> and <code>Highlighting Powerline for Errors</code>. ✅</li>
+                    </ul>
+                </details>
+
+                <div class="theme-actions theme-actions--left">
+                    <button type="button" class="primary-btn site-button site-button--primary" data-open-maxima-code>
+                        <svg class="show-code-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                            <path d="m8 6-6 6 6 6M16 6l6 6-6 6m-3-15-2 18" />
+                        </svg>
+                        Download
+                    </button>
+                    <a class="primary-btn site-button site-button--primary" href="#theme-usage-guide">
+                        <svg class="show-code-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                            <path d="M12 5v14m-7-7 7 7 7-7" />
+                        </svg>
+                        Move to Tutorial
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <!-- ============================
              Bubbly
         ============================= -->
 
@@ -186,17 +223,15 @@
                 <h2 class="theme-name">Bubbly</h2>
                 <div id="terminal-bubbly" data-terminal-preview></div>
                 <p class="minima-description">
-                    A <em>modern, minimal, and universal theme</em> for
-                    <a href="https://github.com/jandedobbeleer/oh-my-posh" target="_blank" rel="noopener noreferrer">Oh My Posh!</a>,
-                    built for <code>Nerd Fonts</code>.
+                    A <em>Modern, Minimal &amp; Universal Theme</em>, Built for <code>Nerd Fonts</code>.
                 </p>
 
                 <details class="theme-dropdown theme-key-features">
-                    <summary>Key Features</summary>
+                    <summary>Key Features :</summary>
                     <ul class="theme-feature-list">
-                        <li><strong>Made for color schemes!</strong> ✓</li>
-                        <li>Handles <strong>root and administrator</strong> sessions with a lightning bolt. ✓</li>
-                        <li><strong>No feature creep!</strong> Includes Git checks and error highlighting on the chevron. ✓</li>
+                        <li><strong>Made for Color Schemes!</strong> ✅</li>
+                        <li>Handles <strong>Root / Administrator</strong> using <code>Lightning Bolt</code>! ✅</li>
+                        <li><strong>NO FEATURE CREEP!</strong> Includes <code>Git Checks</code>, and <code>Highlighting Chevron for Errors</code>. ✅</li>
                     </ul>
                 </details>
 
@@ -234,7 +269,21 @@
                 </section>
 
                 <section class="theme-guide-step">
-                    <h3>Step 2: Using the Theme</h3>
+                    <h3>Step 2: Getting Oh My Posh!</h3>
+                    <ul class="theme-feature-list">
+                        <li>Download <a href="https://ohmyposh.dev" target="_blank" rel="noopener noreferrer">Oh My Posh</a> from <a href="https://github.com/jandedobbeleer" target="_blank" rel="noopener noreferrer">@jandedobbeleer</a>'s official site.</li>
+                    </ul>
+                </section>
+
+                <section class="theme-guide-step">
+                    <h3>Step 3: Downloading a Nerd Font</h3>
+                    <ul class="theme-feature-list">
+                        <li>Download a Patched Version of your Preferred Font <a href="https://www.nerdfonts.com/font-downloads" target="_blank" rel="noopener noreferrer">here</a>.</li>
+                    </ul>
+                </section>
+
+                <section class="theme-guide-step">
+                    <h3>Step 4: Actually Using the Theme</h3>
 
                     <details class="theme-dropdown theme-platform-guide">
                         <summary>View Windows Guide</summary>
@@ -245,8 +294,8 @@
                             </li>
                             <li>
                                 Save this Text (Change <code>pwsh</code> to <code>powershell</code> if using <code>Windows Powershell</code>):<br>
-                                Change the Path if Needed!
-                                <pre><code>oh-my-posh --init --shell pwsh --config ~/AppData/Local/Programs/oh-my-posh/themes/&lt;theme&gt;.omp.json | Invoke-Expression</code></pre>
+                                Change the Path as Needed!
+                                <pre><code>oh-my-posh --init --shell pwsh --config &lt;path&gt;/&lt;theme&gt;.omp.json | Invoke-Expression</code></pre>
                             </li>
                             <li>Save this and Reload <code>Powershell Core</code> or <code>Windows Powershell</code>.</li>
                         </ol>
@@ -261,8 +310,8 @@
                             </li>
                             <li>
                                 Save this Text at the Bottom of File Contents (Don't Overwrite):<br>
-                                Change the Path if Needed!
-                                <pre><code>eval "$(oh-my-posh init bash --config ~/.local/share/oh-my-posh/themes/&lt;theme&gt;.omp.json)"</code></pre>
+                                Change the Path as Needed!
+                                <pre><code>eval "$(oh-my-posh init bash --config &lt;path&gt;/&lt;theme&gt;.omp.json)"</code></pre>
                             </li>
                             <li>
                                 Save this and Type:
@@ -276,30 +325,19 @@
                         <p class="macos-joke">I don't own a Mac.¯\_(ツ)_/¯</p>
                     </details>
 
-                    <div class="theme-actions theme-actions--left usage-guide-github-action">
-                        <a class="primary-btn site-button site-button--primary"
-                            href="https://github.com/Chill-Astro/Custom-OMP-Themes"
-                            target="_blank" rel="noopener noreferrer">
-                            <svg class="guide-link-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
-                                <path d="M14 4h6v6M20 4l-9 9M18 13v6H5V6h6" />
-                            </svg>
-                            View on GitHub
-                        </a>
-                    </div>
                 </section>
+
+                <div class="theme-actions theme-actions--left usage-guide-github-action">
+                    <a class="primary-btn site-button site-button--primary"
+                        href="https://github.com/Chill-Astro/Custom-OMP-Themes"
+                        target="_blank" rel="noopener noreferrer">
+                        <svg class="guide-link-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                            <path d="M14 4h6v6M20 4l-9 9M18 13v6H5V6h6" />
+                        </svg>
+                        View on GitHub
+                    </a>
+                </div>
             </div>
-        </section>
-
-        <section class="theme-showcase credits-section">
-
-            <div class="theme-description">
-
-                <p class="credits-text">
-                    Made for <a href="https://ohmyposh.dev" target="_blank" rel="noopener noreferrer">Oh My Posh!</a> by <a href="https://github.com/jandedobbeleer" target="_blank" rel="noopener noreferrer">@jandedobbeleer</a>.
-                </p>
-
-            </div>
-
         </section>
 
     </main>
@@ -332,6 +370,28 @@
         </div>
     </div>
 
+    <div class="minima-code-layer" id="maxima-code-dialog" hidden>
+        <div class="minima-code-dialog minima-code-modal" role="dialog" aria-modal="true" aria-labelledby="maxima-code-title" tabindex="-1">
+            <header class="minima-code-header">
+                <div>
+                    <h2 id="maxima-code-title">Maxima configuration</h2>
+                    <p>Oh My Posh theme JSON</p>
+                </div>
+                <button class="dialog-close minima-code-close" type="button" aria-label="Close code dialog" data-close-maxima-code>&#x2715;</button>
+            </header>
+            <div class="minima-code-editor" tabindex="0" role="region" aria-label="Maxima theme code">
+                <div class="minima-code-lines" data-maxima-code-lines></div>
+            </div>
+            <footer class="minima-code-footer">
+                <span class="minima-code-status" aria-live="polite" data-maxima-code-status></span>
+                <div class="minima-code-footer-actions">
+                    <button class="github-btn" type="button" data-copy-maxima-code>Copy</button>
+                    <button class="github-btn" type="button" data-download-maxima-code>Download</button>
+                </div>
+            </footer>
+        </div>
+    </div>
+
     <div class="minima-code-layer" id="bubbly-code-dialog" hidden>
         <div class="minima-code-dialog minima-code-modal" role="dialog" aria-modal="true" aria-labelledby="bubbly-code-title" tabindex="-1">
             <header class="minima-code-header">
@@ -358,8 +418,8 @@
 
     <script src="../js/main.js?effects=21"></script>
     <script src="../js/site-settings.js?settings=20"></script>
-    <script src="../js/terminal-preview.js?v=20"></script>
-    <script src="../js/oh-my-posh-themes.js?v=12"></script>
+    <script src="../js/terminal-preview.js?v=22"></script>
+    <script src="../js/oh-my-posh-themes.js?v=22"></script>
 
 </body>
 

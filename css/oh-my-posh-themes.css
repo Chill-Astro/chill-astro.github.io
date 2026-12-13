@@ -300,7 +300,7 @@
     margin-bottom:0;
 }
 
-.theme-guide-step .usage-guide-github-action{
+.usage-guide-card .usage-guide-github-action{
     margin-top:1.75rem;
 }
 
@@ -315,6 +315,11 @@
 .theme-guide-step .theme-feature-list{
     margin:0;
     padding-left:1.25rem;
+}
+
+.theme-guide-step .theme-feature-list a{
+    text-decoration:underline;
+    text-underline-offset:3px;
 }
 
 .usage-guide-card > .theme-description > .theme-dropdown:last-child{
@@ -363,6 +368,13 @@
     padding:.12rem .35rem;
     border-radius:5px;
     background:var(--bg);
+}
+
+.theme-description code:not(pre code){
+    padding:.2rem .45rem;
+    border-radius:8px;
+    background:color-mix(in srgb, var(--text) 4%, transparent);
+    color:var(--text);
 }
 
 .macos-joke{

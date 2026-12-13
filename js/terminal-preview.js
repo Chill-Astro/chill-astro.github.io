@@ -29,6 +29,8 @@ const terminalThemeColors = {
     magenta: "var(--preview-magenta)",
     white: "var(--preview-white)",
     black: "var(--preview-black)",
+    lightblue: "color-mix(in srgb, var(--preview-blue) 65%, var(--preview-white))",
+    lightwhite: "var(--preview-white)",
     gray: "var(--preview-text)",
     grey: "var(--preview-text)",
     border: "var(--preview-border)",
@@ -122,10 +124,11 @@ function createTerminalPreview(containerId, config = {}) {
                 const background = resolveTerminalColor(segment.background ?? segment.bg, colorPalette);
                 const foreground = resolveTerminalColor(segment.foreground ?? segment.fg, colorPalette);
                 const style = segment.style || "";
-                if (segment.leading_diamond) {
+                const leadingSymbol = segment.leading_powerline_symbol || segment.leading_diamond;
+                if (leadingSymbol) {
                     const edge = document.createElement("span");
-                    edge.className = "terminal-separator terminal-separator--leading";
-                    edge.textContent = segment.leading_diamond;
+                    edge.className = `terminal-separator ${segment.leading_powerline_symbol ? "terminal-separator--leading-powerline" : "terminal-separator--leading"}`;
+                    edge.textContent = leadingSymbol;
                     if (background) edge.style.setProperty("--separator-foreground", background);
                     group.append(edge);
                 }
