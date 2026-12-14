@@ -10,15 +10,6 @@
     font-display:swap;
 }
 
-.minima-logo{
-
-    display:block;
-    width:min(100%, 380px);
-    height:auto;
-    margin:0 auto 1rem;
-
-}
-
 .minima-description{
 
     text-align:center;
@@ -149,13 +140,6 @@
 
 }
 
-.minima-preview .terminal-window-title{
-
-    color:#C0CAF5;
-    font:500 12px/1 "Segoe UI",sans-serif;
-
-}
-
 .minima-preview .terminal-tab{
     display:flex;
     align-items:center;
@@ -240,6 +224,7 @@
     background:transparent;
     color:#f4f4f5;
     cursor:pointer;
+    transition:background-color var(--control-motion-duration, 180ms) var(--control-motion-ease, ease);
 }
 .minima-preview .terminal-palette-chevron{
     width:6px;
@@ -254,8 +239,8 @@
 }
 .minima-preview .terminal-palette-trigger:focus-visible,
 .minima-preview .terminal-palette-option:focus-visible{
-    outline:2px solid var(--text);
-    outline-offset:2px;
+    outline:var(--control-focus-width, 2px) solid var(--text);
+    outline-offset:var(--control-compact-focus-offset, 2px);
 }
 .minima-preview .terminal-palette-menu{
     position:absolute;
@@ -296,6 +281,7 @@
     text-align:left;
     font:inherit;
     cursor:pointer;
+    transition:background-color var(--control-motion-duration, 180ms) var(--control-motion-ease, ease), color var(--control-motion-duration, 180ms) var(--control-motion-ease, ease);
 }
 .minima-preview .terminal-palette-option:hover,
 .minima-preview .terminal-palette-option[aria-checked="true"]{
@@ -566,21 +552,9 @@
 
 }
 
-.minima-preview .arrow1{
-
-    color:var(--preview-accent);
-
-}
-
 .minima-preview .time{
 
     color:var(--preview-accent);
-
-}
-
-.minima-preview .arrow2{
-
-    color:var(--preview-accent-two);
 
 }
 

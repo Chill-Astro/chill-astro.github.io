@@ -90,27 +90,6 @@
     margin-bottom: 8px;
 }
 
-.tmm-command-section {
-    display: flex;
-    flex-direction: column;
-    gap: 32px;
-}
-
-.tmm-command {
-    width: 100%;
-}
-
-.tmm-command-title {
-    margin: 0 0 14px;
-    font-size: 1.05rem;
-    font-weight: 400;
-    line-height: 1.4;
-}
-
-.tmm-command pre {
-    margin: 0 0 24px;
-}
-
 
 /* =========================================================
    FEATURES

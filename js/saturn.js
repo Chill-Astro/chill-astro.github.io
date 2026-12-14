@@ -19,18 +19,24 @@
     const reducedMotionQuery = window.matchMedia("(prefers-reduced-motion: reduce)");
     const j2000Start = Date.UTC(2000, 0, 1, 12);
     const millisecondsPerDay = 86400000;
+    const twoPi = Math.PI * 2;
+    const radiansPerDegree = Math.PI / 180;
     const viewInclination = Math.acos(0.36);
+    const viewInclinationCos = Math.cos(viewInclination);
+    const viewInclinationSin = Math.sin(viewInclination);
+    const rotationCos = Math.cos(-0.22);
+    const rotationSin = Math.sin(-0.22);
     const fastestDisplayOrbitSeconds = 6;
     const slowestDisplayOrbitSeconds = 60;
     const minimumFrameInterval = 1000 / 30;
     let width = 0;
     let height = 0;
     let profileRadius = 0;
+    let logarithmicMoonDistanceRange = 0;
     let animationFrame = 0;
     let lastDrawTimestamp = 0;
     let frameInView = true;
     let moons = [];
-    let saturnGm = 0;
     let minimumMoonDistance = 0;
     let maximumMoonDistance = 0;
     let minimumOrbitalPeriod = 0;
@@ -93,60 +99,42 @@
         context.restore();
     }
 
-    function drawMoon(context, x, y, moon) {
-        const titan = moon.name === "Titan";
-        const radius = titan ? 4.8 : 0.9 + Math.min(moon.e, 0.5) * 0.7;
-
-        context.beginPath();
-        context.arc(x, y, radius, 0, Math.PI * 2);
-        context.fillStyle = titan ? "#d88b43" : "#bfc3ca";
-        context.fill();
-    }
-
     function getOrbitRadius(distanceKm) {
-        const logRange = Math.log(maximumMoonDistance / minimumMoonDistance);
-        const fraction = Math.log(Math.max(distanceKm, minimumMoonDistance) / minimumMoonDistance) / logRange;
+        const fraction = Math.log(Math.max(distanceKm, minimumMoonDistance) / minimumMoonDistance) /
+            logarithmicMoonDistanceRange;
         return profileRadius * (1.12 + fraction * 0.66);
     }
 
-    function getMoonPosition(moon, simulationDay, animationSeconds = 0) {
-        const periodDays = 2 * Math.PI * Math.sqrt(moon.aKm ** 3 / saturnGm) / 86400;
-        const periodProgress = Math.log(periodDays / minimumOrbitalPeriod) /
-            Math.log(maximumOrbitalPeriod / minimumOrbitalPeriod);
-        const visualPeriodSeconds = fastestDisplayOrbitSeconds +
-            periodProgress * (slowestDisplayOrbitSeconds - fastestDisplayOrbitSeconds);
-        const meanAnomaly = ((moon.meanDeg * Math.PI / 180 +
-            2 * Math.PI * (simulationDay - moon.epochDays) / periodDays +
-            2 * Math.PI * animationSeconds / visualPeriodSeconds + Math.PI) %
-            (2 * Math.PI) + 2 * Math.PI) % (2 * Math.PI) - Math.PI;
+    function getMoonPosition(moon, simulationDay, animationSeconds, position) {
+        let meanAnomaly = moon.meanAnomalyAtEpoch +
+            twoPi * simulationDay / moon.periodDays +
+            twoPi * animationSeconds / moon.visualPeriodSeconds;
+        meanAnomaly = ((meanAnomaly + Math.PI) % twoPi + twoPi) % twoPi - Math.PI;
         let eccentricAnomaly = moon.e < 0.8 ? meanAnomaly : Math.PI;
         for (let iteration = 0; iteration < 8; iteration++) {
-            eccentricAnomaly -= (eccentricAnomaly - moon.e * Math.sin(eccentricAnomaly) - meanAnomaly) /
+            const correction = (eccentricAnomaly - moon.e * Math.sin(eccentricAnomaly) - meanAnomaly) /
                 (1 - moon.e * Math.cos(eccentricAnomaly));
+            eccentricAnomaly -= correction;
+            if (Math.abs(correction) < 1e-8) break;
         }
 
         const orbitalX = moon.aKm * (Math.cos(eccentricAnomaly) - moon.e);
-        const orbitalY = moon.aKm * Math.sqrt(1 - moon.e ** 2) * Math.sin(eccentricAnomaly);
-        const argument = moon.argDeg * Math.PI / 180;
-        const inclination = moon.iDeg * Math.PI / 180;
-        const node = moon.nodeDeg * Math.PI / 180;
-        const xPerifocal = orbitalX * Math.cos(argument) - orbitalY * Math.sin(argument);
-        const yPerifocal = orbitalX * Math.sin(argument) + orbitalY * Math.cos(argument);
-        const x = xPerifocal * Math.cos(node) - yPerifocal * Math.cos(inclination) * Math.sin(node);
-        const y = xPerifocal * Math.sin(node) + yPerifocal * Math.cos(inclination) * Math.cos(node);
-        const z = yPerifocal * Math.sin(inclination);
+        const orbitalY = moon.aKm * moon.eccentricityFactor * Math.sin(eccentricAnomaly);
+        const xPerifocal = orbitalX * moon.cosArgument - orbitalY * moon.sinArgument;
+        const yPerifocal = orbitalX * moon.sinArgument + orbitalY * moon.cosArgument;
+        const x = xPerifocal * moon.cosNode - yPerifocal * moon.cosInclination * moon.sinNode;
+        const y = xPerifocal * moon.sinNode + yPerifocal * moon.cosInclination * moon.cosNode;
+        const z = yPerifocal * moon.sinInclination;
         const distance = Math.hypot(x, y, z);
         const scale = getOrbitRadius(distance) / distance;
         const scaledX = x * scale;
         const scaledY = y * scale;
         const scaledZ = z * scale;
-        const rotatedY = scaledX * Math.sin(-0.22) + scaledY * Math.cos(-0.22);
+        const rotatedY = scaledX * rotationSin + scaledY * rotationCos;
 
-        return {
-            x: scaledX * Math.cos(-0.22) - scaledY * Math.sin(-0.22),
-            y: rotatedY * Math.cos(viewInclination) - scaledZ * Math.sin(viewInclination),
-            depth: rotatedY * Math.sin(viewInclination) + scaledZ * Math.cos(viewInclination)
-        };
+        position.x = scaledX * rotationCos - scaledY * rotationSin;
+        position.y = rotatedY * viewInclinationCos - scaledZ * viewInclinationSin;
+        position.depth = rotatedY * viewInclinationSin + scaledZ * viewInclinationCos;
     }
 
     function drawStaticLayer(context, front) {
@@ -165,32 +153,47 @@
         drawRings(context, centerX, centerY, profileRadius, front);
     }
 
-    function drawLayer(context, staticCanvas, moonPositions, front) {
+    function drawLayer(context, staticCanvas, front) {
         context.clearRect(0, 0, width, height);
         context.drawImage(staticCanvas, 0, 0, width, height);
         const centerX = width / 2;
         const centerY = height / 2;
+        let titanX = 0;
+        let titanY = 0;
+        let hasTitan = false;
 
-        for (const { moon, position } of moonPositions) {
+        context.beginPath();
+        for (const moon of moons) {
+            const { position } = moon;
             if ((position.depth >= 0) !== front) continue;
-
-            drawMoon(
-                context,
-                centerX + position.x,
-                centerY + position.y,
-                moon
-            );
+            const x = centerX + position.x;
+            const y = centerY + position.y;
+            if (moon.name === "Titan") {
+                titanX = x;
+                titanY = y;
+                hasTitan = true;
+                continue;
+            }
+            const radius = 0.9 + Math.min(moon.e, 0.5) * 0.7;
+            context.moveTo(x + radius, y);
+            context.arc(x, y, radius, 0, twoPi);
         }
-
+        context.fillStyle = "#bfc3ca";
+        context.fill();
+        if (hasTitan) {
+            context.beginPath();
+            context.arc(titanX, titanY, 4.8, 0, twoPi);
+            context.fillStyle = "#d88b43";
+            context.fill();
+        }
     }
 
     function drawFrame(simulationDay, animationSeconds = 0) {
-        const moonPositions = moons.map((moon) => ({
-            moon,
-            position: getMoonPosition(moon, simulationDay, animationSeconds)
-        }));
-        drawLayer(backContext, backStaticCanvas, moonPositions, false);
-        drawLayer(frontContext, frontStaticCanvas, moonPositions, true);
+        for (const moon of moons) {
+            getMoonPosition(moon, simulationDay, animationSeconds, moon.position);
+        }
+        drawLayer(backContext, backStaticCanvas, false);
+        drawLayer(frontContext, frontStaticCanvas, true);
     }
 
     function resizeCanvas() {
@@ -284,16 +287,39 @@
             !data.moons.some((moon) => moon.name === "Titan")) {
             throw new Error("The local JPL moon data must contain all 292 records including Titan.");
         }
-        saturnGm = data.saturnGmKm3S2;
-        moons = data.moons;
-        minimumMoonDistance = Math.min(...moons.map((moon) => moon.aKm * (1 - moon.e)));
-        maximumMoonDistance = Math.max(...moons.map((moon) => moon.aKm * (1 + moon.e)));
-        minimumOrbitalPeriod = Math.min(...moons.map(
+        const saturnGm = data.saturnGmKm3S2;
+        const sourceMoons = data.moons;
+        minimumMoonDistance = Math.min(...sourceMoons.map((moon) => moon.aKm * (1 - moon.e)));
+        maximumMoonDistance = Math.max(...sourceMoons.map((moon) => moon.aKm * (1 + moon.e)));
+        const orbitalPeriods = sourceMoons.map(
             (moon) => 2 * Math.PI * Math.sqrt(moon.aKm ** 3 / saturnGm) / 86400
-        ));
-        maximumOrbitalPeriod = Math.max(...moons.map(
-            (moon) => 2 * Math.PI * Math.sqrt(moon.aKm ** 3 / saturnGm) / 86400
-        ));
+        );
+        minimumOrbitalPeriod = Math.min(...orbitalPeriods);
+        maximumOrbitalPeriod = Math.max(...orbitalPeriods);
+        logarithmicMoonDistanceRange = Math.log(maximumMoonDistance / minimumMoonDistance);
+        const logarithmicOrbitalPeriodRange = Math.log(maximumOrbitalPeriod / minimumOrbitalPeriod);
+        moons = sourceMoons.map((moon, index) => {
+            const periodDays = orbitalPeriods[index];
+            const periodProgress = Math.log(periodDays / minimumOrbitalPeriod) / logarithmicOrbitalPeriodRange;
+            const argument = moon.argDeg * radiansPerDegree;
+            const inclination = moon.iDeg * radiansPerDegree;
+            const node = moon.nodeDeg * radiansPerDegree;
+            return {
+                ...moon,
+                periodDays,
+                visualPeriodSeconds: fastestDisplayOrbitSeconds +
+                    periodProgress * (slowestDisplayOrbitSeconds - fastestDisplayOrbitSeconds),
+                meanAnomalyAtEpoch: moon.meanDeg * radiansPerDegree - twoPi * moon.epochDays / periodDays,
+                eccentricityFactor: Math.sqrt(1 - moon.e ** 2),
+                cosArgument: Math.cos(argument),
+                sinArgument: Math.sin(argument),
+                cosInclination: Math.cos(inclination),
+                sinInclination: Math.sin(inclination),
+                cosNode: Math.cos(node),
+                sinNode: Math.sin(node),
+                position: { x: 0, y: 0, depth: 0 }
+            };
+        });
 
         window.addEventListener("resize", resizeCanvas);
         document.addEventListener("visibilitychange", updateMotion);

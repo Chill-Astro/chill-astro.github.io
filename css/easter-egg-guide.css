@@ -37,12 +37,13 @@
 ====================================== */
 
 .eeg-app {
-    margin-bottom: 6rem;
+    width: min(100%, 920px);
+    margin: 2rem auto 4rem;
 }
 
 .eeg-app > h2 {
     text-align: center;
-    margin-bottom: 3rem;
+    margin-bottom: 2rem;
 }
 
 /* ======================================
@@ -89,17 +90,13 @@
 .eeg-star {
     display: inline-block;
 
-    /* Silver Gradient */
-    background: linear-gradient(135deg, #e8e8e8 0%, #c0c0c0 50%, #a0a0a0 100%);
-    background-clip: text;
-    -webkit-text-fill-color: transparent;
-
-    /* Cool ambient glow */
-    filter: drop-shadow(0 2px 6px rgba(192, 192, 192, 0.45));
+    color: var(--text);
+    background: none;
+    -webkit-text-fill-color: currentColor;
+    filter: none;
 
     opacity: 0;
     transform: scale(0);
-    will-change: transform, opacity, filter;
 }
 
 /* Active class triggered by JavaScript JS timer stagger */
@@ -112,13 +109,11 @@
     0% {
         opacity: 0;
         transform: scale(0) rotate(-45deg);
-        filter: drop-shadow(0 0 0px rgba(192, 192, 192, 0));
     }
     60% {
         opacity: 1;
         /* Overshoot beyond 100% size for the classic pop */
         transform: scale(1.35) rotate(10deg);
-        filter: drop-shadow(0 0 12px rgba(192, 192, 192, 0.8));
     }
     80% {
         /* Slight recoil contraction */
@@ -128,7 +123,6 @@
         opacity: 1;
         /* Settle perfectly at normal size */
         transform: scale(1) rotate(0deg);
-        filter: drop-shadow(0 2px 6px rgba(192, 192, 192, 0.45));
     }
 }
 
@@ -184,18 +178,6 @@
 .eeg-steps h4,
 .eeg-caution h4 {
     margin-bottom: 1rem;
-}
-
-.eeg-steps a {
-    color: var(--text);
-    font-weight: 600;
-    text-decoration: none;
-    text-underline-offset: 4px;
-    transition: text-decoration-color .2s ease;
-}
-
-.eeg-steps a:hover {
-    text-decoration: underline;
 }
 
 .eeg-steps ol,

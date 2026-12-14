@@ -207,8 +207,6 @@ a.primary-btn:hover{transform:translateY(-2px) scale(1.02);box-shadow:var(--shad
 }
 .project-card h3{margin-top:20px;font-weight:600;text-align: center;}
 .project-card p{margin-top:10px;text-align:center;max-height:60px;font-size:0.9rem}
-.cta{padding:40px 0;text-align:center}
-.cta h2{font-size:2rem;margin-bottom:30px;}
 .site-header, .site-footer{background:var(--bg);color:var(--text)}
 footer{width:100%;margin:2rem 0 0;padding:2rem 1.25rem 2.5rem;display:flex;justify-content:space-between;align-items:center;border-top:1px solid var(--card-border);gap:1rem;flex-wrap:wrap}
 footer svg{transition:.25s}@media (hover: hover) {
@@ -426,12 +424,6 @@ body {
 @keyframes header-enter {
     from { opacity:0; transform:translateY(-100%); }
     to { opacity:1; transform:translateY(0); }
-}
-
-/* Ensure any residual class cannot hide the header. */
-.site-header.header-hidden {
-    transform:none;
-    opacity:1;
 }
 
 .site-header .secondary-btn {
@@ -659,15 +651,6 @@ body {
 }
 }
 
-.header-left{
-
-    display:flex;
-    align-items:center;
-
-    gap:0.8rem;
-
-}
-
 .secondary-btn{
 
     display:inline-flex;
@@ -740,15 +723,9 @@ body {
     border-bottom:1px solid var(--card-border);
 }
 .site-header-inner{width:min(1400px,94%);margin:0 auto;height:68px;display:flex;align-items:center;justify-content:space-between;}
-.header-left{display:flex;align-items:center;gap:14px;}
-.menu-btn{width:40px;height:40px;border:none;background:transparent;color:var(--text);font-size:1.6rem;cursor:pointer;border-radius:12px;}@media (hover: hover) {
-
-.menu-btn:hover{background:var(--surface);}
-}
 .site-title{text-decoration:none;color:var(--text);font-size:1.3rem;font-weight:700;transition:text-shadow .2s ease,color .2s ease}@media (hover: hover) {
 .site-title:hover{text-shadow:0 0 12px color-mix(in srgb,var(--text) 40%,transparent),0 0 24px color-mix(in srgb,var(--text) 20%,transparent);}
 }
-.header-contact{flex-shrink:0;}
 .hero{max-width:1200px!important;gap:2.5rem!important;}
 .project-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(340px,1fr));gap:2rem;}
 .project-card{display:flex!important;flex-direction:column!important;align-items:center;text-align:center;}
@@ -769,9 +746,6 @@ body {
     align-items:center;
 
     background:rgba(0,0,0,.30);
-
-    backdrop-filter:blur(24px) saturate(125%);
-    -webkit-backdrop-filter:blur(24px) saturate(125%);
 
     opacity:0;
     visibility:hidden;
@@ -965,7 +939,6 @@ body {
     .username{margin-top:0.5rem;}
     .hero-right h1{margin:0 0 0.5rem;}
     .hero-right p{margin:0 0 0.75rem;line-height:1.6;}
-    .skill-icons{align-self:center;height:34px;margin:0 auto 0.75rem;}
 
     .projects{padding:3rem 0;}
     .projects h2{margin-bottom:1.5rem;}
@@ -1105,7 +1078,6 @@ body {
     .logo-circle{width:170px;height:170px;border:2px solid var(--button-bg);}
     .hero-right h1{font-size:clamp(1.6rem, 7vw, 2.2rem);}
         .hero-right p{margin-bottom:1.15rem;}
-    .skill-icons{height:38px;margin-bottom:1.25rem;}
     .hero-btn{width:100%;}
 }
 
@@ -1352,11 +1324,6 @@ body {
         min-width:180px;
     }
 
-    .project-grid .project-card:nth-child(odd):last-child{
-        grid-column:1 / -1;
-        width:calc(50% - 1rem);
-        justify-self:center;
-    }
 }
 
 @media (max-width: 560px){
@@ -1375,7 +1342,7 @@ body {
 /* Chill-Astro // monochrome interface layer */
 :root{color-scheme:light dark;--bg:#fafafa;--surface:#fff;--surface-2:#f1f1f1;--text:#0a0a0a;--muted:#515151;--button-bg:#0a0a0a;--button-text:#fff;--card-border:#d8d8d8;--line:#c9c9c9;--shadow:0 22px 60px rgba(0,0,0,.08);--glow-shadow:0 0 0 1px var(--text),0 18px 42px rgba(0,0,0,.12);--radius:0}
 @media (prefers-color-scheme:dark){:root{--bg:#050505;--surface:#0b0b0b;--surface-2:#121212;--text:#f5f5f5;--muted:#b4b4b4;--button-bg:#f5f5f5;--button-text:#050505;--card-border:#292929;--line:#383838;--shadow:0 22px 60px rgba(0,0,0,.48);--glow-shadow:0 0 0 1px var(--text),0 18px 48px rgba(255,255,255,.08)}}
-*{scroll-margin-top:7rem}body{background:var(--bg);color:var(--text);letter-spacing:.01em;background-image:linear-gradient(color-mix(in srgb,var(--text) 4%,transparent) 1px,transparent 1px),linear-gradient(90deg,color-mix(in srgb,var(--text) 4%,transparent) 1px,transparent 1px);background-size:40px 40px}body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(circle at 50% -20%,color-mix(in srgb,var(--text) 8%,transparent),transparent 42%)}p{color:var(--muted)}h1,h2,h3,h4{letter-spacing:-.035em;text-wrap:balance}h1{font-weight:800}h2{font-weight:700}a{transition:color .2s ease,background .2s ease,transform .2s ease}:focus-visible{outline:2px solid var(--text);outline-offset:3px}
+*{scroll-margin-top:7rem}body{background:var(--bg);color:var(--text);letter-spacing:.01em;background-image:linear-gradient(color-mix(in srgb,var(--text) 4%,transparent) 1px,transparent 1px),linear-gradient(90deg,color-mix(in srgb,var(--text) 4%,transparent) 1px,transparent 1px);background-size:40px 40px}body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(circle at 50% -20%,color-mix(in srgb,var(--text) 8%,transparent),transparent 42%)}p{color:var(--muted)}h1,h2,h3,h4{letter-spacing:-.035em;text-wrap:balance}h1{font-weight:800}h2{font-weight:700}a{transition:color .2s ease,background .2s ease,transform .2s ease}:focus-visible{outline:var(--control-focus-width) solid var(--text);outline-offset:var(--control-focus-offset)}
 
 /* Shared navigation */
 .site-header{height:68px!important;background:color-mix(in srgb,var(--bg) 83%,transparent)!important;border-bottom:1px solid var(--line)!important;backdrop-filter:blur(18px) saturate(0)!important}.site-header::after{content:"SYSTEM / CHILL-ASTRO";position:absolute;right:7.4rem;top:50%;transform:translateY(-50%);font-size:.58rem;letter-spacing:.18em;color:var(--muted);pointer-events:none}.site-header-inner{height:68px!important}.site-title{font-size:1rem!important;letter-spacing:.08em;text-transform:uppercase;transition:text-shadow .2s ease,color .2s ease!important}@media (hover: hover) {
@@ -1396,8 +1363,8 @@ body {
 .primary-btn:hover{transform:translate(-2px,-2px)!important;box-shadow:6px 6px 0 var(--text)!important}
 }.details-btn{border:1px solid var(--line)!important;letter-spacing:.08em;text-transform:uppercase;font-size:.72rem!important}@media (hover: hover) {
 .details-btn:hover{background:var(--text)!important;color:var(--bg)!important}
-}pre,code,.terminal-preview,.tmm-command{font-family:Consolas,"Courier New",monospace!important}.lamina-content pre,.tmm-section pre,.rooting-content pre,.tmm-command{border-radius:0!important;border-color:var(--line)!important;background:var(--surface-2)!important}.lamina-media img,.lamina-media video,.root-checker-media,.root-checker-media img,.root-checker-media video,.tmm-media img,.tmm-media video,.eeg-media,.hero-image{border-radius:0!important;border:none!important;box-shadow:none!important}.lamina-page,.root-checker-page,.tmm-page,.rooting-page,.eeg-page,.omp-page,.about-page{padding-top:clamp(3rem,7vw,6rem)!important;padding-bottom:clamp(4rem,9vw,8rem)!important}.lamina-section,.root-checker-section,.tmm-section{position:relative;padding-top:1.25rem;border-top:1px solid var(--line)}.lamina-section h2::before,.root-checker-section h2::before,.tmm-section h2::before,.rooting-content h2::before{content:"// ";color:var(--muted);font-family:"Tomorrow",sans-serif;font-size:.65em}
-blockquote,.rooting-note,.doc-note,.eeg-caution{box-sizing:border-box;border-radius:0!important;border:1px solid var(--line)!important;border-left:4px solid var(--text)!important;background:var(--surface-2)!important;padding:1.25rem 1.4rem!important}blockquote>:first-child,.rooting-note>:first-child,.doc-note>:first-child,.eeg-caution>:first-child{margin-top:0!important}blockquote>:last-child,.rooting-note>:last-child,.doc-note>:last-child,.eeg-caution>:last-child{margin-bottom:0!important}
+}pre,code,.terminal-preview{font-family:Consolas,"Courier New",monospace!important}.lamina-content pre,.tmm-section pre,.rooting-content pre{border-radius:0!important;border-color:var(--line)!important;background:var(--surface-2)!important}.lamina-media img,.lamina-media video,.root-checker-media,.root-checker-media img,.root-checker-media video,.tmm-media img,.tmm-media video,.eeg-media,.hero-image{border-radius:0!important;border:none!important;box-shadow:none!important}.lamina-page,.root-checker-page,.tmm-page,.rooting-page,.eeg-page,.omp-page,.about-page{padding-top:clamp(3rem,7vw,6rem)!important;padding-bottom:clamp(4rem,9vw,8rem)!important}.lamina-section,.root-checker-section,.tmm-section{position:relative;padding-top:1.25rem;border-top:1px solid var(--line)}.lamina-section h2::before,.root-checker-section h2::before,.tmm-section h2::before,.rooting-content h2::before{content:"// ";color:var(--muted);font-family:"Tomorrow",sans-serif;font-size:.65em}
+blockquote,.doc-note,.eeg-caution{box-sizing:border-box;border-radius:0!important;border:1px solid var(--line)!important;border-left:4px solid var(--text)!important;background:var(--surface-2)!important;padding:1.25rem 1.4rem!important}blockquote>:first-child,.doc-note>:first-child,.eeg-caution>:first-child{margin-top:0!important}blockquote>:last-child,.doc-note>:last-child,.eeg-caution>:last-child{margin-bottom:0!important}
 
 /* Home */
 .hero{margin-top:6rem!important;border-radius:0!important;background:var(--surface)!important;border:1px solid var(--line)!important;box-shadow:var(--shadow)!important;transition:transform .3s ease, box-shadow .3s ease!important}@media (hover: hover) {
@@ -1409,15 +1376,10 @@ blockquote,.rooting-note,.doc-note,.eeg-caution{box-sizing:border-box;border-rad
 }.additional-card{min-height:170px}
 
 /* Project pages */
-.root-checker-hero,.tmm-hero,.eeg-hero,.rooting-hero,.about-hero{position:relative}.root-checker-hero::before,.tmm-hero::before,.eeg-hero::before,.rooting-hero::before{content:"PRODUCT BRIEF";display:block;margin-bottom:1rem;font:600 .65rem "Tomorrow",sans-serif;letter-spacing:.16em;color:var(--muted)}.root-checker-intro,.tmm-intro,.doc-intro-card,.feature-card,.theme-showcase{background:var(--surface)!important;border:1px solid var(--line)!important;border-radius:0!important;box-shadow:var(--shadow)}.eeg-app{background:var(--surface)!important;border:1px solid var(--line)!important;border-radius:0!important;box-shadow:var(--shadow);padding:clamp(1.25rem,4vw,2.5rem)!important}.eeg-entry{background:none!important;border:none!important;box-shadow:none!important;padding:0!important;border-radius:0!important}.eeg-difficulty,.hero-badges span{border-radius:0!important;border-color:var(--line)!important;background:transparent!important}.eeg-star{color:var(--text)!important}.feature-card{padding:1.35rem!important}@media (hover: hover) {
-.feature-card:hover{transform:translate(-3px,-3px)!important;box-shadow:6px 6px 0 var(--text)!important}
-}.theme-showcase{padding:clamp(1.25rem,4vw,2.5rem)!important}.terminal-preview{border:1px solid var(--line)!important;border-radius:0!important}.terminal-titlebar{border-radius:0!important}.about-page{max-width:1100px!important}.about-hero .hero-image{border-radius:10px!important}.academic-row{gap:clamp(2rem,10vw,7rem)!important}.academic-item{border-top:1px solid var(--line);padding-top:1.25rem;min-width:180px}.score-main,.score-secondary{font-family:"Tomorrow",sans-serif;font-weight:700!important;letter-spacing:-.09em}.future{padding:2rem;border:1px solid var(--line);background:var(--surface)}.error-shell{border-radius:0!important;border:1px solid var(--line)!important;background:var(--surface)!important;box-shadow:10px 10px 0 color-mix(in srgb,var(--text) 22%,transparent)!important}.error-code{font-family:"Tomorrow",sans-serif!important}footer{border-color:var(--line)!important;background:var(--surface);font-size:.72rem;letter-spacing:.08em;text-transform:uppercase}footer .socials a{border:1px solid var(--line);padding:.45rem}@media (hover: hover) {
+.root-checker-hero,.tmm-hero,.eeg-hero,.rooting-hero,.about-hero{position:relative}.root-checker-hero::before,.tmm-hero::before,.eeg-hero::before,.rooting-hero::before{content:"PRODUCT BRIEF";display:block;margin-bottom:1rem;font:600 .65rem "Tomorrow",sans-serif;letter-spacing:.16em;color:var(--muted)}.root-checker-intro,.tmm-intro,.doc-intro-card,.theme-showcase{background:var(--surface)!important;border:1px solid var(--line)!important;border-radius:0!important;box-shadow:var(--shadow)}.eeg-app{background:var(--surface)!important;border:1px solid var(--line)!important;border-radius:0!important;box-shadow:var(--shadow);padding:clamp(1.25rem,4vw,2.5rem)!important}.eeg-entry{background:none!important;border:none!important;box-shadow:none!important;padding:0!important;border-radius:0!important}.eeg-difficulty{border-radius:0!important;border-color:var(--line)!important;background:transparent!important}.eeg-star{color:var(--text)!important}.theme-showcase{padding:clamp(1.25rem,4vw,2.5rem)!important}.terminal-preview{border:1px solid var(--line)!important;border-radius:0!important}.terminal-titlebar{border-radius:0!important}.about-page{max-width:1100px!important}.about-hero .hero-image{border-radius:10px!important}.academic-row{gap:clamp(2rem,10vw,7rem)!important}.academic-item{border-top:1px solid var(--line);padding-top:1.25rem;min-width:180px}.score-main,.score-secondary{font-family:"Tomorrow",sans-serif;font-weight:700!important;letter-spacing:-.09em}.future{padding:2rem;border:1px solid var(--line);background:var(--surface)}.error-shell{border-radius:0!important;border:1px solid var(--line)!important;background:var(--surface)!important;box-shadow:10px 10px 0 color-mix(in srgb,var(--text) 22%,transparent)!important}.error-code{font-family:"Tomorrow",sans-serif!important}footer{border-color:var(--line)!important;background:var(--surface);font-size:.72rem;letter-spacing:.08em;text-transform:uppercase}footer .socials a{border:1px solid var(--line);padding:.45rem}@media (hover: hover) {
 footer .socials a:hover{background:var(--text);color:var(--bg)}
 }
-@media(max-width:700px){.site-header::after{display:none}.hero{margin-top:4.5rem!important}.project-image{height:min(72vw,300px)!important}.primary-btn{width:auto}.root-checker-intro,.tmm-intro{padding:1.25rem!important}.future{padding:1.25rem}blockquote,.rooting-note,.doc-note,.eeg-caution{padding:1rem!important}}
-
-/* Oh My Posh credits section override */
-.theme-showcase.credits-section{background:none!important;border:none!important;box-shadow:none!important;padding:0!important}
+@media(max-width:700px){.site-header::after{display:none}.hero{margin-top:4.5rem!important}.project-image{height:min(72vw,300px)!important}.primary-btn{width:auto}.root-checker-intro,.tmm-intro{padding:1.25rem!important}.future{padding:1.25rem}blockquote,.doc-note,.eeg-caution{padding:1rem!important}}
 
 /* Oh My Posh terminal preview border-radius override */
 .omp-page .terminal-preview{border-radius:10px!important}
@@ -1436,7 +1398,7 @@ img:not(.logo-circle img),video{border:none!important;box-shadow:none!important}
 
 /* Rounded sci-fi refinements: one radius scale, minimal decoration, touch-friendly controls. */
 .site-header{border-radius:0 0 var(--ui-radius) var(--ui-radius)!important}.site-header::after,.hero::before,.hero::after,.root-checker-hero::before,.tmm-hero::before,.eeg-hero::before,.rooting-hero::before{display:none!important}
-.header-nav,.download-dialog,.project-card,.additional-card,.root-checker-intro,.tmm-intro,.doc-intro-card,.eeg-app,.feature-card,.theme-showcase,.future,.error-shell{border-radius:var(--ui-radius)!important}.theme-showcase.credits-section{border-radius:0!important}
+.header-nav,.download-dialog,.project-card,.additional-card,.root-checker-intro,.tmm-intro,.doc-intro-card,.eeg-app,.theme-showcase,.future,.error-shell{border-radius:var(--ui-radius)!important}
 .lamina-media img,.lamina-media video,.root-checker-media,.root-checker-media img,.root-checker-media video,.tmm-media img,.tmm-media video,.eeg-media,.hero-image{border-radius:var(--ui-radius)!important;border:none!important;box-shadow:none!important}
 .project-card,.additional-card{overflow:hidden}.project-image{border-radius:var(--ui-radius-small) var(--ui-radius-small) 0 0;overflow:hidden!important}
 
@@ -1444,25 +1406,27 @@ img:not(.logo-circle img),video{border:none!important;box-shadow:none!important}
 .hero{margin-top:10rem!important;border-radius:var(--ui-radius)!important;overflow:visible!important}
 
 /* Download picker */
-.download-overlay{background:color-mix(in srgb,#000 62%,transparent)!important;backdrop-filter:blur(12px)!important}.download-dialog{background:var(--surface)!important;border:1px solid var(--line)!important;box-shadow:0 24px 80px rgba(0,0,0,.42)!important}.dialog-header{padding:1rem 1.25rem!important;border-color:var(--line)!important}.dialog-header h2{font-size:1rem!important;letter-spacing:.03em}.dialog-body{padding:1.25rem!important}.dialog-links a{border-color:var(--line)!important;border-radius:var(--ui-radius-small)!important;padding:.85rem .9rem!important}@media (hover: hover) {
+.download-overlay{background:color-mix(in srgb,#000 62%,transparent)!important}.download-dialog{background:var(--surface)!important;border:1px solid var(--line)!important;box-shadow:0 24px 80px rgba(0,0,0,.42)!important}.dialog-header{padding:1rem 1.25rem!important;border-color:var(--line)!important}.dialog-header h2{font-size:1rem!important;letter-spacing:.03em}.dialog-body{padding:1.25rem!important}.dialog-links a{border-color:var(--line)!important;border-radius:var(--ui-radius-small)!important;padding:.85rem .9rem!important}@media (hover: hover) {
 .dialog-links a:hover{padding-left:1.1rem!important;background:var(--surface-2)!important}
 }.download-command{border-radius:var(--ui-radius-small)!important;background:var(--surface-2)!important;border-color:var(--line)!important}.dialog-close{width:36px;height:36px;border-radius:50%;border:1px solid var(--line)!important;transition:text-shadow .2s ease,font-weight .2s ease,color .2s ease}@media (hover: hover) {
 .dialog-close:hover{background:var(--text);color:var(--bg);text-shadow:0 0 12px color-mix(in srgb,var(--bg) 40%,transparent),0 0 24px color-mix(in srgb,var(--bg) 20%,transparent);font-weight:800}
 }
 
 /* Video player */
-.video-player{border:none!important;border-radius:var(--ui-radius)!important;background:#000!important}.video-player__play,.video-player__skip,.video-player__fullscreen{border:1px solid rgba(255,255,255,.38)!important;background:rgba(8,8,8,.72)!important;box-shadow:none!important;backdrop-filter:blur(14px)!important}@media (hover: hover) {
-.video-player__play:hover, .video-player__skip:hover, .video-player__fullscreen:hover{background:#fff!important;color:#000!important;box-shadow:0 0 0 4px rgba(255,255,255,.16)!important}
-}.video-player__progress{border:1px solid rgba(255,255,255,.3)!important;border-radius:var(--ui-radius-small)!important;background:rgba(8,8,8,.72)!important;box-shadow:none!important;backdrop-filter:blur(14px)!important}
+.video-player{border:none!important;border-radius:var(--ui-radius)!important;background:#000!important}
+.video-player__play,.video-player__skip,.video-player__fullscreen{border:1px solid rgba(255,255,255,.38)!important;background:rgba(8,8,8,.72)!important;box-shadow:none!important}
+@media (hover: hover) {
+    .video-player__play:hover,.video-player__skip:hover,.video-player__fullscreen:hover{background:#fff!important;color:#000!important;box-shadow:0 0 0 4px rgba(255,255,255,.16)!important}
+}
+.video-player__progress{border:1px solid rgba(255,255,255,.3)!important;border-radius:var(--ui-radius-small)!important;background:rgba(8,8,8,.72)!important;box-shadow:none!important}
 
-@media(max-width:700px){.site-header{border-radius:0 0 var(--ui-radius-small) var(--ui-radius-small)!important}.hero{width:calc(100% - 1.25rem)!important;margin-top:7.5rem!important;padding:6.5rem 1.25rem 1.75rem!important}.logo-circle{width:min(44vw,170px)!important;height:min(44vw,170px)!important}.project-card,.additional-card,.root-checker-intro,.tmm-intro,.doc-intro-card,.eeg-app,.feature-card,.theme-showcase,.future,.error-shell{border-radius:var(--ui-radius-small)!important}.theme-showcase.credits-section{border-radius:0!important}.download-dialog{width:calc(100vw - 1.25rem)!important;max-height:calc(100dvh - 1.25rem)!important;border-radius:var(--ui-radius)!important}.dialog-header,.dialog-body{padding:1rem!important}.dialog-links a{white-space:normal!important}.video-player{border-radius:var(--ui-radius-small)!important}.video-player__center-controls{gap:12px!important}.video-player__play{width:62px!important;height:62px!important;font-size:20px!important}.video-player__skip{width:48px!important;height:48px!important;font-size:14px!important}.video-player__fullscreen{right:12px!important;bottom:12px!important;width:40px!important;height:40px!important}.video-player__progress{right:60px!important;bottom:12px!important;left:12px!important;padding:11px 12px!important}.theme-showcase.credits-section{padding:0!important}}
+@media(max-width:700px){.site-header{border-radius:0 0 var(--ui-radius-small) var(--ui-radius-small)!important}.hero{width:calc(100% - 1.25rem)!important;margin-top:7.5rem!important;padding:6.5rem 1.25rem 1.75rem!important}.logo-circle{width:min(44vw,170px)!important;height:min(44vw,170px)!important}.project-card,.additional-card,.root-checker-intro,.tmm-intro,.doc-intro-card,.eeg-app,.theme-showcase,.future,.error-shell{border-radius:var(--ui-radius-small)!important}.download-dialog{width:calc(100vw - 1.25rem)!important;max-height:calc(100dvh - 1.25rem)!important;border-radius:var(--ui-radius)!important}.dialog-header,.dialog-body{padding:1rem!important}.dialog-links a{white-space:normal!important}.video-player{border-radius:var(--ui-radius-small)!important}.video-player__center-controls{gap:12px!important}.video-player__play{width:62px!important;height:62px!important;font-size:20px!important}.video-player__skip{width:48px!important;height:48px!important;font-size:14px!important}.video-player__fullscreen{right:12px!important;bottom:12px!important;width:40px!important;height:40px!important}.video-player__progress{right:60px!important;bottom:12px!important;left:12px!important;padding:11px 12px!important}}
 
-/* Gaming interface feedback — deliberately no bracketed-title treatment. */
+/* Keep section titles undecorated and cards visually consistent. */
 .projects h2::before,.projects h2::after,.additional-stuff h2::before,.additional-stuff h2::after,.lamina-section h2::before,.root-checker-section h2::before,.tmm-section h2::before,.rooting-content h2::before{content:none!important}
 @media (hover:hover){
-  .project-card,.additional-card,.feature-card,.theme-showcase,.eeg-app{transition:transform .24s cubic-bezier(.2,.8,.2,1),box-shadow .24s ease,border-color .24s ease,background .24s ease!important}
-  .project-card:hover,.additional-card:hover,.feature-card:hover,.theme-showcase:hover,.eeg-app:hover{transform:translateY(-7px)!important;border-color:var(--text)!important;box-shadow:0 0 0 1px var(--text),0 18px 48px color-mix(in srgb,var(--text) 18%,transparent)!important}
-  .theme-showcase.credits-section{transform:none!important;border:none!important;box-shadow:none!important}
+  .project-card,.additional-card,.theme-showcase,.eeg-app{transition:transform .24s cubic-bezier(.2,.8,.2,1),box-shadow .24s ease,border-color .24s ease,background .24s ease!important}
+  .project-card:hover,.additional-card:hover,.theme-showcase:hover,.eeg-app:hover{transform:translateY(-7px)!important;border-color:var(--text)!important;box-shadow:0 0 0 1px var(--text),0 18px 48px color-mix(in srgb,var(--text) 18%,transparent)!important}
   .project-card:hover .project-image img{transform:none!important;}
   .additional-card:hover .additional-image img{transform:none!important;}
   .additional-image img,.project-image img{transition:transform .3s cubic-bezier(.2,.8,.2,1),filter .3s ease!important}
@@ -1486,9 +1450,9 @@ img:not(.logo-circle img),video{border:none!important;box-shadow:none!important}
 
 /* Restore the original soft interface feel everywhere; menu markers stay square. */
 .site-header{border-radius:0 0 var(--ui-radius) var(--ui-radius)!important}.menu-toggle,.secondary-btn,.nav-close{border-radius:var(--ui-radius-small)!important}
-.hero,.header-nav,.download-dialog,.project-card,.additional-card,.root-checker-intro,.tmm-intro,.doc-intro-card,.eeg-app,.feature-card,.theme-showcase,.future,.error-shell,.video-player{border-radius:var(--ui-radius)!important}
+.hero,.header-nav,.download-dialog,.project-card,.additional-card,.root-checker-intro,.tmm-intro,.doc-intro-card,.eeg-app,.theme-showcase,.future,.error-shell,.video-player{border-radius:var(--ui-radius)!important}
 .project-image{border-radius:var(--ui-radius-small) var(--ui-radius-small) 0 0!important}.dialog-links a,.header-nav a{border-radius:0!important}
-@media(max-width:700px){.site-header{border-radius:0 0 var(--ui-radius-small) var(--ui-radius-small)!important}.hero,.header-nav,.download-dialog,.project-card,.additional-card,.root-checker-intro,.tmm-intro,.doc-intro-card,.eeg-app,.feature-card,.theme-showcase,.future,.error-shell,.video-player{border-radius:var(--ui-radius-small)!important}}
+@media(max-width:700px){.site-header{border-radius:0 0 var(--ui-radius-small) var(--ui-radius-small)!important}.hero,.header-nav,.download-dialog,.project-card,.additional-card,.root-checker-intro,.tmm-intro,.doc-intro-card,.eeg-app,.theme-showcase,.future,.error-shell,.video-player{border-radius:var(--ui-radius-small)!important}}
 
 /* Keep the header deliberately flat and quiet. */
 .site-header{border-radius:0!important}.menu-toggle,.dialog-close{background:transparent!important}@media (hover: hover) {
@@ -1510,7 +1474,7 @@ img:not(.logo-circle img),video{border:none!important;box-shadow:none!important}
 .secondary-btn:focus-visible{text-decoration:none!important;background:transparent!important;box-shadow:inset 3px 0 0 var(--text)!important}
 
 /* Scrollable code panels use the same rounded surface as the rest of the UI. */
-.lamina-content pre,.tmm-section pre,.rooting-content pre,.tmm-command{border-radius:var(--ui-radius-small)!important;overflow:auto!important}
+.lamina-content pre,.tmm-section pre,.rooting-content pre{border-radius:var(--ui-radius-small)!important;overflow:auto!important}
 
 /* Keep the site background to a clear grid with no top spotlight overlay. */
 body {
@@ -1551,8 +1515,7 @@ body::before {
     transition: opacity .4s cubic-bezier(.22, 1, .36, 1), transform .4s cubic-bezier(.22, 1, .36, 1), visibility 0s linear .4s, background .18s ease, color .18s ease, box-shadow .18s ease;
 }
 
-.back-to-top-label,
-.touch-button-label {
+.back-to-top-label {
     padding-top: .18rem;
     border-top: 1px solid color-mix(in srgb, currentColor 42%, transparent);
 }
@@ -1569,11 +1532,6 @@ body::before {
     transition: opacity .4s cubic-bezier(.22, 1, .36, 1), transform .4s cubic-bezier(.22, 1, .36, 1), visibility 0s, background .18s ease, color .18s ease, box-shadow .18s ease;
 }
 
-.back-to-top:focus-visible {
-    outline: 2px solid var(--text);
-    outline-offset: 3px;
-}
-
 .back-to-top.site-button {
     position: fixed !important;
     width: 3.25rem !important;
@@ -1587,13 +1545,24 @@ body::before {
     border-color: color-mix(in srgb, var(--bg) 42%, transparent);
 }
 
-/* Shared action controls use one radius token; header and footer controls keep their own shapes. */
-:root{--ui-radius:10px;--ui-radius-small:8px}
-.primary-btn,.details-btn,.github-btn,.hero-badges span,.eeg-difficulty,.secondary-btn{border-radius:var(--ui-radius-small)!important}
+/* Shared controls use one set of sizing, focus, and motion tokens. */
+:root {
+    --ui-radius: 10px;
+    --ui-radius-small: 8px;
+    --control-radius: var(--ui-radius-small);
+    --control-min-height: 44px;
+    --control-focus-width: 2px;
+    --control-focus-offset: 3px;
+    --control-compact-focus-offset: 2px;
+    --control-motion-duration: 180ms;
+    --control-motion-ease: ease;
+    --glass-overlay-blur: 24px;
+}
+.primary-btn,.details-btn,.github-btn,.eeg-difficulty,.secondary-btn{border-radius:var(--ui-radius-small)!important}
 footer .socials a{border-radius:var(--ui-radius-small)!important}
 .logo-circle{border-radius:50%!important;border:2px solid var(--button-bg)!important}
 
-/* Footer controls are the rounded, game-like interactive elements. */
+/* Footer controls share the site's interaction tokens but keep their circular shape. */
 footer .socials a{display:grid;place-items:center;width:42px;height:42px;padding:0!important;border-radius:50%!important;border:1px solid var(--line)!important;background:var(--surface)!important;transition:transform .2s cubic-bezier(.2,.8,.2,1),box-shadow .2s ease,background .2s ease,color .2s ease!important}
 @media (hover:hover){footer .socials a:hover{background:var(--text)!important;color:var(--bg)!important;transform:translateY(-4px) scale(1.06)!important;box-shadow:0 0 0 4px color-mix(in srgb,var(--text) 12%,transparent),0 10px 22px color-mix(in srgb,var(--text) 22%,transparent)!important}}
 
@@ -1601,15 +1570,14 @@ footer .socials a{display:grid;place-items:center;width:42px;height:42px;padding
 :root{--motion-ease:cubic-bezier(.2,.75,.25,1);--motion-fast:180ms;--motion-base:320ms}
 html{scroll-behavior:smooth;scroll-padding-top:5rem}
 body{transition:background-color 420ms ease,color 280ms ease}
-:where(button,[role="button"],input[type="button"],input[type="submit"],summary,.touch-button,.game-action){transition:transform var(--motion-fast) var(--motion-ease),filter var(--motion-fast) ease,box-shadow var(--motion-fast) ease}
-:where(button,[role="button"],input[type="button"],input[type="submit"],.touch-button,.game-action):active{transform:scale(.96)!important;filter:brightness(.92)}
+:where(button,[role="button"],input[type="button"],input[type="submit"],summary){transition:transform var(--control-motion-duration) var(--control-motion-ease),filter var(--control-motion-duration) ease,box-shadow var(--control-motion-duration) ease}
+:where(button,[role="button"],input[type="button"],input[type="submit"]):active{transform:scale(.96)!important;filter:brightness(.92)}
 :where(a,button,[role="button"],input,select,textarea,summary):focus-visible{scroll-margin-block:6rem}
-:where(.project-card,.additional-card,.feature-card,.theme-showcase,.eeg-app,.future,.error-shell,.root-checker-intro,.tmm-intro,.doc-intro-card,.lamina-section,.root-checker-section,.tmm-section){transition:transform var(--motion-base) var(--motion-ease),box-shadow var(--motion-base) ease,border-color var(--motion-base) ease,background-color var(--motion-base) ease}
+:where(.project-card,.additional-card,.theme-showcase,.eeg-app,.future,.error-shell,.root-checker-intro,.tmm-intro,.doc-intro-card,.lamina-section,.root-checker-section,.tmm-section){transition:transform var(--motion-base) var(--motion-ease),box-shadow var(--motion-base) ease,border-color var(--motion-base) ease,background-color var(--motion-base) ease}
 :where(img,video){transition:transform 420ms var(--motion-ease),filter 320ms ease}
 @media (hover:hover) and (prefers-reduced-motion:no-preference){
-  :where(.project-card,.additional-card,.feature-card,.theme-showcase,.eeg-app):hover{transform:translateY(-4px)}
+  :where(.project-card,.additional-card,.theme-showcase,.eeg-app):hover{transform:translateY(-4px)}
   .logo-circle:hover img{transform:scale(1.06)}
-  :where(.touch-button,.game-action,.game-fullscreen-button):hover{transform:none}
 }
 
 /* Keep project artwork fixed and make stacked project actions uniform. */
@@ -1621,8 +1589,7 @@ body{transition:background-color 420ms ease,color 280ms ease}
 }
 
 @media (max-width: 1024px) {
-    html body .project-grid .project-card :is(.project-actions > .site-button, .github-btn),
-    html body .app-centre-page .app-showcase :is(.game-centre-play, .app-centre-download, .app-centre-github) {
+    html body .project-grid .project-card :is(.project-actions > .site-button, .github-btn) {
         box-sizing: border-box !important;
         display: inline-flex !important;
         align-items: center !important;
@@ -1702,7 +1669,7 @@ body{
 .hero:hover{transform:translateY(-7px)!important}
 }
 
-/* Keep the static site grid visible when a game enters the fullscreen top layer. */
+/* Keep the static site grid visible when an element enters the fullscreen top layer. */
 :fullscreen {
     background-image:
         linear-gradient(color-mix(in srgb,var(--text) 4%,transparent) 1px,transparent 1px),
@@ -1711,8 +1678,12 @@ body{
 }
 /* Keep the homepage sections closer together. */
 .projects { padding: 2.75rem 0; }
-.projects:not(.games) { padding-bottom: 1rem; }
+.projects { padding-bottom: 1rem; }
 .additional-stuff { margin-top: 0; }
+
+@media (max-width: 768px) {
+    .projects { padding: 2rem 0 .75rem; }
+}
 
 @media (max-width: 700px) {
     .hero-btn {
@@ -1728,28 +1699,28 @@ body{
     }
 }
 @media (min-width: 561px) and (max-width: 768px) {
-    .projects:not(.games) .project-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .projects .project-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 
 /* Keep four cards on wide PCs, then switch to two columns and mobile stacking. */
 @media (min-width: 1560px) {
-    .projects:not(.games) {
+    .projects {
         width: min(1600px, 96%);
     }
 
-    .projects:not(.games) .project-grid {
+    .projects .project-grid {
         grid-template-columns: repeat(4, minmax(0, 1fr));
     }
 }
 
 @media (min-width: 561px) and (max-width: 1559px) {
-    .projects:not(.games) .project-grid {
+    .projects .project-grid {
         grid-template-columns: repeat(2, minmax(0, 1fr));
     }
 }
 
 @media (max-width: 700px) {
-    .projects:not(.games) .project-grid {
+    .projects .project-grid {
         grid-template-columns: 1fr;
     }
 }
@@ -1805,8 +1776,6 @@ html body .video-player__play {
     color: #fff !important;
     font-size: 28px !important;
     box-shadow: none !important;
-    backdrop-filter: blur(14px) !important;
-    -webkit-backdrop-filter: blur(14px) !important;
 }
 html body .video-player__fullscreen {
     right: 12px !important;
@@ -1821,7 +1790,7 @@ html body .video-player__fullscreen {
 }
 
 /* Blur is reserved for navigation and download menus outside supported desktop OSes. */
-html:not(.effects-blur) *:not(.header-nav):not(.mobile-nav-backdrop):not(.menu-toggle):not(.download-overlay):not(.download-dialog):not(.minima-code-layer):not(.game-fullscreen-button) {
+html:not(.effects-blur) *:not(.header-nav):not(.mobile-nav-backdrop):not(.menu-toggle):not(.download-overlay):not(.download-dialog):not(.minima-code-layer) {
     backdrop-filter: none !important;
     -webkit-backdrop-filter: none !important;
 }
@@ -1838,23 +1807,21 @@ html:not(.effects-blur) *:not(.header-nav):not(.mobile-nav-backdrop):not(.menu-t
         -webkit-backdrop-filter: none !important;
     }
 
-    html:not(.effects-blur) *:not(.header-nav):not(.mobile-nav-backdrop):not(.menu-toggle):not(.download-overlay):not(.download-dialog):not(.minima-code-layer):not(.game-fullscreen-button) {
+    html:not(.effects-blur) *:not(.header-nav):not(.mobile-nav-backdrop):not(.menu-toggle):not(.download-overlay):not(.download-dialog):not(.minima-code-layer) {
         backdrop-filter: none !important;
         -webkit-backdrop-filter: none !important;
     }
 
 }
 
-/* Download glass: blur the page behind the overlay and the page seen through the dialog. */
+/* Keep the expensive backdrop blur on the overlay instead of stacking it on the dialog. */
 html.effects-blur .download-overlay.show {
     background: color-mix(in srgb, var(--bg) 38%, transparent) !important;
-    backdrop-filter: blur(24px) saturate(125%) !important;
-    -webkit-backdrop-filter: blur(24px) saturate(125%) !important;
+    backdrop-filter: blur(var(--glass-overlay-blur)) saturate(125%) !important;
+    -webkit-backdrop-filter: blur(var(--glass-overlay-blur)) saturate(125%) !important;
 }
 html.effects-blur .download-overlay.show .download-dialog {
     background: color-mix(in srgb, var(--surface) 60%, transparent) !important;
-    backdrop-filter: blur(24px) saturate(130%) !important;
-    -webkit-backdrop-filter: blur(24px) saturate(130%) !important;
 }
 /* Stack project-card actions and let each control fill narrow cards. */
 @media (max-width: 1024px) {
@@ -1885,33 +1852,11 @@ html.effects-blur .download-overlay.show .download-dialog {
 
 
 
-/* Match card and media-frame glass to the download dialog, including on hover. */
-html.effects-blur :is(
-    [class*="card"], .hero, .theme-showcase, .eeg-app, .future, .error-shell,
-    .root-checker-intro, .tmm-intro, .doc-intro-card, .video-player
-):not(img):not(video):not(iframe):not(canvas) {
-    background: color-mix(in srgb, var(--bg) 10%, transparent) !important;
-    background-image: none !important;
-    border-color: color-mix(in srgb, var(--text) 20%, transparent) !important;
-    backdrop-filter: blur(1px) saturate(130%) !important;
-    -webkit-backdrop-filter: blur(1px) saturate(130%) !important;
-}
-@media (hover: hover) {
-    :is(
-        [class*="card"], .hero, .theme-showcase, .eeg-app, .future, .error-shell,
-        .root-checker-intro, .tmm-intro, .doc-intro-card, .video-player
-    ):hover:not(img):not(video):not(iframe):not(canvas) {
-        background: color-mix(in srgb, var(--bg) 10%, transparent) !important;
-        backdrop-filter: blur(1px) saturate(130%) !important;
-        -webkit-backdrop-filter: blur(1px) saturate(130%) !important;
-    }
-}
 /* Make surfaces solid whenever their backdrop blur is disabled. */
 html:not(.effects-blur) .site-header,
 html:not(.effects-blur) .video-player__play,
 html:not(.effects-blur) .video-player__skip,
-html:not(.effects-blur) .video-player__fullscreen,
-html:not(.effects-blur) .court-overlay {
+html:not(.effects-blur) .video-player__fullscreen {
     background: var(--bg) !important;
 }
 html:not(.effects-blur) .video-player__play,
@@ -1923,8 +1868,7 @@ html:not(.effects-blur) .video-player__fullscreen {
     html:not(.effects-blur) .site-header,
     html:not(.effects-blur) .video-player__play,
     html:not(.effects-blur) .video-player__skip,
-    html:not(.effects-blur) .video-player__fullscreen,
-    html:not(.effects-blur) .court-overlay { background: var(--bg) !important; }
+    html:not(.effects-blur) .video-player__fullscreen { background: var(--bg) !important; }
     html:not(.effects-blur) .video-player__play,
     html:not(.effects-blur) .video-player__skip,
     html:not(.effects-blur) .video-player__fullscreen { background: #080808 !important; }
@@ -1946,19 +1890,6 @@ html:not(.effects-blur) .video-player__fullscreen {
     }
 }
 
-/* Use the diffused glass surface on desktop only. */
-@media (hover: hover) {
-  :is(
-    [class*="card"], .hero, .theme-showcase, .eeg-app, .future, .error-shell,
-    .root-checker-intro, .tmm-intro, .doc-intro-card, .video-player
-  ):not(img):not(video):not(iframe):not(canvas) {
-    background: color-mix(in srgb, var(--surface) 72%, transparent) !important;
-    background-image: none !important;
-    backdrop-filter: blur(18px) saturate(130%) !important;
-    -webkit-backdrop-filter: blur(18px) saturate(130%) !important;
-  }
-}
-
 /* Opaque card surfaces; keep the glass treatment on navigation, dialogs and media controls. */
 :root { --card-surface: #fff; }
 @media (prefers-color-scheme: dark) {
@@ -1966,12 +1897,12 @@ html:not(.effects-blur) .video-player__fullscreen {
 }
 
 html body :is(
-    [class*="card"], .hero, .game-showcase, .theme-showcase:not(.credits-section),
+    [class*="card"], .hero, .theme-showcase,
     .eeg-app, .future, .doc-intro-card,
     .root-checker-intro, .tmm-intro, .error-shell
 ),
 html body :is(
-    [class*="card"], .hero, .game-showcase, .theme-showcase:not(.credits-section),
+    [class*="card"], .hero, .theme-showcase,
     .eeg-app, .future, .doc-intro-card,
     .root-checker-intro, .tmm-intro, .error-shell
 ):hover {
@@ -1983,12 +1914,12 @@ html body :is(
 }
 
 html.effects-blur body :is(
-    [class*="card"], .hero, .game-showcase, .theme-showcase:not(.credits-section),
+    [class*="card"], .hero, .theme-showcase,
     .eeg-app, .future, .doc-intro-card,
     .root-checker-intro, .tmm-intro, .error-shell
 ),
 html.effects-blur body :is(
-    [class*="card"], .hero, .game-showcase, .theme-showcase:not(.credits-section),
+    [class*="card"], .hero, .theme-showcase,
     .eeg-app, .future, .doc-intro-card,
     .root-checker-intro, .tmm-intro, .error-shell
 ):hover {
@@ -2023,12 +1954,10 @@ body.error-404-page .error-shell.project-card {
     box-shadow: none !important;
 }
 
-@media (hover: hover) {
-    body.error-404-page .error-shell.project-card:hover {
-        transform: translateY(-7px) !important;
-        border-color: var(--text) !important;
-        box-shadow: 0 0 0 1px var(--text), 0 18px 48px color-mix(in srgb, var(--text) 18%, transparent) !important;
-    }
+body.error-404-page .error-shell.project-card:hover {
+    transform: none !important;
+    filter: none !important;
+    box-shadow: none !important;
 }
 
 @media (min-width: 769px) and (hover: hover) and (prefers-reduced-motion: no-preference) {
@@ -2041,8 +1970,8 @@ body.error-404-page .error-shell.project-card {
 @media (hover: hover) {
     :where(
         a, button, [role="button"], summary, input[type="button"], input[type="submit"],
-        .project-card, .additional-card, .feature-card, .theme-showcase, .hero,
-        .game-showcase, .eeg-app, .future, .error-shell
+        .project-card, .additional-card, .theme-showcase, .hero,
+        .eeg-app, .future, .error-shell
     ):hover {
         filter: drop-shadow(
             var(--cursor-shadow-x, 0px)
@@ -2051,35 +1980,6 @@ body.error-404-page .error-shell.project-card {
             color-mix(in srgb, var(--text) 8%, transparent)
         );
     }
-}
-
-/* Jai Hind keeps its original tricolour card and bright lyric panel. */
-body.jai-hind-page .error-shell,
-html.effects-blur body.jai-hind-page .error-shell {
-    background: linear-gradient(to bottom, #ff9933, #fff, #138808) !important;
-    border: 0 !important;
-    border-radius: var(--ui-radius) !important;
-    box-shadow: var(--shadow) !important;
-}
-
-body.jai-hind-page .error-text {
-    background: rgba(255, 255, 255, .7) !important;
-    border-radius: 12px !important;
-    box-shadow: 0 2px 8px rgba(0, 0, 0, .1) !important;
-}
-
-body.jai-hind-page .error-text p {
-    color: #000 !important;
-    text-shadow: 0 1px 2px rgba(255, 255, 255, .5), 0 0 4px rgba(0, 0, 0, .2);
-}
-
-body.jai-hind-page .error-shell:hover,
-html.effects-blur body.jai-hind-page .error-shell:hover {
-    background: linear-gradient(to bottom, #ff9933, #fff, #138808) !important;
-    border: 0 !important;
-    box-shadow: var(--shadow) !important;
-    filter: none !important;
-    transform: none !important;
 }
 
 /* Video controls stay solid and crisp on desktop as well as mobile. */
@@ -2100,52 +2000,18 @@ html body .video-player__fullscreen {
 
 
 /* ===== Shared site button components ===== */
-/* Shared site action buttons. Page CSS may still control their layout and width. */
-:root { --site-button-radius: 8px; }
-
-button.game-fullscreen-button {
-    display: grid;
-    place-items: center;
-    padding: 0;
-    color: #fff;
-    font: inherit;
-    font-size: 1.35rem;
-    background: rgba(40, 40, 45, 0.55);
-    border: 1px solid rgba(255, 255, 255, 0.24);
-    border-radius: 50%;
-    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.25), inset 0 0 0 1px rgba(255, 255, 255, 0.12);
-    backdrop-filter: blur(20px) saturate(180%);
-    -webkit-backdrop-filter: blur(20px) saturate(180%);
-    cursor: pointer;
-    transition: background .2s ease, transform .2s ease, box-shadow .2s ease;
-}
-
-button.game-fullscreen-button:focus-visible {
-    outline: 3px solid #fff;
-    outline-offset: 3px;
-}
-
-button.game-fullscreen-button:active {
-    transform: scale(.96);
-}
-
-@media (hover: hover) {
-    button.game-fullscreen-button:hover {
-        background: rgba(60, 60, 68, 0.72);
-        transform: none;
-        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3), inset 0 0 0 1px rgba(255, 255, 255, 0.25);
-    }
-}
+/* Page CSS may still control layout and width; variants control appearance. */
+:root { --site-button-radius: var(--control-radius); }
 
 .site-button {
     box-sizing: border-box !important;
     display: inline-flex !important;
     align-items: center !important;
     justify-content: center !important;
-    min-height: 44px !important;
+    min-height: var(--control-min-height) !important;
     padding: .78rem 1.15rem !important;
     border: 2px solid var(--button-bg) !important;
-    border-radius: var(--site-button-radius) !important;
+    border-radius: var(--control-radius) !important;
     background: var(--button-bg) !important;
     color: var(--button-text) !important;
     font-family: "Tomorrow", sans-serif !important;
@@ -2157,7 +2023,7 @@ button.game-fullscreen-button:active {
     text-decoration: none !important;
     text-transform: uppercase;
     cursor: pointer;
-    transition: transform .18s ease, box-shadow .18s ease, background .18s ease, color .18s ease !important;
+    transition: transform var(--control-motion-duration) var(--control-motion-ease), box-shadow var(--control-motion-duration) var(--control-motion-ease), background var(--control-motion-duration) var(--control-motion-ease), color var(--control-motion-duration) var(--control-motion-ease) !important;
 }
 
 .site-button--primary {
@@ -2219,8 +2085,8 @@ button.game-fullscreen-button:active {
 }
 
 .site-button:focus-visible {
-    outline: 2px solid var(--text);
-    outline-offset: 3px;
+    outline: var(--control-focus-width) solid var(--text);
+    outline-offset: var(--control-focus-offset);
 }
 
 .command-copy-button{
@@ -2235,11 +2101,11 @@ button.game-fullscreen-button:active {
     padding:0;
     border:1px solid var(--line, var(--card-border));
     border-left:0;
-    border-radius:0 var(--ui-radius-small, 8px) var(--ui-radius-small, 8px) 0;
+    border-radius:0 var(--control-radius) var(--control-radius) 0;
     background:var(--surface);
     color:var(--text);
     cursor:pointer;
-    transition:background-color .18s ease, color .18s ease, box-shadow .18s ease;
+    transition:background-color var(--control-motion-duration) var(--control-motion-ease), color var(--control-motion-duration) var(--control-motion-ease), box-shadow var(--control-motion-duration) var(--control-motion-ease);
 }
 
 .command-copy-button svg{
@@ -2294,8 +2160,8 @@ button.game-fullscreen-button:active {
 }
 
 .command-copy-button:focus-visible{
-    outline:2px solid var(--text);
-    outline-offset:2px;
+    outline:var(--control-focus-width) solid var(--text);
+    outline-offset:var(--control-compact-focus-offset);
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -2384,9 +2250,7 @@ html body :is(.video-player__play, .video-player__skip, .video-player__fullscree
 html body :is(
     .project-card,
     .additional-card,
-    .game-showcase,
-    .feature-card,
-    .theme-showcase:not(.credits-section),
+    .theme-showcase,
     .eeg-app,
     .future,
     .doc-intro-card,
@@ -2405,9 +2269,7 @@ html body :is(
     html body :is(
         .project-card,
         .additional-card,
-        .game-showcase,
-        .feature-card,
-        .theme-showcase:not(.credits-section),
+        .theme-showcase,
         .eeg-app,
         .future,
         .doc-intro-card,
@@ -2417,15 +2279,6 @@ html body :is(
         box-shadow: 0 0 0 1px var(--text), 0 18px 48px color-mix(in srgb, var(--text) 18%, transparent) !important;
     }
 }
-
-/* Jai Hind is the explicitly requested colourful card exception. */
-body.jai-hind-page .error-shell,
-html.effects-blur body.jai-hind-page .error-shell {
-    background: linear-gradient(to bottom, #ff9933, #fff, #138808) !important;
-    border: 0 !important;
-    box-shadow: var(--shadow) !important;
-}
-
 
 /* Keep section dividers consistent across software and information pages. */
 .lamina-section, .root-checker-section, .tmm-section, .academic-item {
@@ -2454,7 +2307,7 @@ html.effects-blur body.jai-hind-page .error-shell {
     border-radius: var(--ui-radius-small);
     background: color-mix(in srgb, #808080 10%, transparent) !important;
     cursor: pointer;
-    transition: background .18s ease, border-color .18s ease;
+    transition: background var(--control-motion-duration) var(--control-motion-ease), border-color var(--control-motion-duration) var(--control-motion-ease);
     box-shadow: none !important;
 }
 
@@ -2716,7 +2569,6 @@ body:has(.hero .saturn-frame) .saturn-frame .logo-circle {
     transform: translate(-50%, -50%);
     border: 2px solid #e8e8e8 !important;
     box-shadow: 0 10px 38px rgba(0, 0, 0, 0.42), 0 0 0 1px rgba(255, 255, 255, 0.2);
-    cursor: pointer;
 }
 
 body:has(.hero .saturn-frame) .saturn-frame .logo-circle:hover {
@@ -2810,8 +2662,7 @@ body:has(.hero .saturn-frame) .saturn-frame .logo-circle:focus-visible {
     --accent-bg: rgba(255, 255, 255, .04);
 }
 
-html[data-theme="light"] body.error-404-page,
-html[data-theme="light"] body.jai-hind-page {
+html[data-theme="light"] body.error-404-page {
     color-scheme: light;
     --bg: #fafafa;
     --surface: #fff;
@@ -2826,8 +2677,7 @@ html[data-theme="light"] body.jai-hind-page {
     --glow-shadow: 0 0 0 1px var(--text), 0 18px 42px rgba(0, 0, 0, .12);
 }
 
-html[data-theme="dark"] body.error-404-page,
-html[data-theme="dark"] body.jai-hind-page {
+html[data-theme="dark"] body.error-404-page {
     color-scheme: dark;
     --bg: #050505;
     --surface: #0b0b0b;
@@ -2867,124 +2717,6 @@ html body :is(a.project-download, button.project-download)::after {
     mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 3v12m0 0 5-5m-5 5-5-5M5 20h14' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / contain no-repeat;
 }
 
-/* Desktop pointer hover: blur the clickable surface and reveal its destination cue. */
-@media (hover: hover) {
-    html body a:is(.site-button, .primary-btn, .details-btn, .github-btn, .module-link):not(.project-download):not(.site-header a):not(.download-dialog a) {
-        position: relative;
-        isolation: isolate;
-        overflow: hidden;
-    }
-
-    html body a:is(.site-button, .primary-btn, .details-btn, .github-btn, .module-link):not(.project-download):not(.site-header a):not(.download-dialog a)::after {
-        content: "↗";
-        position: absolute;
-        z-index: 5;
-        inset: 0;
-        display: grid;
-        place-items: center;
-        border-radius: inherit;
-        color: var(--button-text);
-        font-size: 1.55rem;
-        font-weight: 700;
-        background: color-mix(in srgb, var(--button-bg) 72%, transparent);
-        backdrop-filter: blur(8px) !important;
-        -webkit-backdrop-filter: blur(8px) !important;
-        opacity: 0;
-        transform: translateY(-100%);
-        pointer-events: none;
-        transition: transform .3s cubic-bezier(.2, .8, .2, 1), opacity .18s ease;
-    }
-
-    html body a:is(.site-button, .primary-btn, .details-btn, .github-btn, .module-link):not(.project-download):not(.site-header a):not(.download-dialog a):hover::after,
-    html body a:is(.site-button, .primary-btn, .details-btn, .github-btn, .module-link):not(.project-download):not(.site-header a):not(.download-dialog a):focus-visible::after {
-        opacity: 1;
-        transform: translateY(0);
-    }
-
-    html body .project-card a.github-btn,
-    html body .app-showcase a.app-centre-github {
-        position: relative;
-        isolation: isolate;
-        overflow: hidden;
-    }
-
-    html body .project-card a.github-btn::after,
-    html body .app-showcase a.app-centre-github::after {
-        content: "↗";
-        position: absolute;
-        z-index: 5;
-        inset: 0;
-        display: grid;
-        place-items: center;
-        border-radius: inherit;
-        color: var(--button-text);
-        font-size: 1.55rem;
-        font-weight: 700;
-        background: color-mix(in srgb, var(--button-bg) 72%, transparent);
-        backdrop-filter: blur(8px);
-        -webkit-backdrop-filter: blur(8px);
-        opacity: 0;
-        transform: translateY(-100%);
-        pointer-events: none;
-        transition: transform .3s cubic-bezier(.2, .8, .2, 1), opacity .18s ease;
-    }
-
-    html body .project-card a.github-btn:hover::after,
-    html body .project-card a.github-btn:focus-visible::after,
-    html body .app-showcase a.app-centre-github:hover::after,
-    html body .app-showcase a.app-centre-github:focus-visible::after {
-        opacity: 1;
-        transform: translateY(0);
-    }
-
-    html body .project-card a.github-btn.site-button.site-button--quiet::after {
-        color: var(--text) !important;
-        background: color-mix(in srgb, var(--surface) 72%, transparent) !important;
-        backdrop-filter: blur(16px) !important;
-        -webkit-backdrop-filter: blur(16px) !important;
-    }
-
-    html body .project-card a.github-btn > span {
-        transition: filter .18s ease;
-    }
-
-    html body .project-card a.github-btn:hover > span,
-    html body .project-card a.github-btn:focus-visible > span {
-        filter: blur(1.5px);
-    }
-
-    .additional-grid .additional-card {
-        position: relative;
-        isolation: isolate;
-        overflow: hidden;
-    }
-
-    .additional-grid .additional-card::after {
-        content: "↗";
-        position: absolute;
-        z-index: 5;
-        inset: 0;
-        display: grid;
-        place-items: center;
-        color: var(--text);
-        font-size: 2rem;
-        font-weight: 700;
-        background: color-mix(in srgb, var(--surface) 48%, transparent);
-        backdrop-filter: blur(8px);
-        -webkit-backdrop-filter: blur(8px);
-        opacity: 0;
-        transform: translateY(-100%);
-        pointer-events: none;
-        transition: transform .3s cubic-bezier(.2, .8, .2, 1), opacity .18s ease;
-    }
-
-    .additional-grid .additional-card:hover::after,
-    .additional-grid .additional-card:focus-visible::after {
-        opacity: 1;
-        transform: translateY(0);
-    }
-}
-
 /* Match the desktop menu glass to the header's glass treatment. */
 html body .desktop-menu-panel {
     background: color-mix(in srgb, var(--bg) 83%, transparent) !important;
@@ -3008,40 +2740,6 @@ html:not(.effects-blur) body .download-overlay.show .download-dialog {
     opacity: 1 !important;
     backdrop-filter: none !important;
     -webkit-backdrop-filter: none !important;
-}
-
-/* Reuse the desktop dropdown trigger and menu-row hover treatments. */
-
-/* Keep destination and play cues from covering links and cards on hover. */
-@media (hover: hover) {
-    html body a:is(.site-button, .primary-btn, .details-btn, .github-btn, .module-link):not(.project-download):not(.site-header a):not(.download-dialog a)::after,
-    html body .project-card a.github-btn::after,
-    html body .app-showcase a.app-centre-github::after,
-    html body .additional-grid .additional-card::after {
-        content: none !important;
-        display: none !important;
-        backdrop-filter: none !important;
-        -webkit-backdrop-filter: none !important;
-    }
-
-    html body .project-card a.github-btn > span,
-    html body .project-card a.github-btn:hover > span,
-    html body .project-card a.github-btn:focus-visible > span {
-        filter: none !important;
-    }
-}
-
-/* Never cover redirect buttons with the hover destination arrow. */
-@media (hover: hover) {
-    html body a:is(.site-button, .primary-btn, .details-btn, .github-btn, .module-link):not(.project-download):not(.site-header a):not(.download-dialog a)::after,
-    html body .project-card a.github-btn::after,
-    html body .app-showcase a.app-centre-github::after {
-        content: none !important;
-        display: none !important;
-        backdrop-filter: none !important;
-        -webkit-backdrop-filter: none !important;
-    }
-    html body .project-card a.github-btn > span { filter: none !important; }
 }
 
 @media (hover: hover) {
@@ -3176,15 +2874,6 @@ html body .site-footer {
     letter-spacing: .08em;
     line-height: 1.4;
     text-align: left;
-    text-transform: uppercase;
-}
-
-.site-footer .footer-group-note {
-    margin: 0 0 1.1rem;
-    color: var(--muted);
-    font: 500 .62rem "Tomorrow", sans-serif;
-    letter-spacing: .1em;
-    line-height: 1.5;
     text-transform: uppercase;
 }
 
@@ -3451,6 +3140,14 @@ html:not(.effects-blur) *::after {
 html.lite-mode body {
     background-image: none !important;
 }
+html.lite-mode,
+html.lite-mode *,
+html.lite-mode *::before,
+html.lite-mode *::after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+}
 html.lite-mode body::before {
     content: none !important;
     display: none !important;
@@ -3545,11 +3242,10 @@ html:not(.effects-blur) body .mobile-nav-backdrop {
 @media (hover: hover) {
     html body:has(.eeg-page) .eeg-app,
     html body:has(.eeg-page) .eeg-app:hover {
-        background: none !important;
-        background-color: transparent !important;
+        background: var(--card-surface) !important;
         background-image: none !important;
-        border: 0 !important;
-        box-shadow: none !important;
+        border-color: var(--line) !important;
+        box-shadow: var(--shadow) !important;
         filter: none !important;
         transform: none !important;
         transition: none !important;
@@ -3627,21 +3323,58 @@ html.scroll-animations-enabled body:has(.hero .saturn-frame) .hero .hero-right {
     animation: hero-content-fly-up 720ms cubic-bezier(.16, 1, .3, 1) 140ms both;
 }
 
-html body:has(.eeg-page) .eeg-app {
-    background: none !important;
-    background-color: transparent !important;
+@media (hover: hover) {
+    body.error-404-page .error-shell.project-card:hover {
+        transform: none !important;
+        filter: none !important;
+        border-color: var(--line) !important;
+        box-shadow: none !important;
+        transition: none !important;
+    }
+}
+
+html body :is(
+    [class*="card"], .hero, .theme-showcase, .eeg-app, .future,
+    .doc-intro-card, .root-checker-intro, .tmm-intro, .error-shell
+),
+html body :is(
+    [class*="card"], .hero, .theme-showcase, .eeg-app, .future,
+    .doc-intro-card, .root-checker-intro, .tmm-intro, .error-shell
+):hover {
+    background-color: var(--card-surface) !important;
     background-image: none !important;
-    border: 0 !important;
-    box-shadow: none !important;
-    filter: none !important;
-    transform: none !important;
-    transition: none !important;
     backdrop-filter: none !important;
     -webkit-backdrop-filter: none !important;
 }
 
-html body:has(.eeg-page) .eeg-app + .eeg-app {
-    border: 0 !important;
-    border-top: 1px solid var(--line) !important;
-    padding-top: 2rem !important;
+@media (hover: hover) {
+    html body:has(.hero .saturn-frame) .hero:hover {
+        transform: none !important;
+        translate: none !important;
+        scale: none !important;
+        rotate: none !important;
+        box-shadow: var(--shadow) !important;
+    }
+
+    html body:has(.hero .saturn-frame) .saturn-frame:hover {
+        transform: none !important;
+        translate: none !important;
+        scale: none !important;
+        rotate: none !important;
+        box-shadow: none !important;
+        filter: none !important;
+    }
+
+    html body:has(.hero .saturn-frame) .saturn-frame .logo-circle:hover,
+    html body:has(.hero .saturn-frame) .hero:hover .saturn-frame .logo-circle {
+        transform: translate(-50%, -50%) !important;
+        box-shadow: 0 4px 16px rgba(0, 0, 0, .06) !important;
+        filter: none !important;
+    }
+
+    html body:has(.hero .saturn-frame) .saturn-frame .logo-circle:hover img,
+    html body:has(.hero .saturn-frame) .hero:hover .saturn-frame .logo-circle img {
+        transform: none !important;
+        filter: none !important;
+    }
 }

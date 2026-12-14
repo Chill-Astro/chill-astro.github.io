@@ -623,7 +623,7 @@ function initUiSounds() {
             clearHoverShadow();
         } else if (hasPointerPosition) {
             const element = document.elementFromPoint(pointerX, pointerY);
-            hoverTarget = element?.closest("button,a,[role='button'],summary,input[type='button'],input[type='submit'],.project-card,.additional-card,.feature-card,.game-showcase,.future,.error-shell") || null;
+            hoverTarget = element?.closest("button,a,[role='button'],summary,input[type='button'],input[type='submit'],.project-card,.additional-card,.future,.error-shell") || null;
             if (hoverTarget) scheduleHoverShadow();
         }
     });
@@ -656,7 +656,7 @@ function initUiSounds() {
 
     document.addEventListener("pointermove", event => {
         if (window.siteSettings?.lite === true) return;
-        const target = event.target.closest("button,a,[role='button'],summary,input[type='button'],input[type='submit'],.project-card,.additional-card,.feature-card,.game-showcase,.future,.error-shell");
+        const target = event.target.closest("button,a,[role='button'],summary,input[type='button'],input[type='submit'],.project-card,.additional-card,.future,.error-shell");
         if (!target) return;
 
         hoverTarget = target;
@@ -731,6 +731,8 @@ function initBackToTop() {
     const footer = document.querySelector(".site-footer");
     const baseBottom = Number.parseFloat(getComputedStyle(button).bottom) || 32;
     let lastScrollY = window.scrollY;
+    let visibilityFrame = 0;
+    let trackScrollDirection = false;
     const updateVisibility = (trackDirection = false) => {
         const scrollY = window.scrollY;
         if (scrollY <= 360) {
@@ -753,8 +755,19 @@ function initBackToTop() {
         button.style.setProperty("--footer-lift", `${Math.max(0, footerLift)}px`);
     };
 
-    window.addEventListener("scroll", () => updateVisibility(true), { passive: true });
-    window.addEventListener("resize", updateVisibility);
+    const scheduleVisibilityUpdate = (trackDirection = false) => {
+        trackScrollDirection ||= trackDirection;
+        if (visibilityFrame) return;
+        visibilityFrame = window.requestAnimationFrame(() => {
+            visibilityFrame = 0;
+            const shouldTrackDirection = trackScrollDirection;
+            trackScrollDirection = false;
+            updateVisibility(shouldTrackDirection);
+        });
+    };
+
+    window.addEventListener("scroll", () => scheduleVisibilityUpdate(true), { passive: true });
+    window.addEventListener("resize", () => scheduleVisibilityUpdate());
     updateVisibility();
     button.addEventListener("click", () => {
         window.scrollTo({
@@ -786,9 +799,18 @@ function initScrollProgress() {
         fill.style.width = `${progress}%`;
     };
 
+    let progressFrame = 0;
+    const scheduleProgressUpdate = () => {
+        if (progressFrame) return;
+        progressFrame = window.requestAnimationFrame(() => {
+            progressFrame = 0;
+            updateProgress();
+        });
+    };
+
     updateProgress();
-    window.addEventListener('scroll', updateProgress, { passive: true });
-    window.addEventListener('resize', updateProgress);
+    window.addEventListener('scroll', scheduleProgressUpdate, { passive: true });
+    window.addEventListener('resize', scheduleProgressUpdate);
 }
 
 if (document.getElementById("header")) {

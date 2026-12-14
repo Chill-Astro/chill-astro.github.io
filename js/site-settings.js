@@ -31,7 +31,9 @@
     let closeTimer;
     let saturnScriptLoaded = false;
     let scrollObserver;
+    let scrollAnimationsActive = false;
     let originalHoverRules = [];
+    let hoverRulesDisabled = false;
     const reducedMotionPreference = window.matchMedia("(prefers-reduced-motion: reduce)");
     const scrollRevealSelector = [
         "body.error-404-page > main",
@@ -82,6 +84,9 @@
     }
 
     function setLiteHoverRules(enabled) {
+        const shouldDisable = !enabled;
+        if (hoverRulesDisabled === shouldDisable) return;
+
         if (enabled) {
             for (const savedRule of originalHoverRules) {
                 try {
@@ -96,6 +101,7 @@
                 } catch (_) { /* Ignore stylesheets that have become unavailable. */ }
             }
             originalHoverRules = [];
+            hoverRulesDisabled = false;
             return;
         }
 
@@ -131,13 +137,14 @@
                 visitRules(sheet.cssRules);
             } catch (_) { /* Ignore cross-origin stylesheets. */ }
         }
+        hoverRulesDisabled = true;
     }
 
     function loadSaturnScript() {
         if (saturnScriptLoaded || !document.querySelector(".saturn-frame")) return;
         saturnScriptLoaded = true;
         const script = document.createElement("script");
-        script.src = "/js/saturn.js?simulation=12";
+        script.src = "/js/saturn.js?simulation=13";
         document.body.append(script);
     }
 
@@ -153,16 +160,20 @@
     }
 
     function syncScrollAnimations(enabled) {
+        if (!enabled && !scrollAnimationsActive) return;
+
         scrollObserver?.disconnect();
         scrollObserver = null;
         const targets = document.querySelectorAll(scrollRevealSelector);
         if (!enabled || !("IntersectionObserver" in window)) {
             root.classList.remove("scroll-animations-enabled");
             targets.forEach(target => target.classList.remove("scroll-reveal", "is-visible"));
+            scrollAnimationsActive = false;
             return;
         }
 
         root.classList.add("scroll-animations-enabled");
+        scrollAnimationsActive = true;
         const observer = new IntersectionObserver(entries => {
             for (const entry of entries) {
                 if (!entry.isIntersecting) continue;
@@ -336,7 +347,7 @@
     document.addEventListener("click", event => {
         const button = event.target.closest(
             "button,summary,[role='button'],input[type='button'],input[type='submit']," +
-            ".primary-btn,.secondary-btn,.site-button,.details-btn,.github-btn,.module-link,.touch-button,.game-action"
+            ".primary-btn,.secondary-btn,.site-button,.details-btn,.github-btn,.module-link"
         );
         if (!button || button.matches(":disabled,[aria-disabled='true']")) return;
         window.clearTimeout(buttonFeedbackTimers.get(button));

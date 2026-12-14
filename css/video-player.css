@@ -70,9 +70,7 @@ html body .video-player.is-portrait:not(:fullscreen):not(.is-fullscreen) .video-
     box-shadow: 
         0 10px 30px rgba(0, 0, 0, 0.3),
         inset 0 0 0 1px rgba(255, 255, 255, 0.2);
-    backdrop-filter: blur(40px) saturate(200%);
-    -webkit-backdrop-filter: blur(40px) saturate(200%);
-    transition: background .2s ease, transform .2s ease, box-shadow .2s ease;
+    transition: background var(--control-motion-duration, 180ms) var(--control-motion-ease, ease), transform var(--control-motion-duration, 180ms) var(--control-motion-ease, ease), box-shadow var(--control-motion-duration, 180ms) var(--control-motion-ease, ease);
 }
 
 .video-player__play-icon {
@@ -106,9 +104,7 @@ html body .video-player.is-portrait:not(:fullscreen):not(.is-fullscreen) .video-
     cursor: pointer;
     pointer-events: auto;
     box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3), inset 0 0 0 1px rgba(255, 255, 255, 0.2);
-    backdrop-filter: blur(40px) saturate(200%);
-    -webkit-backdrop-filter: blur(40px) saturate(200%);
-    transition: background .2s ease, transform .2s ease, box-shadow .2s ease;
+    transition: background var(--control-motion-duration, 180ms) var(--control-motion-ease, ease), transform var(--control-motion-duration, 180ms) var(--control-motion-ease, ease), box-shadow var(--control-motion-duration, 180ms) var(--control-motion-ease, ease);
 }
 
 .video-player__play {
@@ -130,8 +126,6 @@ html body .video-player.is-portrait:not(:fullscreen):not(.is-fullscreen) .video-
     box-shadow: 
         0 8px 24px rgba(0, 0, 0, 0.25),
         inset 0 0 0 1px rgba(255, 255, 255, 0.2);
-    backdrop-filter: blur(40px) saturate(200%);
-    -webkit-backdrop-filter: blur(40px) saturate(200%);
     transform: none;
 }@media (hover: hover) {
 
@@ -191,8 +185,6 @@ html body .video-player.is-portrait:not(:fullscreen):not(.is-fullscreen) .video-
     box-shadow: 
         0 10px 30px rgba(0, 0, 0, 0.3),
         inset 0 0 0 1px rgba(255, 255, 255, 0.2);
-    backdrop-filter: blur(40px) saturate(200%);
-    -webkit-backdrop-filter: blur(40px) saturate(200%);
 }
 
 .video-player__progress input {
@@ -426,8 +418,8 @@ html body .video-fullscreen-ui :is(.video-player__play, .video-player__skip, .vi
 html body .video-player :is(.video-player__play, .video-player__skip, .video-player__fullscreen):focus-visible,
 html body .video-fullscreen-ui :is(.video-player__play, .video-player__skip, .video-player__fullscreen):focus-visible {
     border-color: color-mix(in srgb, var(--text) 38%, transparent) !important;
-    outline: 2px solid var(--text) !important;
-    outline-offset: 3px !important;
+    outline: var(--control-focus-width, 2px) solid var(--text) !important;
+    outline-offset: var(--control-focus-offset, 3px) !important;
 }
 
 html body .video-player :is(.video-player__play, .video-player__skip, .video-player__fullscreen):active,

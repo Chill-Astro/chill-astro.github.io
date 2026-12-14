@@ -44,53 +44,6 @@
     display: block;
 }
 
-.hero-content h1 {
-    margin-bottom: 16px;
-    white-space: normal;
-    font-size: clamp(2.1rem, 4vw, 3.2rem);
-}
-
-.hero-kicker {
-    margin-bottom: 10px;
-    text-transform: uppercase;
-    letter-spacing: 0.24em;
-    font-size: 0.8rem;
-    font-weight: 700;
-    color: var(--muted);
-}
-
-.hero-copy {
-    max-width: 65ch;
-    font-size: 1.05rem;
-    line-height: 1.8;
-}
-
-.hero-badges {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 10px;
-    margin-top: 24px;
-}
-
-.hero-badges span {
-    padding: 10px 14px;
-    border: 1px solid var(--card-border);
-    border-radius: 999px;
-    background: var(--surface);
-    color: var(--text);
-    font-size: 0.95rem;
-    font-weight: 600;
-}
-
-.rooting-note {
-    margin-bottom: 32px;
-    padding: 20px 24px;
-    background: var(--surface);
-    border: 1px solid var(--card-border);
-    border-radius: 24px;
-    text-align: center;
-}
-
 .rooting-content {
     display: flex;
     flex-direction: column;
@@ -138,16 +91,6 @@
     color: var(--text);
 }
 
-.doc-highlights {
-    margin: 14px 0 0 18px;
-    display: grid;
-    gap: 8px;
-}
-
-.doc-highlights li {
-    color: var(--text);
-}
-
 .rooting-content h1,
 .rooting-content h2,
 .rooting-content h3 {
@@ -161,10 +104,6 @@
 
 .rooting-content h2 {
     font-size: clamp(1.65rem, 3vw, 2.25rem);
-}
-
-.rooting-content h3 {
-    font-size: clamp(1.2rem, 2.2vw, 1.45rem);
 }
 
 .rooting-content p,
@@ -205,19 +144,6 @@
     border-left: 4px solid var(--accent-border);
     border-radius: 0 18px 18px 0;
     background: var(--accent-bg);
-}
-
-.rooting-content details {
-    padding: 16px 18px;
-    border: 1px solid var(--card-border);
-    border-radius: 18px;
-    background: var(--surface);
-}
-
-.rooting-content summary {
-    cursor: pointer;
-    font-weight: 700;
-    color: var(--text);
 }
 
 .rooting-content code {
@@ -283,13 +209,6 @@
     margin: 0 0 16px 20px;
 }
 
-.rooting-content hr {
-    margin: 28px 0;
-    border: 0;
-    height: 1px;
-    background: linear-gradient(90deg, transparent, var(--card-border), transparent);
-}
-
 @media (max-width: 900px) {
     .rooting-hero {
         grid-template-columns: 1fr;
@@ -331,8 +250,7 @@
         gap: 1rem;
     }
 
-    .doc-intro-card,
-    .rooting-note {
+    .doc-intro-card {
         padding: 1rem;
         border-radius: 18px;
     }
@@ -352,12 +270,5 @@
         font-size: 0.85rem;
     }
 
-    .hero-badges {
-        gap: 8px;
-    }
-
-    .hero-badges span {
-        width: 100%;
-    }
 }
 
