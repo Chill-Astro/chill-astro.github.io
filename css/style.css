@@ -1342,7 +1342,7 @@ body {
 /* Chill-Astro // monochrome interface layer */
 :root{color-scheme:light dark;--bg:#fafafa;--surface:#fff;--surface-2:#f1f1f1;--text:#0a0a0a;--muted:#515151;--button-bg:#0a0a0a;--button-text:#fff;--card-border:#d8d8d8;--line:#c9c9c9;--shadow:0 22px 60px rgba(0,0,0,.08);--glow-shadow:0 0 0 1px var(--text),0 18px 42px rgba(0,0,0,.12);--radius:0}
 @media (prefers-color-scheme:dark){:root{--bg:#050505;--surface:#0b0b0b;--surface-2:#121212;--text:#f5f5f5;--muted:#b4b4b4;--button-bg:#f5f5f5;--button-text:#050505;--card-border:#292929;--line:#383838;--shadow:0 22px 60px rgba(0,0,0,.48);--glow-shadow:0 0 0 1px var(--text),0 18px 48px rgba(255,255,255,.08)}}
-*{scroll-margin-top:7rem}body{background:var(--bg);color:var(--text);letter-spacing:.01em;background-image:linear-gradient(color-mix(in srgb,var(--text) 4%,transparent) 1px,transparent 1px),linear-gradient(90deg,color-mix(in srgb,var(--text) 4%,transparent) 1px,transparent 1px);background-size:40px 40px}body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(circle at 50% -20%,color-mix(in srgb,var(--text) 8%,transparent),transparent 42%)}p{color:var(--muted)}h1,h2,h3,h4{letter-spacing:-.035em;text-wrap:balance}h1{font-weight:800}h2{font-weight:700}a{transition:color .2s ease,background .2s ease,transform .2s ease}:focus-visible{outline:var(--control-focus-width) solid var(--text);outline-offset:var(--control-focus-offset)}
+*{scroll-margin-top:7rem}body{background:var(--bg);color:var(--text);letter-spacing:.01em;background-image:linear-gradient(color-mix(in srgb,var(--text) 4%,transparent) 1px,transparent 1px),linear-gradient(90deg,color-mix(in srgb,var(--text) 4%,transparent) 1px,transparent 1px);background-size:40px 40px}body::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(circle at 50% -20%,color-mix(in srgb,var(--text) 8%,transparent),transparent 42%)}p{color:var(--muted)}h1,h2,h3,h4{letter-spacing:-.035em;text-wrap:balance}h1{font-weight:800}h2{font-weight:700}a{transition:color .2s ease,background .2s ease,transform .2s ease}:focus-visible{outline:var(--control-focus-width) solid var(--text);outline-offset:var(--control-focus-offset)}
 
 /* Shared navigation */
 .site-header{height:68px!important;background:color-mix(in srgb,var(--bg) 83%,transparent)!important;border-bottom:1px solid var(--line)!important;backdrop-filter:blur(18px) saturate(0)!important}.site-header::after{content:"SYSTEM / CHILL-ASTRO";position:absolute;right:7.4rem;top:50%;transform:translateY(-50%);font-size:.58rem;letter-spacing:.18em;color:var(--muted);pointer-events:none}.site-header-inner{height:68px!important}.site-title{font-size:1rem!important;letter-spacing:.08em;text-transform:uppercase;transition:text-shadow .2s ease,color .2s ease!important}@media (hover: hover) {
@@ -2376,6 +2376,7 @@ html.scroll-animations-enabled .scroll-reveal.is-visible {
     opacity: 1;
     transform: none;
 }
+
 @keyframes button-click-bounce {
     0% { transform: scale(1); }
     28% { transform: scale(.97); }
@@ -2534,6 +2535,8 @@ html.scroll-animations-enabled .scroll-reveal.is-visible {
 /* Saturn simulation in the homepage hero. */
 body:has(.hero .saturn-frame) .saturn-frame {
     position: relative;
+    overflow: visible;
+    z-index: 2;
     width: clamp(390px, 44vw, 460px);
     aspect-ratio: 1.7;
     flex: 0 0 auto;
@@ -2560,7 +2563,7 @@ body:has(.hero .saturn-frame) .saturn-frame .logo-circle {
     top: 50%;
     left: 50%;
     width: clamp(200px, 22vw, 220px);
-    height: auto;
+    height: clamp(200px, 22vw, 220px);
     aspect-ratio: 1;
     margin: 0;
     padding: 0;
@@ -2573,6 +2576,13 @@ body:has(.hero .saturn-frame) .saturn-frame .logo-circle {
 
 body:has(.hero .saturn-frame) .saturn-frame .logo-circle:hover {
     transform: translate(-50%, -50%) !important;
+}
+
+body:has(.hero .saturn-frame) .saturn-frame .logo-circle img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
 }
 
 body:has(.hero .saturn-frame) .saturn-frame .logo-circle:active {
@@ -2592,7 +2602,7 @@ body:has(.hero .saturn-frame) .saturn-frame .logo-circle:focus-visible {
 
 @media (max-width: 700px) {
     body:has(.hero .saturn-frame) .saturn-frame { width: min(86vw, 340px); }
-    body:has(.hero .saturn-frame) .saturn-frame .logo-circle { width: 170px; }
+    body:has(.hero .saturn-frame) .saturn-frame .logo-circle { width: 170px; height: 170px; }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -2600,7 +2610,7 @@ body:has(.hero .saturn-frame) .saturn-frame .logo-circle:focus-visible {
 }
 
 @media (max-width: 420px) {
-    body:has(.hero .saturn-frame) .saturn-frame .logo-circle { width: 116px; }
+    body:has(.hero .saturn-frame) .saturn-frame .logo-circle { width: 116px; height: 116px; }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -3150,6 +3160,12 @@ html.lite-mode *::after {
 }
 html.lite-mode body::before {
     content: none !important;
+    display: none !important;
+}
+html.lite-mode .back-to-top {
+    display: none !important;
+}
+html.lite-mode .scroll-meter {
     display: none !important;
 }
 html.lite-mode body .saturn-canvas {

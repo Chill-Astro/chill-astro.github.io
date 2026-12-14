@@ -514,16 +514,22 @@ function initHeaderMenu() {
         }
     });
     window.addEventListener("resize", () => {
-        desktopDropdowns.forEach(positionPanel);
+        const activeDropdown = pinnedDropdown || hoveredDropdown;
+        if (activeDropdown) positionPanel(activeDropdown);
     });
-    let dropdownPositionFrame = 0;
-    window.addEventListener("scroll", () => {
-        if (dropdownPositionFrame) return;
-        dropdownPositionFrame = window.requestAnimationFrame(() => {
-            dropdownPositionFrame = 0;
-            desktopDropdowns.forEach(positionPanel);
-        });
-    }, { passive: true });
+    if (!document.documentElement.classList.contains("lite-mode")) {
+        let dropdownPositionFrame = 0;
+        window.addEventListener("scroll", () => {
+            if (dropdownPositionFrame) return;
+            const activeDropdown = pinnedDropdown || hoveredDropdown;
+            if (!activeDropdown) return;
+            dropdownPositionFrame = window.requestAnimationFrame(() => {
+                dropdownPositionFrame = 0;
+                const currentDropdown = pinnedDropdown || hoveredDropdown;
+                if (currentDropdown) positionPanel(currentDropdown);
+            });
+        }, { passive: true });
+    }
 
     if (!toggle || !nav || !backdrop)
         return;
@@ -713,10 +719,14 @@ async function loadComponent(id, file) {
         targetElement.innerHTML = await response.text();
         if (id === "header") {
             initHeaderMenu();
-            initScrollProgress();
+            if (!document.documentElement.classList.contains("lite-mode")) {
+                initScrollProgress();
+            }
         }
         if (id === "footer") {
-            initBackToTop();
+            if (!document.documentElement.classList.contains("lite-mode")) {
+                initBackToTop();
+            }
         }
     } catch (error) {
         console.error(`Failed to load component '${file}':`, error);
@@ -724,6 +734,7 @@ async function loadComponent(id, file) {
 }
 
 function initBackToTop() {
+    if (document.documentElement.classList.contains("lite-mode")) return;
     const button = document.querySelector(".back-to-top");
     if (!button || button.dataset.ready === "true") return;
 
@@ -746,12 +757,17 @@ function initBackToTop() {
         }
 
         if (!footer) return;
-        const footerBounds = footer.getBoundingClientRect();
-        const buttonHeight = button.offsetHeight;
-        const overlap = window.innerHeight - baseBottom - footerBounds.top + 16;
-        const footerLift = footerBounds.bottom > 0
-            ? Math.min(window.innerHeight - buttonHeight - 16, Math.max(0, overlap))
-            : 0;
+        const footerTop = footer.offsetTop;
+        const footerNearViewport = footerTop < window.scrollY + window.innerHeight + baseBottom;
+        let footerLift = 0;
+        if (footerNearViewport) {
+            const footerBounds = footer.getBoundingClientRect();
+            const buttonHeight = button.offsetHeight;
+            const overlap = window.innerHeight - baseBottom - footerBounds.top + 16;
+            footerLift = footerBounds.bottom > 0
+                ? Math.min(window.innerHeight - buttonHeight - 16, Math.max(0, overlap))
+                : 0;
+        }
         button.style.setProperty("--footer-lift", `${Math.max(0, footerLift)}px`);
     };
 
@@ -778,6 +794,7 @@ function initBackToTop() {
 }
 
 function initScrollProgress() {
+    if (document.documentElement.classList.contains("lite-mode")) return;
     if (window.__scrollProgressInitialized)
         return;
 

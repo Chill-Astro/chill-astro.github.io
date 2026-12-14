@@ -501,12 +501,14 @@ html.effects-blur .minima-code-editor{ background:color-mix(in srgb,var(--bg) 50
 .minima-code-status{ min-height:1em; color:var(--muted); font-size:.78rem; }
 
 
+html body.omp-page .omp-page .theme-showcase,
+html body.omp-page .omp-page .theme-showcase:hover,
 html body:has(.omp-page) .omp-page .theme-showcase,
 html body:has(.omp-page) .omp-page .theme-showcase:hover{
     transform:none !important;
     border-color:var(--line) !important;
     box-shadow:var(--shadow) !important;
-    background:var(--surface) !important;
+    background:var(--card-surface) !important;
     filter:none !important;
     transition:none !important;
 }
