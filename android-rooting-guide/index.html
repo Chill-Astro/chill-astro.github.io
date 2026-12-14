@@ -32,127 +32,136 @@ content="Android Rooting Guide, Magisk, KernelSU, APatch, Bootloader Unlock, Roo
   ]
 }
 </script>
-    <link rel="stylesheet" href="../css/android-rooting-guide.css?v=3">
-    <link rel="stylesheet" href="../css/style.css?interface=154">
+    <link rel="stylesheet" href="../css/android-rooting-guide.css?v=4">
+    <link rel="stylesheet" href="../css/style.css?interface=155">
 </head>
 
 <body>
     <div id="header"></div>
 
-    <main class="rooting-page">
-        <section class="rooting-hero">
-            
-            <img class="hero-image large-hero" src="../assets/images/root-hero.webp" alt="Android Rooting Guide" loading="eager" decoding="async" fetchpriority="high">
-
-            <div class="hero-cta">
-                <button id="root-download" class="primary-btn project-download site-button site-button--primary">Download FOSS Root Checker</button>
-            </div>
-        </section>
-
+    <main class="rooting-page">    
         <section class="rooting-content">
             <div class="doc-intro">
                 <div class="doc-intro-card">
-                    <p class="doc-label">Documentation overview</p>
-                    <h2>Rooting, safely and systemlessly</h2>
-                    <p>This guide explains the basics of Android rooting, the risks involved, and the most common ways to unlock a bootloader, flash a root solution, and hide root from sensitive apps.<br><br>
+                    <p class="doc-label">Chill-Astro Presents :</p>
+                    <h2>The GOATED Android Rooting Guide!</h2>
+                    <p>This guide explains the basics of <strong>Android Rooting</strong>, the risks involved, and the most common ways to <strong>Unlock a Bootloader</strong>, <strong>Flash a Root Solution</strong>, and <strong>Hide Root</strong> from Banking Apps.<br><br>
 
-                    NOTE : This Guide is <B>NOT Affiliated</B> with any of the developers of the tools mentioned. It is a community-written guide to help users understand the rooting process and its implications.
+                    This is a More Up-to-Date Copy of the Original Guide from
+                    <a class="root-checker-source-link" data-project-download="rootChecker" href="#root-download">FOSS Root Checker</a>.<br><br>
+
+                    <strong>NOTE :</strong> This Guide is <strong>NOT Affiliated</strong> with any of the Developers of the Tools mentioned.
                     </p>
                 </div>
             </div>
 
             <h2>1. Rooting: An Introduction</h2>
             <div class="doc-note">
-                <p>Please be careful what apps you give root permissions to. Root access can expose your device to data theft, financial loss, and unexpected instability.</p>
+                <p>Please be careful what apps you give <strong>Root Permissions</strong> to. Root access can expose your device to <strong>Data Theft</strong>, <strong>Financial Loss</strong>, and unexpected instability.</p>
             </div>
 
             <h3>What is Rooting?</h3>
-            <p>Rooting an Android device means gaining full administrative control over the system, similar to an administrator account on a computer.</p>
+            <p><strong>Rooting</strong> an Android device means gaining full <strong>Administrative Control</strong> over the system, similar to an administrator account on a computer.</p>
 
             <h3>Pros of Rooting</h3>
             <ul>
-                <li>Bloatware removal and system-level customization</li>
-                <li>System-wide adblocking and deep theming</li>
-                <li>Full backups and advanced performance tweaks</li>
+                <li><strong>Bloatware Removal</strong> and system-level customization</li>
+                <li><strong>System-Wide Adblocking</strong> and deep theming</li>
+                <li><strong>Full Backups</strong> and advanced performance tweaks</li>
             </ul>
 
             <h3>Cons of Rooting</h3>
             <ul>
-                <li>Warranty loss and reduced official support</li>
-                <li>Higher security risk and data loss exposure</li>
-                <li>Risk of soft-bricking or hard-bricking the device</li>
+                <li><strong>Warranty Loss</strong> and reduced official support</li>
+                <li><strong>Higher Security Risk</strong> and data loss exposure</li>
+                <li>Risk of <strong>Soft-Bricking</strong> or <strong>Hard-Bricking</strong> the device</li>
             </ul>
 
             <h3>What is a Bootloader?</h3>
-            <p>The bootloader is the first software that starts the device and decides which operating system image to load. It is usually locked to protect the phone from unauthorized changes.</p>
-
-            <h3>What is Bricking?</h3>
-            <p>Bricking means a device becomes non-functional due to failed software tampering or a broken firmware flash.</p>
+            <p>The <strong>Bootloader</strong> is the first software that starts the device and decides which operating system image to load. It is usually locked to protect the phone from unauthorized changes.</p>
 
             <h2>2. Unlocking the Bootloader</h2>
             <div class="doc-note">
-                <p>This process usually wipes user data. Back up important files before continuing.</p>
+                <p>This process usually <strong>Wipes User Data</strong>. Back up important files before continuing.</p>
             </div>
 
             <h3>Fastboot Method</h3>
-            <p><strong>Step 1 :</strong> Reboot the phone into bootloader mode.</p>
+            <p><strong>Step 1 :</strong> Reboot the phone into <strong>Bootloader Mode</strong>.</p>
             <pre><code>adb reboot bootloader</code></pre>
 
-            <p><strong>Step 2 :</strong> Unlock the bootloader.</p>
+            <p><strong>Step 2 :</strong> <strong>Unlock the Bootloader</strong>.</p>
             <pre><code>fastboot flashing unlock</code></pre>
 
-            <p><strong>Step 2.1 :</strong> If your device uses an older command set, try the fallback method.</p>
+            <p><strong>Step 2.ALT :</strong> If your device uses an older command set, try the <strong>Fallback Method</strong>.</p>
             <pre><code>fastboot oem unlock</code></pre>
 
             <h3>MTKClient for MTK Devices</h3>
-            <p>Use this only if your device is compatible and you understand the risks. It can bypass some locked MediaTek protections but may also trigger dm-verity corruption.</p>
+            <p>Use this only if your device is a <strong>MediaTek</strong> device and you understand the risks. It exploits vulnerabilities in <strong>BROM Mode</strong> and works well on older chips. <strong>DO NOT USE on Newer Devices.</strong></p>
 
-            <p><strong>Step 1 :</strong> Dump vbmeta</p>
-            <pre><code>python mtk.py r vbmeta_a,vbmeta_b vbmeta_a.img,vbmeta_b.img<br>
-python mtk.py r vbmeta vbmeta.img</code></pre>
+            <p><strong>Step 1 :</strong> <strong>Dump vbmeta</strong>.</p>
+            <p><strong>If Device uses A/B Slots :</strong></p>
+            <pre><code>python mtk.py r vbmeta_a,vbmeta_b vbmeta_a.img,vbmeta_b.img</code></pre>
+            <p><strong>If Device uses a Single Slot :</strong></p>
+            <pre><code>python mtk.py r vbmeta vbmeta.img</code></pre>
 
-            <p><strong>Step 2 :</strong> Unlock the bootloader</p>
+            <p><strong>Step 2 :</strong> <strong>Unlock the Bootloader</strong>.</p>
             <pre><code>python mtk.py da seccfg unlock</code></pre>
 
-            <p><strong>Step 3 :</strong> Disable dm-verity</p>
+            <p><strong>Step 3 :</strong> <strong>Disable dm-verity</strong>.</p>
             <pre><code>python mtk.py da vbmeta 3</code></pre>
 
-            <p><strong>Step 4 :</strong> Erase userdata</p>
+            <p><strong>Step 4 :</strong> <strong>Erase userdata</strong>.</p>
             <pre><code>python mtk.py e metadata,userdata</code></pre>
 
-            <p><strong>Step 5 :</strong> Reboot device</p>
+            <p><strong>Step 5 :</strong> <strong>Reboot Device</strong>.</p>
             <pre><code>python mtk.py reset</code></pre>
 
             <h2>3. Rooting Methods</h2>
             <h3>Magisk</h3>
-            <p>Patch the stock <code>boot.img</code> or <code>init_boot.img</code> with Magisk and flash it. This remains the most widely supported option for many devices.</p>
-
+            <p>Patch the stock <code>boot.img</code> or <code>init_boot.img</code> with <strong>Magisk</strong> and flash it. This remains the most widely supported option for many devices.</p>
             <p><strong>Flash to Active Slot:</strong></p>
-            <pre><code>fastboot flash boot_a patched.img<br>
-fastboot flash init_boot_a patched.img</code></pre>
+
+            <p><strong>If Device uses /boot only :</strong></p>
+            <pre><code>fastboot flash boot_a patched.img</code></pre>
+        
+            <p><strong>If Device uses /init_boot &amp; /boot :</strong></p>
+            <pre><code>fastboot flash init_boot_a patched.img</code></pre>
 
             <p><strong>Flash to Inactive Slot (If Needed):</strong></p>
-            <pre><code>fastboot flash boot_b patched.img<br>
-fastboot flash init_boot_b patched.img</code></pre>
+
+            <p><strong>If Device uses /boot only :</strong></p>
+            
+            <pre><code>fastboot flash boot_b patched.img</code></pre>
+
+            <p><strong>If Device uses /init_boot &amp; /boot :</strong></p>
+            <pre><code>fastboot flash init_boot_b patched.img</code></pre>
 
             <p><strong>For Older Devices:</strong></p>
             <pre><code>fastboot flash boot patched.img</code></pre>
 
-            <h3>KernelSU</h3>
-            <p>KernelSU works well on supported devices with a compatible kernel. It is often preferred when strong stealth and systemless operation are needed.</p>            
+            <h3>KernelSU &amp; Its Forks</h3>
+            <p><strong>KernelSU</strong> works well on supported devices with a compatible kernel. It is often preferred when strong stealth and systemless operation are needed.</p>
             <p><strong>Flash to Active Slot:</strong></p>
-            <pre><code>fastboot flash boot_a patched.img<br>
-fastboot flash init_boot_a patched.img</code></pre>
+
+            <p><strong>If Device uses /boot only :</strong></p>
+            <pre><code>fastboot flash boot_a patched.img</code></pre>
+
+            <p><strong>If Device uses /init_boot &amp; /boot :</strong></p>
+            <pre><code>fastboot flash init_boot_a patched.img</code></pre>
 
             <p><strong>Flash to Inactive Slot (If Needed):</strong></p>
-            <pre><code>fastboot flash boot_b patched.img<br>
-fastboot flash init_boot_b patched.img</code></pre>
+
+            <p><strong>If Device uses /boot only :</strong></p>
+            <pre><code>fastboot flash boot_b patched.img</code></pre>
+
+            <p><strong>If Device uses /init_boot &amp; /boot :</strong></p>
+            <pre><code>fastboot flash init_boot_b patched.img</code></pre>
 
             <p><strong>For Older Devices:</strong></p>
             <pre><code>fastboot flash boot patched.img</code></pre>
 
             <h3>APatch</h3>
-            <p>APatch is another kernel-based option. Check compatibility carefully because not every device is supported.</p>
+            <p><strong>APatch</strong> is another kernel-based option. Check compatibility carefully because not every device is supported.</p>
             <p><strong>Flash to Active Slot:</strong></p>
             <pre><code>fastboot flash boot_a patched.img</code></pre>
 
@@ -162,11 +171,15 @@ fastboot flash init_boot_b patched.img</code></pre>
             <p><strong>For Older Devices:</strong></p>
             <pre><code>fastboot flash boot patched.img</code></pre>
 
-            <h2>4. Root Hiding Modules</h2>
-            <p>Root hiding tools can help reduce detection by banking apps and some games, but they should be used carefully and only after the device is already rooted.</p>
+            <h2>4. Root Hiding Modules (Ever Evolving)</h2>
+            <p><strong>Root Hiding Tools</strong> can help reduce detection by banking apps and some games, but they should be used carefully and only after the device is already rooted.</p>
 
-            <h3>1. Tricky Store (Closed Source, recommended)</h3>
-            <p>This module spoofs hardware-backed attestation by injecting a valid <code>KeyBox.xml</code>. When combined with the Tricky Addon and its WebUI, the process is easier.</p>
+            
+            <h3>1. Tricky Store (Closed Source, Very Fiddly)</h3>
+            <p>This module spoofs <strong>Hardware-Backed Attestation</strong> by injecting a valid <code>KeyBox.xml</code>. When combined with the Tricky Addon and its WebUI, the process is easier.</p>
+            <p><strong>NOTE :</strong> As of recent updates, Tricky Addon is ad-filled in the WebUI and doesn't work reliably.</p>
+                
+            <p><strong>INFO :</strong> Scroll down to use <strong>Tricky Store OSS</strong>, which has the exact same features.</p>
 
             <p><strong>Step 1 :</strong> Obtain the module zip files for Tricky Store and Tricky Addon and flash them via your recovery.</p>
 
@@ -174,32 +187,37 @@ fastboot flash init_boot_b patched.img</code></pre>
 
             <p><strong>Step 3 :</strong> In the WebUI, select the target apps and tap <strong>Set Valid Keybox</strong>.</p>
 
-            <p>Links:</p>
+            <p><strong>Links:</strong></p>
             <ul>
-                <li><a class="module-link" href="https://github.com/5ec1cff/TrickyStore">Tricky Store</a></li>
-                <li><a class="module-link" href="https://github.com/KOWX712/Tricky-Addon-Update-Target-List">Tricky Addon</a></li>
+                <li><a class="module-link" href="https://github.com/5ec1cff/TrickyStore">Tricky Store (Closed Source)</a></li>
+                <li><a class="module-link" href="https://github.com/KOWX712/Tricky-Addon-Update-Target-List">Tricky Addon (Not Recommended)</a></li>
+                <li><a class="module-link" href="https://github.com/beakthoven/TrickyStoreOSS">Tricky Store OSS (Better Alternative)</a></li>
             </ul>
 
-            <h3>2. Shamiko (Closed Source)</h3>
-            <p>Shamiko hides root traces and can help fake a locked bootloader status for apps that check for root or Zygisk. Use only trusted builds.</p>
+            <h3>2. Shamiko (Closed Source, Recommended for Now)</h3>
+            <p><strong>Shamiko</strong> hides root traces and can help fake a locked bootloader status for apps that check for root or Zygisk.</p>
 
-            <p><strong>Step :</strong> Install the Shamiko module via your Magisk or module manager and configure it per the module's README.</p>
+            <p><strong>NOTE :</strong> The LSPosed Team has stopped developing Shamiko since 2025.</p>
 
-            <p>Link: <a class="module-link" href="https://github.com/LSPosed/LSPosed.github.io/releases/">Shamiko (releases)</a></p>
+            <p><strong>Step 1 :</strong> Install the Shamiko module via your Magisk or module manager and configure it per the module's README.</p>
 
-            <h3>3. Play Integrity Fix (for custom ROM users)</h3>
-            <p>These modules assign a valid fingerprint or otherwise patch integrity checks systemlessly. Flash one compatible module and use its action UI to apply fixes.</p>
+            <p><strong>Link:</strong> <a class="module-link" href="https://github.com/LSPosed/LSPosed.github.io/releases/">Shamiko (Closed Source)</a></p>
 
-            <p><strong>Step :</strong> Flash a Play Integrity module and follow its instructions in the module UI.</p>
+            <h3>3. Play Integrity Fix (Safer Method)</h3>
+            <p>These modules assign a valid fingerprint or otherwise patch <strong>Integrity Checks</strong> systemlessly. Flash one compatible module and use its action UI to apply fixes.</p>
 
-            <p>Links:</p>
+            <p><strong>NOTE :</strong> Update your fingerprint from time to time!</p>
+
+            <p><strong>Step 1 :</strong> Flash a Play Integrity module and run its action in the Modules menu.</p>
+
+            <p><strong>Links:</strong></p>
             <ul>
                 <li><a class="module-link" href="https://github.com/osm0sis/PlayIntegrityFork">Play Integrity Fork</a></li>
                 <li><a class="module-link" href="https://github.com/KOWX712/PlayIntegrityFix">Play Integrity Fix</a></li>
             </ul>
 
-            <h3>Open-source alternatives</h3>
-            <p>If you prefer fully open-source solutions, consider these community projects — they may require additional setup and are not always feature-parity with closed-source variants.</p>
+            <h3>Open-Source Alternatives</h3>
+            <p>If you prefer fully open-source solutions, here are some alternatives that can help with <strong>Root Hiding</strong> and <strong>Integrity Spoofing</strong>!</p>
             <ul>
                 <li><a class="module-link" href="https://github.com/JingMatrix/TEESimulator">TEESimulator</a></li>
                 <li><a class="module-link" href="https://github.com/MhmRdd/NoHello">NoHello</a></li>
@@ -233,7 +251,7 @@ fastboot flash init_boot_b patched.img</code></pre>
 
     <div id="footer"></div>
 
-    <script src="../js/main.js?effects=25"></script>
+    <script src="../js/main.js?effects=26"></script>
     <script src="../js/site-settings.js?settings=26"></script>
 </body>
 

@@ -196,12 +196,18 @@
     transition:.2s;
     margin:6px 8px 6px 0;
     border:1px solid var(--card-border);
-}@media (hover: hover) {
+}
 
+@media (hover: hover) {
 .module-link:hover{
     text-decoration:underline;
     text-underline-offset:4px;
 }
+}
+
+.root-checker-source-link {
+    text-decoration: underline;
+    text-underline-offset: 3px;
 }
 
 .rooting-content ul,

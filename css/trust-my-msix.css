@@ -101,6 +101,10 @@
     gap: 14px;
 }
 
+.tmm-features > li {
+    margin-bottom: 0;
+}
+
 .tmm-features li span {
     margin-left: 5px;
 }
@@ -112,6 +116,18 @@
 
 .tmm-section .video-player {
     margin: 30px 0 45px;
+}
+
+.tmm-usage pre {
+    margin: 10px 0;
+}
+
+.tmm-usage .tmm-media {
+    margin-block: 20px;
+}
+
+.tmm-usage .tmm-media > .video-player {
+    margin: 0;
 }
 
 

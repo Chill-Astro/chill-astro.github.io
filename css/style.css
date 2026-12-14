@@ -2140,6 +2140,14 @@ html body .video-player__fullscreen {
     border-bottom-right-radius:0 !important;
 }
 
+pre.copyable-command::before {
+    content: "~ $";
+    display: inline-block;
+    margin-right: .65em;
+    color: var(--muted);
+    user-select: none;
+}
+
 .command-box .command-copy-wrapper{
     flex:1 1 auto;
 }

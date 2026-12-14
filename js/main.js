@@ -179,7 +179,7 @@ function attachDownloadModalEvents() {
 
 function handleProjectDownloadClick(event) {
 
-    const button = event.target.closest(".project-download");
+    const button = event.target.closest(".project-download, [data-project-download]");
 
     if (!button)
         return;
@@ -191,7 +191,7 @@ function handleProjectDownloadClick(event) {
         "tmm-download": "trustMyMsix"
     };
 
-    const project = button.dataset.project || projects[button.id];
+    const project = button.dataset.projectDownload || button.dataset.project || projects[button.id];
 
     if (!project)
         return;
