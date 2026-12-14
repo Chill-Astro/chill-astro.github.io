@@ -2483,10 +2483,27 @@ html.effects-blur body.jai-hind-page .error-shell {
 .site-settings-description { margin: 0 0 .7rem; color: var(--muted); font-size: .82rem; line-height: 1.5; }
 .site-setting-row { display: flex; align-items: center; justify-content: space-between; gap: 1rem; min-height: 54px; padding: .7rem 0; border-top: 1px solid color-mix(in srgb, var(--text) 10%, transparent); cursor: pointer; }
 .site-setting-row span { font-size: .92rem; font-weight: 600; }
+.site-setting-row .site-setting-label { display: inline-flex; flex: 1; align-items: center; justify-content: space-between; gap: .75rem; min-width: 0; }
+.site-setting-row .site-setting-label--lite { justify-content: flex-start; }
+.site-setting-badges { display: inline-flex; flex: 0 0 auto; align-items: center; gap: .3rem; }
+.site-setting-badge { display: inline-flex; width: 20px; height: 20px; align-items: center; justify-content: center; border-radius: 4px; color: #fff; font-style: normal; }
+.site-setting-badge svg { display: block; width: 14px; height: 14px; }
+.site-settings-legend { margin: .25rem 0 .45rem; color: var(--muted); font-size: .72rem; line-height: 1.55; }
+.site-settings-legend p { color: inherit; font-size: inherit; line-height: inherit; }
+.site-settings-device-legend { display: flex; align-items: center; gap: .3rem; }
+.site-settings-device-legend svg { width: 15px; height: 15px; }
+.site-settings-impact-legend { display: flex; flex-wrap: wrap; column-gap: .85rem; }
+.site-settings-impact-legend > span { display: inline-flex; align-items: center; gap: .25rem; }
+.site-settings-impact-swatch { display: inline-block; width: 9px; height: 9px; border-radius: 2px; }
+.impact-green { background-color: #2f9e54; }
+.impact-yellow { background-color: #d3a91e; }
+.impact-orange { background-color: #e27b24; }
+.impact-red { background-color: #d94444; }
 .site-setting-row input { width: 19px; height: 19px; margin: 0; accent-color: #000; cursor: pointer; }
 @media (prefers-color-scheme: dark) {
     .site-setting-row input { accent-color: #fff; }
 }
+.site-setting-row .site-setting-badges { font-size: inherit; font-weight: inherit; }
 .site-setting-row.is-disabled { opacity: .4; cursor: not-allowed; }
 .site-setting-row.is-disabled input { cursor: not-allowed; }
 .site-settings-build {

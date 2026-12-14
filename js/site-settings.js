@@ -1,4 +1,6 @@
 (() => {
+    const repoDataURL = new URL("../assets/data/repo-data.json", document.currentScript?.src || location.href);
+    let settingsBuildPromise;
     const cookieName = "site_settings";
     const savedCookie = document.cookie.split(";").map(value => value.trim())
         .find(value => value.startsWith(`${cookieName}=`));
@@ -218,6 +220,38 @@
         document.cookie = `${cookieName}=${initialBits}; Max-Age=31536000; Path=/; SameSite=Lax${secure}`;
     }
 
+    function settingBadges(desktopImpact, mobileImpact) {
+        const icons = {
+            desktop: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="13" rx="2"></rect><path d="M8 21h8M12 17v4"></path></svg>',
+            mobile: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="1" width="17" height="22" rx="3"></rect><path d="M10 19.5h4"></path></svg>'
+        };
+        const descriptions = {
+            green: "No / Very Minimal Impact",
+            yellow: "Low Impact",
+            orange: "Medium Impact",
+            red: "Very High Impact on Wrong Devices"
+        };
+        const badge = (device, impact) =>
+            `<i class="site-setting-badge impact-${impact}" title="${device === "desktop" ? "PC" : "Mobile"}: ${descriptions[impact]}">${icons[device]}</i>`;
+        return `<span class="site-setting-badges">${badge("desktop", desktopImpact)}${badge("mobile", mobileImpact)}</span>`;
+    }
+
+    function loadSettingsBuild() {
+        if (!settingsBuildPromise) {
+            settingsBuildPromise = fetch(repoDataURL, { cache: "no-cache" }).then(response => {
+                if (!response.ok) throw new Error(`repo-data.json request failed with status ${response.status}`);
+                return response.json();
+            }).then(data => {
+                const build = data?.siteSettings?.build;
+                if (typeof build !== "string" || !build.trim()) {
+                    throw new Error("repo-data.json is missing siteSettings.build");
+                }
+                return build.trim();
+            });
+        }
+        return settingsBuildPromise;
+    }
+
     function buildModal() {
         if (overlay) return overlay;
         overlay = document.createElement("div");
@@ -226,18 +260,32 @@
         overlay.innerHTML = `
             <section class="download-dialog site-settings-dialog" role="dialog" aria-modal="true" aria-labelledby="site-settings-title">
                 <div class="dialog-header">
-                    <h2 id="site-settings-title">Settings <span class="site-settings-build">b240</span></h2>
+                    <h2 id="site-settings-title">Settings <span class="site-settings-build">Loading version...</span></h2>
                     <button class="dialog-close" type="button" aria-label="Close settings">✕</button>
                 </div>
                 <div class="dialog-body site-settings-body">
-                    <p class="site-settings-description">Toggle Heavy Visual Effects from here if Performance is Bad on VM / Mobile Device or you are Experiencing Lag.
-                    <br><br>Lite Mode disables ALL Visual Effects and "Chill-Astro-ness" for Maximum Performance even if it Looks Trash. </p>
-                    <label class="site-setting-row"><span>Gaussian Blur</span><input type="checkbox" data-setting="blur"></label>
-                    <label class="site-setting-row"><span>Homepage Saturn Animation</span><input type="checkbox" data-setting="saturn"></label>
-                    <label class="site-setting-row"><span>Scroll &amp; Entrance Animations</span><input type="checkbox" data-setting="scrollAnimations"></label>
-                    <label class="site-setting-row"><span>Click Sounds</span><input type="checkbox" data-setting="clickSounds"></label>
-                    <label class="site-setting-row"><span>Custom Font</span><input type="checkbox" data-setting="customFont"></label>
-                    <label class="site-setting-row"><span class="site-setting-label">Lite Mode <small class="site-setting-warning">NOT RECOMMENDED</small></span><input type="checkbox" data-setting="lite"></label>
+                    <p class="site-settings-description">Toggle Heavy Visual Effects from here if you are Experiencing Lag. Lite Mode is a LAST RESORT for Maximum Performance. </p>
+                    <div class="site-settings-legend" aria-label="Setting impact legend">
+                        <p class="site-settings-device-legend">
+                            Symbol :
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="13" rx="2"></rect><path d="M8 21h8M12 17v4"></path></svg>
+                            : PC &nbsp;|&nbsp;
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="1" width="17" height="22" rx="3"></rect><path d="M10 19.5h4"></path></svg>
+                            : Mobile
+                        </p>
+                        <p class="site-settings-impact-legend">
+                            <span><i class="site-settings-impact-swatch impact-green"></i> Green: No / Very Minimal Impact</span>
+                            <span><i class="site-settings-impact-swatch impact-yellow"></i> Yellow: Low Impact</span>
+                            <span><i class="site-settings-impact-swatch impact-orange"></i> Orange: Medium Impact</span>
+                            <span><i class="site-settings-impact-swatch impact-red"></i> Red: Very High Impact on Wrong Devices</span>
+                        </p>
+                    </div>
+                    <label class="site-setting-row"><span class="site-setting-label">Gaussian Blur${settingBadges("green", "red")}</span><input type="checkbox" data-setting="blur"></label>
+                    <label class="site-setting-row"><span class="site-setting-label">Homepage Saturn Animation${settingBadges("green", "orange")}</span><input type="checkbox" data-setting="saturn"></label>
+                    <label class="site-setting-row"><span class="site-setting-label">Scroll &amp; Entrance Animations${settingBadges("green", "yellow")}</span><input type="checkbox" data-setting="scrollAnimations"></label>
+                    <label class="site-setting-row"><span class="site-setting-label">Click Sounds${settingBadges("green", "green")}</span><input type="checkbox" data-setting="clickSounds"></label>
+                    <label class="site-setting-row"><span class="site-setting-label">Custom Font${settingBadges("green", "green")}</span><input type="checkbox" data-setting="customFont"></label>
+                    <label class="site-setting-row"><span class="site-setting-label site-setting-label--lite">Lite Mode <small class="site-setting-warning">NOT RECOMMENDED</small></span><input type="checkbox" data-setting="lite"></label>
                 </div>
             </section>`;
         document.body.append(overlay);
@@ -253,8 +301,16 @@
         return overlay;
     }
 
-    function openModal(button) {
+    async function openModal(button) {
         const modal = buildModal();
+        let build;
+        try {
+            build = await loadSettingsBuild();
+        } catch (error) {
+            console.error("Failed to load the settings build from repo-data.json.", error);
+            build = "Version unavailable";
+        }
+        modal.querySelector(".site-settings-build").textContent = build;
         window.clearTimeout(closeTimer);
         previousFocus = button;
         button.setAttribute("aria-expanded", "true");
