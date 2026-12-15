@@ -4,7 +4,7 @@
     "Author": "Chill-Astro Software",
     "Version": "1.0",
     "Description": "Calculate GST Amount and Total Price",
-    "Repo": "https://github.com/Chill-Astro/Lamina-Modules-Repo"
+    "Repo": "https://chill-astro.github.io/lamina-modules-repo/"
   },
   "UI": {
     "Formula": "Total = Price + (Price * GST%)",

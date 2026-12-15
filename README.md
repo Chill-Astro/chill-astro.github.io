@@ -31,6 +31,7 @@
 - Home ([/](https://chill-astro.github.io/))
 - About ([/about/](https://chill-astro.github.io/about/))
 - Lamina Calculator ([/lamina-calculator/](https://chill-astro.github.io/lamina-calculator/))
+- Lamina &#x2726; Modules Repo ([/lamina-modules-repo/](https://chill-astro.github.io/lamina-modules-repo/))
 - FOSS Root Checker ([/foss-root-checker/](https://chill-astro.github.io/foss-root-checker/))
 - FOSS Volume Booster ([/foss-volume-booster/](https://chill-astro.github.io/foss-volume-booster/))
 - Trust My MSIX ([/trust-my-msix/](https://chill-astro.github.io/trust-my-msix/))
