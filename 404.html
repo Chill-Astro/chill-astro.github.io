@@ -16,7 +16,8 @@
             const route = location.pathname.slice(directoryPrefix.length).replace(/\/+$/, "");
             const path = route.split("/").map(decodeURIComponent).join("/");
             const directoryUrl = new URL(directoryPrefix, location.origin);
-            directoryUrl.searchParams.set("path", path);
+            const readablePath = `/${path.split("/").map(encodeURIComponent).join("/")}`;
+            directoryUrl.search = `?path=${readablePath}`;
             location.replace(directoryUrl.href);
         })();
     </script>

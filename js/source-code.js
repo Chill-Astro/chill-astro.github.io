@@ -91,7 +91,7 @@
             number.textContent = String(index + 1);
             const code = document.createElement("code");
             code.className = "source-code-preview-content";
-            if (extension === "json" || extension === "jsonc") {
+            if (extension === "json" || extension === "jsonc" || extension === "lamina") {
                 highlightJsonLine(line, code);
             } else {
                 code.textContent = line || " ";
@@ -132,7 +132,7 @@
         const videoTypes = new Set(["m4v", "mov", "mp4", "ogv", "webm"]);
         const audioTypes = new Set(["aac", "flac", "m4a", "mp3", "oga", "ogg", "wav"]);
         const textTypes = new Set([
-            "bash", "bat", "c", "cc", "cfg", "conf", "cpp", "cs", "css", "csv", "cxx", "go", "h", "hpp",
+            "bash", "bat", "c", "cc", "cfg", "conf", "cpp", "cs", "css", "csv", "cxx", "go", "h", "hpp", "lamina",
             "html", "htm", "ini", "java", "js", "json", "jsonc", "jsx", "log", "md", "mjs", "py",
             "ps1", "psm1", "sh", "sql", "svg", "toml", "ts", "tsx", "txt", "xml", "yaml", "yml",
             "webmanifest", "nojekyll", "gitignore", "license", "dockerfile", "makefile"
@@ -253,6 +253,7 @@
             path = route
                 ? route.split("/").map(decodeURIComponent).join("/")
                 : query.get("path") || "";
+            path = path.replace(/^\/+/, "");
         } catch {
             throw new Error("Invalid directory path.");
         }
@@ -265,9 +266,10 @@
     }
 
     function directoryUrl(path) {
-        if (!path) return new URL(directoryBase);
-        const segments = path.split("/").map(encodeURIComponent).join("/");
-        return new URL(`${directoryBase.pathname}${segments}`, location.origin);
+        const url = new URL(directoryBase);
+        const readablePath = `/${path.split("/").map(encodeURIComponent).join("/")}`;
+        url.search = `?path=${readablePath}`;
+        return url;
     }
 
     function renderBreadcrumbs(path) {
