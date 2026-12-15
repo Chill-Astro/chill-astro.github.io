@@ -713,7 +713,7 @@ async function loadComponent(id, file) {
 
     try {
         const componentName = file.replace(/^components\//, "");
-        const response = await fetch(new URL(componentName, componentsBaseURL));
+        const response = await fetch(new URL(componentName, componentsBaseURL), { cache: "no-cache" });
         if (!response.ok) throw new Error(`HTTP ${response.status}`);
 
         targetElement.innerHTML = await response.text();

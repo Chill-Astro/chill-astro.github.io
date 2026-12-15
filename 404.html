@@ -8,6 +8,18 @@
     <meta name="description" content="Page not found — Chill-Astro Software 404 error.">
     <link rel="stylesheet" href="/css/404.css?v=3">
     <link rel="stylesheet" href="/css/style.css?interface=155">
+    <script>
+        (() => {
+            const directoryPrefix = "/src/";
+            if (!location.pathname.startsWith(directoryPrefix) || location.pathname === directoryPrefix) return;
+
+            const route = location.pathname.slice(directoryPrefix.length).replace(/\/+$/, "");
+            const path = route.split("/").map(decodeURIComponent).join("/");
+            const directoryUrl = new URL(directoryPrefix, location.origin);
+            directoryUrl.searchParams.set("path", path);
+            location.replace(directoryUrl.href);
+        })();
+    </script>
 </head>
 <body class="error-404-page">
     <main class="error-shell project-card">

@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Browse and download files from Chill-Astro Software directories.">
+    <link rel="canonical" href="https://chill-astro.github.io/src/">
+    <link rel="icon" type="image/webp" href="../assets/images/tabicon.webp">
+    <link rel="stylesheet" href="../css/style.css?interface=157">
+    <link rel="stylesheet" href="../css/source-code.css?v=11">
+    <title>Source Code | Chill-Astro Software</title>
+</head>
+<body class="directory-page">
+    <div id="header"></div>
+
+    <main class="directory-shell">
+        <p class="directory-eyebrow">CHILL-ASTRO / SOURCE CODE</p>
+        <h1>Source Code</h1>
+        <p class="directory-description">Browse real repository directories and download their files.</p>
+
+        <nav class="directory-breadcrumbs" aria-label="Directory path" id="directory-breadcrumbs"></nav>
+
+        <div class="directory-toolbar">
+            <div class="directory-search">
+                <svg class="directory-search-icon" viewBox="0 0 24 24" aria-hidden="true">
+                    <circle cx="10.8" cy="10.8" r="6.3"></circle>
+                    <path d="m15.4 15.4 4.1 4.1"></path>
+                </svg>
+                <input id="directory-search" type="search" placeholder="Search this directory" aria-label="Filter files" autocomplete="off">
+            </div>
+            <span class="directory-count" id="directory-count"></span>
+        </div>
+
+        <p class="directory-status" id="directory-status" role="status" aria-live="polite">Loading directory…</p>
+        <ul class="directory-list" id="directory-list" aria-label="Directory contents"></ul>
+
+        <div class="directory-footer">
+            <a href="/" class="directory-home-button primary-btn site-button site-button--primary">
+                <svg class="directory-home-icon" viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M19 12H5m7 7-7-7 7-7"></path>
+                </svg>
+                <span>Return Home</span>
+            </a>
+        </div>
+    </main>
+
+    <div id="footer"></div>
+
+    <script src="../js/main.js?effects=27"></script>
+    <script src="../js/site-settings.js?settings=26"></script>
+    <script src="../js/source-code.js?v=11"></script>
+</body>
+</html>

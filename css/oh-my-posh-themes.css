@@ -86,6 +86,11 @@
 
 }
 
+#terminal-bubbly .terminal-segment.is-filled.terminal-segment--pill{
+    min-height:1.35em;
+    padding:.02em .8em;
+}
+
 .theme-description{
 
     width:100%;
@@ -389,7 +394,7 @@ html body .omp-page .theme-description .primary-btn.site-button:active {
     padding:0;
     overflow:hidden;
     border:1px solid var(--line, var(--card-border));
-    border-radius:12px;
+    border-radius:var(--ui-radius, 8px);
     background:var(--surface);
     color:var(--text);
     box-shadow:var(--shadow);
@@ -399,6 +404,7 @@ html body .omp-page .theme-description .primary-btn.site-button:active {
 }
 
 .minima-code-layer.is-open .minima-code-dialog{ opacity:1; transform:translate(-50%,-50%); }
+
 
 html.effects-blur .minima-code-layer{
     background:color-mix(in srgb,var(--bg) 38%,transparent);

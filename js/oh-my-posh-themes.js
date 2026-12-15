@@ -609,7 +609,6 @@ function initOhMyPoshPage() {
     if (!document.querySelector(".omp-page")) return;
 
     loadTerminalPreviews();
-    initMinimaCodeDialog();
     initThemeDropdownAnimations();
 
 }

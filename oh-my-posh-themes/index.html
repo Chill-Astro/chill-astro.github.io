@@ -31,8 +31,9 @@
 
     <link rel="icon" type="image/webp" href="../assets/images/tabicon.webp">
     <link rel="stylesheet" href="../css/terminal-preview.css?v=35">
-    <link rel="stylesheet" href="../css/oh-my-posh-themes.css?v=29">
+    <link rel="stylesheet" href="../css/oh-my-posh-themes.css?v=33">
     <link rel="stylesheet" href="../css/style.css?interface=157">
+    <link rel="stylesheet" href="../css/source-code.css?v=11">
 </head>
 
 <script type="application/ld+json">
@@ -158,7 +159,8 @@
                 <div class="theme-actions theme-actions--left">
                     <button type="button"
                         class="primary-btn site-button site-button--primary"
-                        data-open-minima-code>
+                        data-file-preview-url="/assets/omp-themes/Minima.omp.json"
+                        data-file-preview-name="Minima.omp.json">
                         <svg class="show-code-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
                             <path d="m8 6-6 6 6 6M16 6l6 6-6 6m-3-15-2 18" />
                         </svg>
@@ -198,7 +200,9 @@
                 </details>
 
                 <div class="theme-actions theme-actions--left">
-                    <button type="button" class="primary-btn site-button site-button--primary" data-open-maxima-code>
+                    <button type="button" class="primary-btn site-button site-button--primary"
+                        data-file-preview-url="/assets/omp-themes/Maxima.omp.json"
+                        data-file-preview-name="Maxima.omp.json">
                         <svg class="show-code-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
                             <path d="m8 6-6 6 6 6M16 6l6 6-6 6m-3-15-2 18" />
                         </svg>
@@ -236,7 +240,9 @@
                 </details>
 
                 <div class="theme-actions theme-actions--left">
-                    <button type="button" class="primary-btn site-button site-button--primary" data-open-bubbly-code>
+                    <button type="button" class="primary-btn site-button site-button--primary"
+                        data-file-preview-url="/assets/omp-themes/Bubbly.omp.json"
+                        data-file-preview-name="Bubbly.omp.json">
                         <svg class="show-code-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
                             <path d="m8 6-6 6 6 6M16 6l6 6-6 6m-3-15-2 18" />
                         </svg>
@@ -329,12 +335,11 @@
 
                 <div class="theme-actions theme-actions--left usage-guide-github-action">
                     <a class="primary-btn site-button site-button--primary"
-                        href="https://github.com/Chill-Astro/Custom-OMP-Themes"
-                        target="_blank" rel="noopener noreferrer">
+                        href="/src/?path=assets%2Fomp-themes">
                         <svg class="guide-link-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
-                            <path d="M14 4h6v6M20 4l-9 9M18 13v6H5V6h6" />
+                            <path d="M3 6.5A1.5 1.5 0 0 1 4.5 5H10l2 2h7.5A1.5 1.5 0 0 1 21 8.5v9a1.5 1.5 0 0 1-1.5 1.5h-15A1.5 1.5 0 0 1 3 17.5z" />
                         </svg>
-                        View on GitHub
+                        Open Themes Directory
                     </a>
                 </div>
             </div>
@@ -342,84 +347,13 @@
 
     </main>
 
-    <div class="minima-code-layer" id="minima-code-dialog" hidden>
-        <div class="minima-code-dialog minima-code-modal" role="dialog" aria-modal="true" aria-labelledby="minima-code-title" tabindex="-1">
-            <header class="minima-code-header">
-                <div>
-                    <h2 id="minima-code-title">Minima configuration</h2>
-                    <p>Oh My Posh theme JSON</p>
-                </div>
-                <button class="dialog-close minima-code-close" type="button" aria-label="Close code dialog" data-close-minima-code>&#x2715;</button>
-            </header>
-            <div class="minima-code-editor" tabindex="0" role="region" aria-label="Minima theme code">
-                <div class="minima-code-lines" data-minima-code-lines></div>
-            </div>
-            <footer class="minima-code-footer">
-                <span class="minima-code-status" aria-live="polite" data-minima-code-status></span>
-                <div class="minima-code-footer-actions">
-                    <button class="github-btn" type="button" data-copy-minima-code>
-                        <svg class="minima-code-action-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M16 8V5a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h2"/></svg>
-                        Copy
-                    </button>
-                    <button class="github-btn" type="button" data-download-minima-code>
-                        <svg class="minima-code-action-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 3v12m-5-5 5 5 5-5M4 17v3h16v-3"/></svg>
-                        Download
-                    </button>
-                </div>
-            </footer>
-        </div>
-    </div>
-
-    <div class="minima-code-layer" id="maxima-code-dialog" hidden>
-        <div class="minima-code-dialog minima-code-modal" role="dialog" aria-modal="true" aria-labelledby="maxima-code-title" tabindex="-1">
-            <header class="minima-code-header">
-                <div>
-                    <h2 id="maxima-code-title">Maxima configuration</h2>
-                    <p>Oh My Posh theme JSON</p>
-                </div>
-                <button class="dialog-close minima-code-close" type="button" aria-label="Close code dialog" data-close-maxima-code>&#x2715;</button>
-            </header>
-            <div class="minima-code-editor" tabindex="0" role="region" aria-label="Maxima theme code">
-                <div class="minima-code-lines" data-maxima-code-lines></div>
-            </div>
-            <footer class="minima-code-footer">
-                <span class="minima-code-status" aria-live="polite" data-maxima-code-status></span>
-                <div class="minima-code-footer-actions">
-                    <button class="github-btn" type="button" data-copy-maxima-code>Copy</button>
-                    <button class="github-btn" type="button" data-download-maxima-code>Download</button>
-                </div>
-            </footer>
-        </div>
-    </div>
-
-    <div class="minima-code-layer" id="bubbly-code-dialog" hidden>
-        <div class="minima-code-dialog minima-code-modal" role="dialog" aria-modal="true" aria-labelledby="bubbly-code-title" tabindex="-1">
-            <header class="minima-code-header">
-                <div>
-                    <h2 id="bubbly-code-title">Bubbly configuration</h2>
-                    <p>Oh My Posh theme JSON</p>
-                </div>
-                <button class="dialog-close minima-code-close" type="button" aria-label="Close code dialog" data-close-bubbly-code>&#x2715;</button>
-            </header>
-            <div class="minima-code-editor" tabindex="0" role="region" aria-label="Bubbly theme code">
-                <div class="minima-code-lines" data-bubbly-code-lines></div>
-            </div>
-            <footer class="minima-code-footer">
-                <span class="minima-code-status" aria-live="polite" data-bubbly-code-status></span>
-                <div class="minima-code-footer-actions">
-                    <button class="github-btn" type="button" data-copy-bubbly-code>Copy</button>
-                    <button class="github-btn" type="button" data-download-bubbly-code>Download</button>
-                </div>
-            </footer>
-        </div>
-    </div>
-
     <div id="footer"></div>
 
-    <script src="../js/main.js?effects=26"></script>
+    <script src="../js/main.js?effects=27"></script>
     <script src="../js/site-settings.js?settings=26"></script>
+    <script src="../js/source-code.js?v=11"></script>
     <script src="../js/terminal-preview.js?v=22"></script>
-    <script src="../js/oh-my-posh-themes.js?v=22"></script>
+    <script src="../js/oh-my-posh-themes.js?v=23"></script>
 
 </body>
 
