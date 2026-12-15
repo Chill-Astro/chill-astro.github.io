@@ -357,7 +357,14 @@ html body .source-code-preview-footer {
 .source-code-preview-close:focus-visible {
     color: var(--directory-text);
     background: transparent;
-    text-shadow: none;
+}
+
+@media (hover: hover) {
+    .source-code-preview-close:hover {
+        font-weight: 800;
+        text-shadow: 0 0 12px color-mix(in srgb, var(--text) 40%, transparent),
+            0 0 24px color-mix(in srgb, var(--text) 20%, transparent);
+    }
 }
 
 .source-code-preview-close { animation: none !important; transition: none !important; }
