@@ -1,17 +1,17 @@
 {
     "siteSettings": {
-    "build": "b251"
+    "build": "b252"
   },
   "lamina": {
-    "tag": "v11.28000.20.0",
+    "tag": "v11.28000.21.0",
     "downloads": {
-      "certificate": "https://github.com/Chill-Astro/Lamina-Calculator/releases/download/v11.28000.20.0/Lamina_11.28000.20.0_x64_arm64.cer",      
-      "msix_bundle": "https://github.com/Chill-Astro/Lamina-Calculator/releases/download/v11.28000.20.0/Lamina_11.28000.20.0_x64_arm64.msixbundle",
-      "setup": "https://github.com/Chill-Astro/Lamina-Calculator/releases/download/v11.28000.20.0/Setup.exe",
+      "certificate": "https://github.com/Chill-Astro/Lamina-Calculator/releases/download/v11.28000.21.0/Lamina_11.28000.21.0_x64_arm64.cer",      
+      "msix_bundle": "https://github.com/Chill-Astro/Lamina-Calculator/releases/download/v11.28000.21.0/Lamina_11.28000.21.0_x64_arm64.msixbundle",
+      "setup": "https://github.com/Chill-Astro/Lamina-Calculator/releases/download/v11.28000.21.0/Setup.exe",
       "uptodown": "https://lamina.en.uptodown.com/windows"
     },
       "sha256": {
-      "setup": "c5927617bd656f524a9d803316f3987c9a07d2624f74bac0b9a7dd2a06b9d4de"
+      "setup": "fffa0c93fd21de006e9d727e794c618ebeeb8d5a8d7861a394823deea224e7a6"
     }
   },
 
