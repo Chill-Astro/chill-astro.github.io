@@ -37,10 +37,8 @@
     const reducedMotionPreference = window.matchMedia("(prefers-reduced-motion: reduce)");
     const scrollRevealSelector = [
         "body.error-404-page > main",
-        "body > section",
+        "body > section:not(.projects):not(.additional-stuff)",
         "main > section",
-        ".project-card",
-        ".additional-card",
         ".feature-card",
         ".theme-showcase",
         ".eeg-app",
