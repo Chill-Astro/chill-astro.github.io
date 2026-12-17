@@ -103,8 +103,10 @@
     }
 
     function closeFilePreview() {
+        const wasOpen = previewLayer.classList.contains("is-open");
         previewRequest++;
         previewLayer.classList.remove("is-open");
+        if (wasOpen) window.playUiSound?.("dialogClose");
         window.clearTimeout(previewCloseTimer);
         previewCloseTimer = window.setTimeout(() => {
             previewLayer.hidden = true;
@@ -127,6 +129,7 @@
         }
 
         const request = ++previewRequest;
+        const wasOpen = previewLayer.classList.contains("is-open");
         const extension = name.includes(".") ? name.split(".").pop().toLowerCase() : name.toLowerCase();
         const imageTypes = new Set(["avif", "bmp", "gif", "jpeg", "jpg", "png", "svg", "webp"]);
         const videoTypes = new Set(["m4v", "mov", "mp4", "ogv", "webm"]);
@@ -149,6 +152,7 @@
         window.clearTimeout(previewCloseTimer);
         previewLayer.hidden = false;
         previewLayer.classList.remove("is-open");
+        if (!wasOpen) window.playUiSound?.("dialogOpen");
         void previewLayer.offsetWidth;
         requestAnimationFrame(() => {
             previewLayer.classList.add("is-open");

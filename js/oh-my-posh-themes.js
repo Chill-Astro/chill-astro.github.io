@@ -249,16 +249,20 @@ function initMinimaCodeDialog() {
 
     const opener = document.querySelector("[data-open-minima-code]");
     opener?.addEventListener("click", () => {
+        const wasOpen = !dialog.hidden;
         status.textContent = "";
         dialog.hidden = false;
+        if (!wasOpen) window.playUiSound?.("dialogOpen");
         requestAnimationFrame(() => {
             dialog.classList.add("is-open");
             dialog.querySelector(".minima-code-editor")?.focus();
         });
     });
     const closeCode = () => {
+        const wasOpen = !dialog.hidden;
         dialog.classList.remove("is-open");
         dialog.hidden = true;
+        if (wasOpen) window.playUiSound?.("dialogClose");
         opener?.focus();
     };
     dialog.querySelector("[data-close-minima-code]")?.addEventListener("click", closeCode);
@@ -325,13 +329,17 @@ function initMinimaCodeDialog() {
 
         const maximaOpener = document.querySelector("[data-open-maxima-code]");
         const closeMaxima = () => {
+            const wasOpen = !maximaDialog.hidden;
             maximaDialog.classList.remove("is-open");
             maximaDialog.hidden = true;
+            if (wasOpen) window.playUiSound?.("dialogClose");
             maximaOpener?.focus();
         };
         maximaOpener?.addEventListener("click", () => {
+            const wasOpen = !maximaDialog.hidden;
             maximaStatus.textContent = "";
             maximaDialog.hidden = false;
+            if (!wasOpen) window.playUiSound?.("dialogOpen");
             requestAnimationFrame(() => {
                 maximaDialog.classList.add("is-open");
                 maximaDialog.querySelector(".minima-code-editor")?.focus();
@@ -395,13 +403,17 @@ function initMinimaCodeDialog() {
     });
     const bubblyOpener = document.querySelector("[data-open-bubbly-code]");
     const closeBubbly = () => {
+        const wasOpen = !bubblyDialog.hidden;
         bubblyDialog.classList.remove("is-open");
         bubblyDialog.hidden = true;
+        if (wasOpen) window.playUiSound?.("dialogClose");
         bubblyOpener?.focus();
     };
     bubblyOpener?.addEventListener("click", () => {
+        const wasOpen = !bubblyDialog.hidden;
         bubblyStatus.textContent = "";
         bubblyDialog.hidden = false;
+        if (!wasOpen) window.playUiSound?.("dialogOpen");
         requestAnimationFrame(() => {
             bubblyDialog.classList.add("is-open");
             bubblyDialog.querySelector(".minima-code-editor")?.focus();
