@@ -50,9 +50,8 @@ function resolveTerminalColor(value, palette = {}) {
 
 // HTML owns the preview structure; callers send only the values and toggles.
 // Steps render in order immediately and accept command/output/prompt/color fields.
-// Blocks/segments mirror useful OMP layout fields; dynamic templates are resolved by the sender hook.
+// Blocks/segments mirror useful OMP layout fields.
 // Colors accept theme.<token>, p:<palette-name>, or CSS colors; blank is unset.
-// hooks.onStep and hooks.onComplete run after their matching render work.
 function createTerminalPreview(containerId, config = {}) {
     const container = document.getElementById(containerId);
     const template = document.getElementById("terminal-preview-template");
@@ -77,12 +76,9 @@ function createTerminalPreview(containerId, config = {}) {
     };
     const colorPalette = config.palette && typeof config.palette === "object" ? config.palette : {};
     const segmentTones = new Set(["text", "path", "accent", "accent-two", "error"]);
-    const resolveText = (segment, context) => {
+    const resolveText = segment => {
         if (segment.text !== undefined && segment.text !== null) return String(segment.text);
         if (segment.resolved !== undefined && segment.resolved !== null) return String(segment.resolved);
-        if (typeof segment.template === "string" && typeof config.hooks?.resolveTemplate === "function") {
-            return String(config.hooks.resolveTemplate(segment.template, segment, context) ?? "");
-        }
         return "";
     };
     const renderSegments = (receiver, segments = []) => {
@@ -232,9 +228,7 @@ function createTerminalPreview(containerId, config = {}) {
         linesReceiver.append(line);
         const output = appendOutput(step);
         if (output) linesReceiver.append(output);
-        if (typeof config.hooks?.onStep === "function") config.hooks.onStep({ step, index, line, output, preview });
     });
-    if (typeof config.hooks?.onComplete === "function") config.hooks.onComplete(preview);
 
     const initialPalette = terminalPalettes.some(item => item.id === values.palette) ? values.palette : "tokyo";
     preview.dataset.palette = initialPalette;

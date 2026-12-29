@@ -512,16 +512,13 @@ function loadTerminalPreviews() {
 
     createTerminalPreview("terminal-maxima", {
         blocks: maximaPromptBlocks(),
-        hooks: {
-            onComplete: preview => preview.classList.add("maxima-preview")
-        },
         steps: [
             { blocks: maximaPromptBlocks(), command: "sleep 1" },
             { blocks: maximaPromptBlocks({ showTime: true }), command: "touch grass", output: "touch grass : Command not found", outputForeground: "theme.error" },
             { blocks: maximaPromptBlocks({ isError: true }), command: "su", output: "Password: *****************" },
             { blocks: maximaPromptBlocks({ isRoot: true }), command: "" }
         ]
-    });
+    })?.classList.add("maxima-preview");
 
     const bubblyPromptBlocks = ({ isRoot = false, isError = false } = {}) => [{
         alignment: "left",

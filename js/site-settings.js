@@ -9,7 +9,7 @@
     const isMobile = hasSavedSettings
         ? savedBits[0] === "0" && savedBits[2] === "0"
         : window.matchMedia("(max-width: 700px)").matches;
-    const defaults = { blur: !isMobile, saturn: !isMobile, lite: false, clickSounds: true, customFont: true, scrollAnimations: !isMobile };
+    const defaults = { blur: !isMobile, saturn: !isMobile, lite: false, clickSounds: true, scrollAnimations: !isMobile };
 
     function readSettings() {
         const bits = savedBits;
@@ -19,8 +19,7 @@
             saturn: bits[2] === "1",
             lite: bits.length >= 4 && bits[3] === "1",
             clickSounds: bits.length >= 5 ? bits[4] === "1" : defaults.clickSounds,
-            customFont: bits.length >= 6 ? bits[5] === "1" : defaults.customFont,
-            scrollAnimations: bits.length >= 7 ? bits[6] === "1" : defaults.scrollAnimations
+            scrollAnimations: bits.length >= 7 ? bits[6] === "1" : bits.length >= 6 ? bits[5] === "1" : defaults.scrollAnimations
         };
     }
 
@@ -195,7 +194,7 @@
         root.classList.toggle("lite-mode", settings.lite);
         setLiteHoverRules(!settings.lite);
         root.classList.toggle("effects-blur", settings.blur && !settings.lite);
-        root.classList.toggle("system-fonts", settings.lite || !settings.customFont);
+        root.classList.toggle("system-fonts", settings.lite);
         root.classList.toggle("click-sounds-enabled", settings.clickSounds && !settings.lite);
         const scrollAnimations = settings.scrollAnimations && !settings.lite &&
             !reducedMotionPreference.matches;
@@ -205,7 +204,6 @@
             blur: settings.blur && !settings.lite,
             saturn: settings.saturn && !settings.lite,
             clickSounds: settings.clickSounds && !settings.lite,
-            customFont: settings.customFont && !settings.lite,
             scrollAnimations
         };
         window.siteSettings = effectiveSettings;
@@ -216,15 +214,15 @@
     reducedMotionPreference.addEventListener?.("change", applySettings);
 
     function saveSettings() {
-        const bits = `${+settings.blur}0${+settings.saturn}${+settings.lite}${+settings.clickSounds}${+settings.customFont}${+settings.scrollAnimations}`;
+        const bits = `${+settings.blur}0${+settings.saturn}${+settings.lite}${+settings.clickSounds}${+settings.scrollAnimations}`;
         const secure = location.protocol === "https:" ? "; Secure" : "";
         document.cookie = `${cookieName}=${bits}; Max-Age=31536000; Path=/; SameSite=Lax${secure}`;
         applySettings();
     }
 
     applySettings();
-    if (!/^[01]{7}$/.test(savedBits)) {
-        const initialBits = `${+settings.blur}0${+settings.saturn}${+settings.lite}${+settings.clickSounds}${+settings.customFont}${+settings.scrollAnimations}`;
+    if (!/^[01]{6}$/.test(savedBits)) {
+        const initialBits = `${+settings.blur}0${+settings.saturn}${+settings.lite}${+settings.clickSounds}${+settings.scrollAnimations}`;
         const secure = location.protocol === "https:" ? "; Secure" : "";
         document.cookie = `${cookieName}=${initialBits}; Max-Age=31536000; Path=/; SameSite=Lax${secure}`;
     }
@@ -293,7 +291,6 @@
                     <label class="site-setting-row"><span class="site-setting-label">Homepage Saturn Animation${settingBadges("green", "orange")}</span><input type="checkbox" data-setting="saturn"></label>
                     <label class="site-setting-row"><span class="site-setting-label">Scroll &amp; Entrance Animations${settingBadges("green", "yellow")}</span><input type="checkbox" data-setting="scrollAnimations"></label>
                     <label class="site-setting-row"><span class="site-setting-label">Click Sounds${settingBadges("green", "green")}</span><input type="checkbox" data-setting="clickSounds"></label>
-                    <label class="site-setting-row"><span class="site-setting-label">Custom Font${settingBadges("green", "green")}</span><input type="checkbox" data-setting="customFont"></label>
                     <label class="site-setting-row"><span class="site-setting-label site-setting-label--lite">Lite Mode <small class="site-setting-warning">NOT RECOMMENDED</small></span><input type="checkbox" data-setting="lite"></label>
                 </div>
             </section>`;
