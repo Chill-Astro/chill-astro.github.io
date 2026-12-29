@@ -173,7 +173,7 @@
     font-weight:600;
     cursor:pointer;
     transition:.25s;
-}@media (hover: hover) {
+}@media (any-hover: hover) and (any-pointer: fine) {
 
 
 .hero-cta .primary-btn:hover, .hero-cta .project-download:hover {
@@ -198,7 +198,7 @@
     border:1px solid var(--card-border);
 }
 
-@media (hover: hover) {
+@media (any-hover: hover) and (any-pointer: fine) {
 .module-link:hover{
     text-decoration:underline;
     text-underline-offset:4px;

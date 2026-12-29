@@ -608,7 +608,7 @@ function initUiSounds() {
         if (event.detail?.lite === true) uiAudioContext?.suspend();
     });
 
-    if (!window.matchMedia("(hover: hover)").matches) return;
+    if (!window.matchMedia("(any-hover: hover) and (any-pointer: fine)").matches) return;
 
     let hoverFrame = 0;
     let hoverTarget = null;

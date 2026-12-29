@@ -6,14 +6,18 @@
         .find(value => value.startsWith(`${cookieName}=`));
     const savedBits = savedCookie ? decodeURIComponent(savedCookie.slice(cookieName.length + 1)) : "";
     const hasSavedSettings = /^[01]{3,7}$/.test(savedBits);
+    const ua = navigator.userAgent;
+    const isMobileDevice = navigator.userAgentData?.mobile
+        ?? (/Android|webOS|iPhone|iPad|iPod|BlackBerry|IEMobile|Opera Mini|Mobile/i.test(ua)
+            || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1));
     const isMobile = hasSavedSettings
         ? savedBits[0] === "0" && savedBits[2] === "0"
-        : window.matchMedia("(max-width: 700px)").matches;
+        : isMobileDevice;
     const defaults = { blur: !isMobile, saturn: !isMobile, lite: false, clickSounds: true, scrollAnimations: !isMobile };
 
     function readSettings() {
+        if (!hasSavedSettings) return { ...defaults };
         const bits = savedBits;
-        if (!/^[01]{3,7}$/.test(bits)) return { ...defaults };
         return {
             blur: bits[0] === "1",
             saturn: bits[2] === "1",
@@ -25,6 +29,7 @@
 
     let settings = readSettings();
     const root = document.documentElement;
+    root.classList.toggle("mobile-device", isMobileDevice);
     let overlay;
     let previousFocus;
     let closeTimer;
@@ -373,7 +378,7 @@
         }
     });
 
-    if (!document.getElementById("header") && window.matchMedia("(hover: hover)").matches) {
+    if (!document.getElementById("header") && window.matchMedia("(any-hover: hover) and (any-pointer: fine)").matches) {
         let frame = 0;
         let hoveredCard = null;
         let pointerX = 0;

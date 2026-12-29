@@ -30,7 +30,7 @@
     padding: 0 !important;
     border-radius: 0 !important;
     transform: none !important;
-}@media (hover: hover) {
+}@media (any-hover: hover) and (any-pointer: fine) {
 
 
 .root-checker-intro:hover {

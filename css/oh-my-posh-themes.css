@@ -336,7 +336,7 @@ html body .omp-page .theme-description .primary-btn.site-button:active {
     box-shadow: 2px 2px 0 color-mix(in srgb, var(--text) 25%, transparent) !important;
 }
 
-@media (hover:hover) {
+@media (any-hover: hover) and (any-pointer: fine) {
     html body .omp-page .theme-description .primary-btn.site-button:hover {
         transform: translateY(-1px) scale(1.02) !important;
         box-shadow:
