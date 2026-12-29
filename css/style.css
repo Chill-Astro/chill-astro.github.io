@@ -1446,7 +1446,7 @@ img:not(.logo-circle img),video{border:none!important;box-shadow:none!important}
 /* Menu selection marker: the row stays quiet; its leading edge lights up. */
 .header-nav a,.dialog-links a{position:relative;border-left:0!important;border-radius:0!important;background:transparent!important;padding-left:1.1rem!important}.header-nav a::before,.dialog-links a::before{content:none!important}.header-nav a::after,.dialog-links a::after{content:"";position:absolute;top:0;bottom:0;left:0;width:3px;background:var(--text);transform:scaleY(0);transform-origin:center;transition:transform .18s ease}
 @media (hover:hover){.header-nav a:hover,.dialog-links a:hover{background:var(--surface-2)!important;color:var(--text)!important;padding-left:1.1rem!important}.header-nav a:hover{letter-spacing:.08em!important}.dialog-links a:hover{letter-spacing:.01em!important}.header-nav a:hover::after,.dialog-links a:hover::after{transform:scaleY(1)}}
-.header-nav a:focus-visible,.dialog-links a:focus-visible{background:var(--surface-2)!important}.header-nav a:focus-visible::after,.dialog-links a:focus-visible::after{transform:scaleY(1)}
+@media (hover: hover){.header-nav a:focus-visible,.dialog-links a:focus-visible{background:var(--surface-2)!important}.header-nav a:focus-visible::after,.dialog-links a:focus-visible::after{transform:scaleY(1)}}
 
 /* Restore the original soft interface feel everywhere; menu markers stay square. */
 .site-header{border-radius:0 0 var(--ui-radius) var(--ui-radius)!important}.menu-toggle,.secondary-btn,.nav-close{border-radius:var(--ui-radius-small)!important}
@@ -2318,10 +2318,12 @@ html body :is(
     box-shadow: none !important;
 }
 
-.site-header .device-settings-button:hover,
-.site-header .device-settings-button:focus-visible {
-    background: color-mix(in srgb, #808080 18%, transparent) !important;
-    border-color: color-mix(in srgb, var(--text) 24%, transparent) !important;
+@media (hover: hover) {
+    .site-header .device-settings-button:hover,
+    .site-header .device-settings-button:focus-visible {
+        background: color-mix(in srgb, #808080 18%, transparent) !important;
+        border-color: color-mix(in srgb, var(--text) 24%, transparent) !important;
+    }
 }
 
 .device-settings-button svg {
@@ -2451,8 +2453,8 @@ html.scroll-animations-enabled .scroll-reveal.is-visible {
     }
     .dropdown-chevron { width: .9rem; height: .9rem; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; transition: transform .22s cubic-bezier(.2,.8,.2,1); }
     .desktop-menu-trigger[data-pinned="true"] .dropdown-chevron { transform: rotate(180deg); }
-    .desktop-menu-trigger:focus-visible { color: var(--text); text-shadow: 0 0 12px color-mix(in srgb,var(--text) 40%,transparent), 0 0 24px color-mix(in srgb,var(--text) 20%,transparent); outline: none; }
     @media (hover: hover) {
+        .desktop-menu-trigger:focus-visible { color: var(--text); text-shadow: 0 0 12px color-mix(in srgb,var(--text) 40%,transparent), 0 0 24px color-mix(in srgb,var(--text) 20%,transparent); outline: none; }
         .desktop-menu-trigger:hover { color: var(--text); text-shadow: 0 0 12px color-mix(in srgb,var(--text) 40%,transparent), 0 0 24px color-mix(in srgb,var(--text) 20%,transparent); }
     }
     .desktop-menu-panel {
@@ -2522,14 +2524,14 @@ html.scroll-animations-enabled .scroll-reveal.is-visible {
         transform-origin: center;
         transition: transform .18s ease;
     }
-    .desktop-menu-panel a:focus-visible {
-        background: var(--surface-2);
-        color: var(--text);
-        letter-spacing: .1em;
-        outline-color: var(--text);
-    }
-    .desktop-menu-panel a:focus-visible::after { transform: scaleY(1); }
     @media (hover: hover) {
+        .desktop-menu-panel a:focus-visible {
+            background: var(--surface-2);
+            color: var(--text);
+            letter-spacing: .1em;
+            outline-color: var(--text);
+        }
+        .desktop-menu-panel a:focus-visible::after { transform: scaleY(1); }
         .desktop-menu-panel a:hover {
             background: var(--surface-2);
             color: var(--text);
