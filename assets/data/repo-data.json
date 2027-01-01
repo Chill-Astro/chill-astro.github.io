@@ -1,6 +1,6 @@
 {
     "siteSettings": {
-    "build": "b262"
+    "build": "b263"
   },
   "lamina": {
     "tag": "v11.28000.22.0",
@@ -45,7 +45,7 @@
     }
   },
   "fossVolumeBooster": {
-    "tag": "v1.1",
+    "tag": "v1.2",
     "downloads": {
       "firefox": "https://addons.mozilla.org/en-US/firefox/addon/foss-volume-booster/",
       "edge" : "https://microsoftedge.microsoft.com/addons/detail/iodcgccnemcdibmfnmmhfljjohjldpjn"
