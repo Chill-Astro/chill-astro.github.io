@@ -16,7 +16,7 @@
 }
 
 .fvb-clone-command code {
-    display: block;
+    display: inline;
     padding: 0 !important;
     background: transparent !important;
     color: var(--text) !important;
@@ -26,4 +26,18 @@
 .fvb-clone-command,
 .fvb-clone-command code {
     font-family: Consolas, "Courier New", monospace !important;
+}
+
+.fvb-steps {
+    list-style: none;
+    counter-reset: fvb-step 1;
+}
+
+.fvb-steps > li {
+    counter-increment: fvb-step;
+}
+
+.fvb-steps > li::before {
+    content: "Step " counter(fvb-step) ": ";
+    font-weight: 700;
 }
